@@ -36,6 +36,7 @@ from unilatent.data_3d import (
     VAE_SPECS_3D,
     compute_video_metrics,
     decode_video_latents_bs1,
+    get_temporal_align_ctx,
     get_temporal_centers,
     load_3d_vae_decoder,
     load_video_cache,
@@ -126,13 +127,14 @@ def run_app_a_flash_hotswap(
 
     for src in src_vaes:
         c_src = get_temporal_centers(src, 33, device)
+        ctx_src = get_temporal_align_ctx(src, "to_canon", 33, device)
         recs, ms_bridge, ms_flash = [], [], []
         for i in range(gt_pix.shape[0]):
             zs = cache[src][i : i + 1].to(device, dtype=torch.bfloat16)
             torch.npu.synchronize()
             t0 = time.time()
             with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                u = plugins[src].encode(backbone, zs, src_centers=c_src, t_phys=33)
+                u = plugins[src].encode(backbone, zs, src_centers=c_src, t_phys=33, align_ctx=ctx_src)
                 zw = plugins["wan21"].decode(backbone, u, tgt_centers=c_wan, t_phys=33)
             torch.npu.synchronize()
             t1 = time.time()
@@ -192,6 +194,7 @@ def run_app_b_3d_and_crossmodal_compositing(
         cache = load_video_cache(["minimax_h3", "wan21"], split="ood_hr", load_pixels=True)
         gt_pix = cache["pixels"].float()
         c_h3 = get_temporal_centers("minimax_h3", 33, device)
+        ctx_h3 = get_temporal_align_ctx("minimax_h3", "to_canon", 33, device)
         h_lat, w_lat = 60, 104
         xx = torch.linspace(0.0, 1.0, w_lat, device=device).view(1, 1, 1, 1, w_lat)
         m_lat = torch.sigmoid((xx - 0.5) * 14.0).expand(1, 1, 9, h_lat, w_lat)
@@ -205,7 +208,7 @@ def run_app_b_3d_and_crossmodal_compositing(
             torch.npu.synchronize()
             t0 = time.time()
             with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                u_a = plugins["minimax_h3"].encode(backbone, zh3, src_centers=c_h3, t_phys=33)
+                u_a = plugins["minimax_h3"].encode(backbone, zh3, src_centers=c_h3, t_phys=33, align_ctx=ctx_h3)
                 u_b = plugins["wan21"].encode(backbone, zw2, src_centers=c_wan, t_phys=33)
                 u_mix = m_lat.to(u_a.dtype) * u_a + (1.0 - m_lat.to(u_a.dtype)) * u_b
                 z_mix = plugins["wan21"].decode(backbone, u_mix, tgt_centers=c_wan, t_phys=33)

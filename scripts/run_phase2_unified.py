@@ -42,7 +42,9 @@ from unilatent.data_3d import (
     decode_video_latents_bs1,
     get_or_cache_2d_oracle,
     get_or_cache_video_oracle,
+    get_temporal_align_ctx,
     get_temporal_centers,
+    get_valid_t_mask,
     invariant_align_loss_3d,
     invariant_variance_reg_3d,
     load_3d_vae_decoder,
@@ -137,6 +139,8 @@ def evaluate_video_pairs(
     cache = load_video_cache(vaes_needed, split=split, load_pixels=True)
     gt_pix = cache["pixels"].float()
     centers = {v: get_temporal_centers(v, t_phys, device) for v in vaes_needed}
+    ctx_to = {v: get_temporal_align_ctx(v, "to_canon", t_phys, device) for v in vaes_needed}
+    ctx_from = {v: get_temporal_align_ctx(v, "from_canon", t_phys, device) for v in vaes_needed}
 
     # First translate all pairs in latent space (fast!)
     preds_by_tgt: Dict[str, List[Tuple[str, torch.Tensor]]] = {}
@@ -146,8 +150,8 @@ def evaluate_video_pairs(
         for i in range(z_src_all.shape[0]):
             zs = z_src_all[i : i + 1].to(device, dtype=torch.bfloat16)
             with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                u = plugins[src].encode(backbone, zs, src_centers=centers[src], t_phys=t_phys)
-                zt = plugins[tgt].decode(backbone, u, tgt_centers=centers[tgt], t_phys=t_phys)
+                u = plugins[src].encode(backbone, zs, src_centers=centers[src], t_phys=t_phys, align_ctx=ctx_to[src])
+                zt = plugins[tgt].decode(backbone, u, tgt_centers=centers[tgt], t_phys=t_phys, align_ctx=ctx_from[tgt])
             z_preds.append(zt.float().cpu())
         preds_by_tgt.setdefault(tgt, []).append((src, torch.cat(z_preds, dim=0)))
 
@@ -548,11 +552,17 @@ def run_onboard(args: argparse.Namespace) -> None:
         n_total = tr["pixels"].shape[0]
         t_phys_tr = 33
         centers_tr = get_temporal_centers(new_vae, t_phys_tr, device)
+        ctx_to_tr = get_temporal_align_ctx(new_vae, "to_canon", t_phys_tr, device)
+        ctx_from_tr = get_temporal_align_ctx(new_vae, "from_canon", t_phys_tr, device)
+        t_mask_tr = get_valid_t_mask(new_vae, t_phys_tr, device)
     else:
         tr = load_aligned_cache([new_vae], split="train", load_pixels=True)
         n_total = tr["pixels"].shape[0]
         t_phys_tr = 1
         centers_tr = None
+        ctx_to_tr = None
+        ctx_from_tr = None
+        t_mask_tr = None
 
     n_use = min(args.num_samples, n_total)
     # Deterministic evenly spaced subset so N=32/128/1024 (or 50/200/2048) is reproducible
@@ -599,16 +609,16 @@ def run_onboard(args: argparse.Namespace) -> None:
 
         with torch.amp.autocast("npu", dtype=torch.bfloat16):
             # 1. Interface: z_new -> U aligned to frozen backbone's pixel anchor U* + RGB consistency
-            u_new = plugin.encode(backbone, zb, src_centers=centers_tr, t_phys=t_phys_tr)
+            u_new = plugin.encode(backbone, zb, src_centers=centers_tr, t_phys=t_phys_tr, align_ctx=ctx_to_tr)
             x_from_new = backbone.decode_invariant_to_pixels(u_new)
             # 2. Endpoint: frozen U* -> z_new + self-cycle from u_new.detach()
-            z_rec_anchor = plugin.decode(backbone, u_anchor, tgt_centers=centers_tr, t_phys=t_phys_tr)
-            z_rec_self = plugin.decode(backbone, u_new.detach(), tgt_centers=centers_tr, t_phys=t_phys_tr)
+            z_rec_anchor = plugin.decode(backbone, u_anchor, tgt_centers=centers_tr, t_phys=t_phys_tr, align_ctx=ctx_from_tr)
+            z_rec_self = plugin.decode(backbone, u_new.detach(), tgt_centers=centers_tr, t_phys=t_phys_tr, align_ctx=ctx_from_tr)
 
         l_ali, cos_u = invariant_align_loss_3d(u_new, u_anchor)
         l_pix = pixel_ground_loss_3d(x_from_new, xb)
-        l_dec_a = loss_fn(z_rec_anchor, zb, plugin.endpoint.z_std, cw)
-        l_dec_s = loss_fn(z_rec_self, zb, plugin.endpoint.z_std, cw)
+        l_dec_a = loss_fn(z_rec_anchor, zb, plugin.endpoint.z_std, cw, t_mask=t_mask_tr)
+        l_dec_s = loss_fn(z_rec_self, zb, plugin.endpoint.z_std, cw, t_mask=t_mask_tr)
         loss = 1.0 * l_ali + 0.45 * l_pix + 1.0 * l_dec_a + 0.35 * l_dec_s
 
         loss.backward()

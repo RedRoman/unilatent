@@ -5,6 +5,7 @@ and exact decoded OOD evaluation (480x832x33f HR video, 256x256x65f Long video, 
 from __future__ import annotations
 
 import gc
+import math
 import os
 import sys
 from pathlib import Path
@@ -89,6 +90,119 @@ def get_temporal_centers(vae_name: str, t_phys: int, device: torch.device) -> to
         return torch.tensor(centers, device=device, dtype=torch.float32)
 
     raise ValueError(f"Unsupported temporal centers for {vae_name}")
+
+
+def _load_support_matrix(vae_name: str, t_phys: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return (support_matrix [T_lat, t_phys], centers [T_lat], eff_widths [T_lat]) for any VAE or 'canon'."""
+    if vae_name == "canon":
+        tu = 1 + (t_phys - 1) // 4
+        s = np.zeros((tu, t_phys), dtype=np.float64)
+        s[0, 0] = 1.0
+        for k in range(1, tu):
+            s[k, 4 * k - 3 : 4 * k + 1] = 0.25
+        c = np.array([0.0] + [2.5 + 4.0 * k for k in range(tu - 1)], dtype=np.float64)
+        w = np.array([1.0] + [4.0] * (tu - 1), dtype=np.float64)
+        return s, c, w
+
+    sdir = get_support_dir()
+    if vae_name == "minimax_h3":
+        npz = sdir / ("support_minimax_h3_T49.npz" if t_phys <= 37 else "support_minimax_h3_T81.npz")
+        d = np.load(npz)
+        s = d["support_matrix"][:, :t_phys].copy()
+        w = d["eff_widths"].astype(np.float64)
+    else:
+        npz = sdir / f"support_{vae_name}_T{t_phys}.npz"
+        d = np.load(npz)
+        s = d["support_matrix"][:, :t_phys].copy()
+        w = d["eff_widths"].astype(np.float64)
+
+    t_idx = np.arange(t_phys, dtype=np.float64)
+    row_sum = s.sum(axis=1)
+    # Keep raw row weights (do NOT invent fake support on future tokens!) for accurate overlap!
+    s_norm = np.zeros_like(s)
+    valid = row_sum > 1e-6
+    s_norm[valid] = s[valid] / row_sum[valid, None]
+    c = np.where(valid, (s_norm * t_idx[None, :]).sum(axis=1), float(t_phys + 4))
+    return s_norm, c, w
+
+
+def get_valid_t_mask(vae_name: str, t_phys: int, device: torch.device) -> Optional[torch.Tensor]:
+    """Return [1, 1, T_lat, 1, 1] mask of tokens actually covering frames [0..t_phys-1] (masks H3 future chunk)."""
+    if vae_name != "minimax_h3" or t_phys <= 1:
+        return None
+    s_norm, _, _ = _load_support_matrix(vae_name, t_phys)
+    valid = (s_norm.sum(axis=1) > 0.05).astype(np.float32)
+    return torch.from_numpy(valid).view(1, 1, -1, 1, 1).to(device)
+
+
+def get_temporal_align_ctx(
+    vae_name: str,
+    direction: str,
+    t_phys: int,
+    device: torch.device,
+    k_t: int = 5,
+) -> Optional[Dict[str, torch.Tensor]]:
+    """
+    Build black-box support-guided K_t=5 alignment tensors between `vae_name` and canonical 4x grid:
+      - direction='to_canon': source=vae_name -> target='canon' (for VAEInterface3D)
+      - direction='from_canon': source='canon' -> target=vae_name (for VAEEndpoint3D)
+    Returns None for identity / pack_1x / T=1 VAEs.
+    """
+    spec = VAE_SPECS_3D[vae_name]
+    if spec.temporal_mode != "subphase" or t_phys <= 1:
+        return None
+
+    if direction == "to_canon":
+        s_src, c_src, w_src = _load_support_matrix(vae_name, t_phys)
+        s_tgt, c_tgt, w_tgt = _load_support_matrix("canon", t_phys)
+    elif direction == "from_canon":
+        s_src, c_src, w_src = _load_support_matrix("canon", t_phys)
+        s_tgt, c_tgt, w_tgt = _load_support_matrix(vae_name, t_phys)
+    else:
+        raise ValueError(direction)
+
+    t_src, t_tgt = s_src.shape[0], s_tgt.shape[0]
+    s_src_col = s_src / (s_src.sum(axis=0, keepdims=True) + 1e-12)
+    overlap = s_tgt @ s_src_col.T  # [T_tgt, T_src]
+    empty_row = overlap.sum(axis=1) < 1e-6
+    overlap[empty_row, -1] = 1.0
+    overlap = overlap / (overlap.sum(axis=1, keepdims=True) + 1e-12)
+
+    half = k_t // 2
+    nbr_idx = np.zeros((t_tgt, k_t), dtype=np.int64)
+    phase_feat = np.zeros((t_tgt, 4 + 4 * k_t), dtype=np.float32)
+
+    for m in range(t_tgt):
+        n_center = int(np.argmax(overlap[m]))
+        raw_idxs = [n_center + d for d in range(-half, half + 1)]
+        idxs = [min(max(r, 0), t_src - 1) for r in raw_idxs]
+        in_bounds = [1.0 if 0 <= r < t_src else 0.0 for r in raw_idxs]
+        nbr_idx[m] = idxs
+
+        ov_k = np.array([overlap[m, idxs[j]] * in_bounds[j] for j in range(k_t)], dtype=np.float64)
+        ov_sum = ov_k.sum()
+        ov_k_norm = ov_k / ov_sum if ov_sum > 1e-8 else np.ones(k_t) / k_t
+
+        ent = -float(np.sum(overlap[m] * np.log(overlap[m] + 1e-12))) / math.log(max(t_src, 2))
+        dts = [(float(c_src[idxs[j]]) - float(c_tgt[m])) / 8.0 for j in range(k_t)]
+        ws = [float(w_src[idxs[j]]) / 10.0 for j in range(k_t)]
+        feat = [
+            float(w_tgt[m]) / 10.0,
+            1.0 if m == 0 else 0.0,
+            1.0 if m == t_tgt - 1 else 0.0,
+            ent,
+            *dts,
+            *ws,
+            *ov_k_norm.tolist(),
+            *in_bounds,
+        ]
+        phase_feat[m] = np.array(feat, dtype=np.float32)
+
+    return {
+        "nbr_idx": torch.from_numpy(nbr_idx).long().to(device),
+        "overlap_mat": torch.from_numpy(overlap.astype(np.float32)).to(device),
+        "phase_feat": torch.from_numpy(phase_feat).to(device),
+    }
 
 
 def load_video_cache(
@@ -182,11 +296,17 @@ class FastLatentLoss3D(nn.Module):
         target: torch.Tensor,
         z_std: torch.Tensor,
         ch_weight: Optional[torch.Tensor] = None,
+        t_mask: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         if pred.ndim == 4:
             pred = pred.unsqueeze(2)
         if target.ndim == 4:
             target = target.unsqueeze(2)
+        if t_mask is not None:
+            # Slice to valid frames covering [0..t_phys-1] (avoids future-chunk noise on MiniMax-H3)
+            n_valid = int(t_mask.sum().item())
+            pred = pred[:, :, :n_valid]
+            target = target[:, :, :n_valid]
         std = z_std.view(1, -1, 1, 1, 1).to(pred.device, dtype=torch.float32)
         p = pred.float() / std
         t = target.float() / std

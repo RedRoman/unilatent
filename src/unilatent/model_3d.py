@@ -143,6 +143,52 @@ def build_gaussian_resample_matrix(
     return F.softmax(logits, dim=-1)
 
 
+class SupportGuidedTemporalAligner(nn.Module):
+    """
+    Black-box empirical-support-guided K_t=5 local temporal neighbor gather + continuous phase FiLM.
+    Eliminates Gaussian smearing, chunk-boundary holes (e.g. MiniMax-H3 17f), causal lag collapse
+    (e.g. LTX-2.3 -9.8f), and out-of-range future-token contamination while generalizing 33f -> 65f.
+    """
+
+    def __init__(self, in_ch: int, out_ch: int, sub_ch: int = 64, k_t: int = 5, phase_dim: int = 24):
+        super().__init__()
+        self.sub_ch = sub_ch
+        self.k_t = k_t
+        self.pre_proj = nn.Conv3d(in_ch, sub_ch, kernel_size=1)
+        self.fuse_proj = nn.Conv3d(sub_ch * k_t, out_ch, kernel_size=(1, 3, 3), padding=(0, 1, 1))
+        self.skip_proj = nn.Conv3d(in_ch, out_ch, kernel_size=1) if in_ch != out_ch else nn.Identity()
+        self.phase_mlp = nn.Sequential(
+            nn.Linear(phase_dim, 64),
+            nn.SiLU(),
+            nn.Linear(64, out_ch * 2),
+        )
+        nn.init.zeros_(self.phase_mlp[-1].weight)
+        nn.init.zeros_(self.phase_mlp[-1].bias)
+        self.norm = _gn(out_ch)
+        self.post_conv = nn.Conv3d(out_ch, out_ch, kernel_size=(1, 3, 3), padding=(0, 1, 1))
+        nn.init.zeros_(self.post_conv.weight)
+        nn.init.zeros_(self.post_conv.bias)
+
+    def forward(self, x: torch.Tensor, align_ctx: Dict[str, torch.Tensor]) -> torch.Tensor:
+        b, _, t_in, h, w = x.shape
+        nbr_idx = align_ctx["nbr_idx"].to(device=x.device)          # [T_out, K_t]
+        ov_mat = align_ctx["overlap_mat"].to(device=x.device, dtype=x.dtype)  # [T_out, T_in]
+        phase_feat = align_ctx["phase_feat"].to(device=x.device, dtype=x.dtype)  # [T_out, 24]
+        t_out = nbr_idx.shape[0]
+
+        xs = self.pre_proj(x)  # [B, sub_ch, T_in, H, W]
+        xg = xs[:, :, nbr_idx.reshape(-1)].view(b, self.sub_ch, t_out, self.k_t, h, w)
+        xcat = xg.permute(0, 1, 3, 2, 4, 5).reshape(b, self.sub_ch * self.k_t, t_out, h, w).contiguous()
+
+        h_out = self.fuse_proj(xcat)
+        gb = self.phase_mlp(phase_feat).transpose(0, 1).view(1, -1, t_out, 1, 1)
+        gamma, beta = gb.chunk(2, dim=1)
+        h_out = h_out * (1.0 + gamma) + beta
+
+        x_ov = torch.einsum("ot,bcthw->bcohw", ov_mat, self.skip_proj(x)).contiguous()
+        return x_ov + h_out + self.post_conv(F.silu(self.norm(h_out)))
+
+
 class ReplicateTemporalConv3d(nn.Module):
     """Temporal-only 1D conv (kernel=(k, 1, 1)) with replicate edge padding (prevents t=0 anchor darkening)."""
 
@@ -483,12 +529,15 @@ class VAEInterface3D(nn.Module):
         if self.temporal_mode == "pack_1x":
             self.to_sub = nn.Conv3d(stem_dim, sub_dim, kernel_size=1)
             self.t_pack = nn.Conv3d(sub_dim * 4, stem_dim, kernel_size=1)
+            self.support_align = None
         elif self.temporal_mode == "subphase":
-            self.to_sub = nn.Conv3d(stem_dim, sub_dim * self.k_sub, kernel_size=1)
-            self.t_pack = nn.Conv3d(sub_dim * 4, stem_dim, kernel_size=1)
+            self.to_sub = None
+            self.t_pack = None
+            self.support_align = SupportGuidedTemporalAligner(stem_dim, stem_dim, sub_ch=64, k_t=5)
         else:
             self.to_sub = None
             self.t_pack = None
+            self.support_align = None
 
         self.res1 = MultiScaleSTBlock3D(stem_dim, mlp_ratio=1.0)
         self.res2 = MultiScaleSTBlock3D(stem_dim, mlp_ratio=1.0)
@@ -517,6 +566,7 @@ class VAEInterface3D(nn.Module):
         z: torch.Tensor,
         src_centers: Optional[torch.Tensor] = None,
         t_phys: Optional[int] = None,
+        align_ctx: Optional[Dict[str, torch.Tensor]] = None,
     ) -> torch.Tensor:
         if z.ndim == 4:
             z = z.unsqueeze(2)
@@ -530,30 +580,12 @@ class VAEInterface3D(nn.Module):
         h5d = h2d.reshape(b, t_in, self.stem_dim, hh, ww).permute(0, 2, 1, 3, 4).contiguous()
 
         if self.temporal_mode == "pack_1x":
-            # Runs identically on T=1 (replicates f0 3x -> T_u=1) AND T=33/65 (bit-exact 2D/3D sharing!)
             f_phys = self.to_sub(h5d)
             h5d = self._pack_phys_to_canonical(f_phys)
         elif self.temporal_mode == "subphase":
-            if t_in == 1 and (t_phys is None or t_phys == 1):
-                # Single-frame image passed through a subphase 3D VAE: static pack
-                f_sub = self.to_sub(h5d).view(b, self.sub_dim, self.k_sub, 1, hh, ww).mean(dim=2)
-                h5d = self._pack_phys_to_canonical(f_sub)
-            else:
-                assert src_centers is not None and t_phys is not None, "subphase VAE requires src_centers & t_phys"
-                # [B, sub_dim * k_sub, t_in, H, W] -> [B, sub_dim, t_in * k_sub, H, W]
-                f_sub = (
-                    self.to_sub(h5d)
-                    .view(b, self.sub_dim, self.k_sub, t_in, hh, ww)
-                    .permute(0, 1, 3, 2, 4, 5)
-                    .reshape(b, self.sub_dim, t_in * self.k_sub, hh, ww)
-                    .contiguous()
-                )
-                sub_pos = build_subphase_centers(src_centers, None, self.k_sub, t_phys)
-                phys_pos = torch.arange(t_phys, device=z.device, dtype=torch.float32)
-                step_sub = max(1.0, float(t_phys) / max(1, t_in * self.k_sub))
-                w_mat = build_gaussian_resample_matrix(sub_pos, phys_pos, sigma=max(0.85, step_sub * 0.75))
-                f_phys = torch.einsum("pt,bcthw->bcphw", w_mat.to(f_sub.dtype), f_sub).contiguous()
-                h5d = self._pack_phys_to_canonical(f_phys)
+            if t_in > 1 or (t_phys is not None and t_phys > 1):
+                assert align_ctx is not None, "subphase VAEInterface3D requires support align_ctx"
+                h5d = self.support_align(h5d, align_ctx)
 
         h5d = self.res2(self.res1(h5d))
         out = self.to_backbone(h5d)
@@ -590,12 +622,15 @@ class VAEEndpoint3D(nn.Module):
         if self.temporal_mode == "pack_1x":
             self.t_unpack = nn.Conv3d(head_dim, sub_dim * 4, kernel_size=1)
             self.from_sub = nn.Conv3d(sub_dim, head_dim, kernel_size=1)
+            self.support_align = None
         elif self.temporal_mode == "subphase":
-            self.t_unpack = nn.Conv3d(head_dim, sub_dim * 4, kernel_size=1)
-            self.from_sub = nn.Conv3d(sub_dim * self.k_sub, head_dim, kernel_size=1)
+            self.t_unpack = None
+            self.from_sub = None
+            self.support_align = SupportGuidedTemporalAligner(head_dim, head_dim, sub_ch=64, k_t=5)
         else:
             self.t_unpack = None
             self.from_sub = None
+            self.support_align = None
 
         layers: List[nn.Module] = []
         for _ in range(down_stages):
@@ -642,6 +677,7 @@ class VAEEndpoint3D(nn.Module):
         h: torch.Tensor,
         tgt_centers: Optional[torch.Tensor] = None,
         t_phys: Optional[int] = None,
+        align_ctx: Optional[Dict[str, torch.Tensor]] = None,
     ) -> torch.Tensor:
         h0 = self.res2(self.res1(self.from_backbone(h)))
 
@@ -649,27 +685,9 @@ class VAEEndpoint3D(nn.Module):
             f_phys = self._unpack_canonical_to_phys(h0)
             h0 = self.from_sub(f_phys)
         elif self.temporal_mode == "subphase":
-            f_phys = self._unpack_canonical_to_phys(h0)  # [B, sub_dim, T_phys, H, W]
-            b, _, tp, hh, ww = f_phys.shape
-            if tp == 1 and (tgt_centers is None or tgt_centers.numel() == 1):
-                f_rep = f_phys.repeat(1, self.k_sub, 1, 1, 1)
-                h0 = self.from_sub(f_rep)
-            else:
-                assert tgt_centers is not None, "subphase VAE endpoint requires tgt_centers"
-                t_out = tgt_centers.numel()
-                phys_pos = torch.arange(tp, device=h.device, dtype=torch.float32)
-                sub_pos = build_subphase_centers(tgt_centers, None, self.k_sub, tp)
-                step_sub = max(1.0, float(tp) / max(1, t_out * self.k_sub))
-                w_mat = build_gaussian_resample_matrix(phys_pos, sub_pos, sigma=max(0.85, step_sub * 0.75))
-                # [B, sub_dim, t_out * k_sub, H, W] -> [B, sub_dim * k_sub, t_out, H, W]
-                f_sub = torch.einsum("sp,bcphw->bcshw", w_mat.to(f_phys.dtype), f_phys)
-                f_sub = (
-                    f_sub.view(b, self.sub_dim, t_out, self.k_sub, hh, ww)
-                    .permute(0, 1, 3, 2, 4, 5)
-                    .reshape(b, self.sub_dim * self.k_sub, t_out, hh, ww)
-                    .contiguous()
-                )
-                h0 = self.from_sub(f_sub)
+            if h0.shape[2] > 1 or (t_phys is not None and t_phys > 1):
+                assert align_ctx is not None, "subphase VAEEndpoint3D requires support align_ctx"
+                h0 = self.support_align(h0, align_ctx)
 
         b, c, t, hh, ww = h0.shape
         d2d = self.spatial_down(h0.permute(0, 2, 1, 3, 4).reshape(b * t, c, hh, ww))
@@ -701,8 +719,11 @@ class VAEPlugin3D(nn.Module):
         z: torch.Tensor,
         src_centers: Optional[torch.Tensor] = None,
         t_phys: Optional[int] = None,
+        align_ctx: Optional[Dict[str, torch.Tensor]] = None,
     ) -> torch.Tensor:
-        return backbone.encode_to_invariant(self.interface(z, src_centers=src_centers, t_phys=t_phys))
+        return backbone.encode_to_invariant(
+            self.interface(z, src_centers=src_centers, t_phys=t_phys, align_ctx=align_ctx)
+        )
 
     def decode(
         self,
@@ -710,8 +731,11 @@ class VAEPlugin3D(nn.Module):
         u: torch.Tensor,
         tgt_centers: Optional[torch.Tensor] = None,
         t_phys: Optional[int] = None,
+        align_ctx: Optional[Dict[str, torch.Tensor]] = None,
     ) -> torch.Tensor:
-        return self.endpoint(backbone.decode_from_invariant(u), tgt_centers=tgt_centers, t_phys=t_phys)
+        return self.endpoint(
+            backbone.decode_from_invariant(u), tgt_centers=tgt_centers, t_phys=t_phys, align_ctx=align_ctx
+        )
 
     def param_breakdown(self) -> Dict[str, float]:
         in_m = round(sum(p.numel() for p in self.interface.parameters()) / 1e6, 3)

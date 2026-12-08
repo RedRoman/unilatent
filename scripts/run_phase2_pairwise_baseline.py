@@ -33,7 +33,9 @@ from unilatent.data_3d import (
     compute_video_metrics,
     decode_video_latents_bs1,
     get_or_cache_video_oracle,
+    get_temporal_align_ctx,
     get_temporal_centers,
+    get_valid_t_mask,
     load_3d_vae_decoder,
     load_channel_weights_3d,
     load_video_cache,
@@ -52,10 +54,18 @@ class Pairwise3DTranscoder(nn.Module):
         )
         self.tgt_ep = VAEEndpoint3D(VAE_SPECS_3D[tgt_vae], in_dim=base_dim, head_dim=stem_dim)
 
-    def forward(self, z_src: torch.Tensor, src_centers: torch.Tensor, tgt_centers: torch.Tensor, t_phys: int) -> torch.Tensor:
-        h = self.src_if(z_src, src_centers=src_centers, t_phys=t_phys)
+    def forward(
+        self,
+        z_src: torch.Tensor,
+        src_centers: torch.Tensor,
+        tgt_centers: torch.Tensor,
+        t_phys: int,
+        ctx_src=None,
+        ctx_tgt=None,
+    ) -> torch.Tensor:
+        h = self.src_if(z_src, src_centers=src_centers, t_phys=t_phys, align_ctx=ctx_src)
         h = self.core(h)
-        return self.tgt_ep(h, tgt_centers=tgt_centers, t_phys=t_phys)
+        return self.tgt_ep(h, tgt_centers=tgt_centers, t_phys=t_phys, align_ctx=ctx_tgt)
 
 
 def cosine_lr(step: int, total: int, warmup: int, base_lr: float) -> float:
@@ -86,6 +96,9 @@ def run_one(src: str, tgt: str, n_use: int, steps: int, out_dir: Path, device: t
     cw = load_channel_weights_3d(tgt, device)
     c_src = get_temporal_centers(src, 33, device)
     c_tgt = get_temporal_centers(tgt, 33, device)
+    ctx_src = get_temporal_align_ctx(src, "to_canon", 33, device)
+    ctx_tgt = get_temporal_align_ctx(tgt, "from_canon", 33, device)
+    t_mask = get_valid_t_mask(tgt, 33, device)
     params_m = round(sum(p.numel() for p in model.parameters()) / 1e6, 2)
 
     opt = torch.optim.AdamW(model.parameters(), lr=2.5e-4, betas=(0.9, 0.95), weight_decay=1e-4)
@@ -103,8 +116,8 @@ def run_one(src: str, tgt: str, n_use: int, steps: int, out_dir: Path, device: t
         xs = zs_all[idx].to(device, dtype=torch.bfloat16)
         xt = zt_all[idx].to(device, dtype=torch.bfloat16)
         with torch.amp.autocast("npu", dtype=torch.bfloat16):
-            yp = model(xs, c_src, c_tgt, t_phys=33)
-        loss = loss_fn(yp, xt, model.tgt_ep.z_std, cw)
+            yp = model(xs, c_src, c_tgt, t_phys=33, ctx_src=ctx_src, ctx_tgt=ctx_tgt)
+        loss = loss_fn(yp, xt, model.tgt_ep.z_std, cw, t_mask=t_mask)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -134,11 +147,13 @@ def run_one(src: str, tgt: str, n_use: int, steps: int, out_dir: Path, device: t
         c_eval = load_video_cache([src, tgt], split=split, load_pixels=True)
         cs = get_temporal_centers(src, t_phys, device)
         ct = get_temporal_centers(tgt, t_phys, device)
+        cxs = get_temporal_align_ctx(src, "to_canon", t_phys, device)
+        cxt = get_temporal_align_ctx(tgt, "from_canon", t_phys, device)
         preds = []
         with torch.no_grad():
             for i in range(c_eval[src].shape[0]):
                 with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                    yp = model(c_eval[src][i : i + 1].to(device, dtype=torch.bfloat16), cs, ct, t_phys=t_phys)
+                    yp = model(c_eval[src][i : i + 1].to(device, dtype=torch.bfloat16), cs, ct, t_phys=t_phys, ctx_src=cxs, ctx_tgt=cxt)
                 preds.append(yp.float().cpu())
         z_pred = torch.cat(preds, dim=0)
         oracle = get_or_cache_video_oracle(tgt, split, c_eval[tgt], t_phys=t_phys, device=device)
