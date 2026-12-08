@@ -5,6 +5,7 @@ and exact decoded OOD evaluation (480x832x33f HR video, 256x256x65f Long video, 
 from __future__ import annotations
 
 import gc
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -346,7 +347,7 @@ def get_or_cache_video_oracle(
     del ad
     gc.collect()
     torch.npu.empty_cache()
-    tmp = p.with_suffix(".pt.partial")
+    tmp = p.with_suffix(f".pt.pid{os.getpid()}.partial")
     torch.save(rec.half(), tmp)
     tmp.rename(p)
     return rec
@@ -368,7 +369,7 @@ def get_or_cache_2d_oracle(
     del ad
     gc.collect()
     torch.npu.empty_cache()
-    tmp = p.with_suffix(".pt.partial")
+    tmp = p.with_suffix(f".pt.pid{os.getpid()}.partial")
     torch.save(rec.half(), tmp)
     tmp.rename(p)
     return rec

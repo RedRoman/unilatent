@@ -255,10 +255,11 @@ def run_pretrain(args: argparse.Namespace) -> None:
 
     print("[Pretrain] Loading 3D video cache (1024 x 33x256^2) and 2D image cache (2048 x 512^2)...", flush=True)
     vid_train = load_video_cache(KNOWN_3D_VAES, split="train", load_pixels=True)
-    img_train = load_aligned_cache(KNOWN_2D_VAES, split="train", load_pixels=True)
+    img_train = None if args.video_only else load_aligned_cache(KNOWN_2D_VAES, split="train", load_pixels=True)
+    active_vaes = KNOWN_3D_VAES if args.video_only else KNOWN_ALL_VAES
     n_vid = vid_train["pixels"].shape[0]
-    n_img = img_train["pixels"].shape[0]
-    print(f"[Pretrain] Loaded n_vid={n_vid}, n_img={n_img}", flush=True)
+    n_img = 0 if args.video_only else img_train["pixels"].shape[0]
+    print(f"[Pretrain] video_only={args.video_only} | Loaded n_vid={n_vid}, n_img={n_img}", flush=True)
 
     backbone = SharedInvariantBackbone3D(
         base_dim=args.base_dim,
@@ -271,20 +272,20 @@ def run_pretrain(args: argparse.Namespace) -> None:
     ).to(device)
     plugins = nn.ModuleDict({
         v: VAEPlugin3D(VAE_SPECS_3D[v], backbone, stem_dim=args.stem_dim)
-        for v in KNOWN_ALL_VAES
+        for v in active_vaes
     }).to(device)
 
     # Initialize exact per-channel stats (3D VAEs from video train, 2D-only from 2D train)
-    for v in KNOWN_ALL_VAES:
+    for v in active_vaes:
         src_ten = vid_train[v] if v in vid_train else img_train[v]
         m, s = compute_channel_stats_5d(src_ten)
         plugins[v].set_stats(m.to(device), s.to(device))
 
-    ch_weights = {v: load_channel_weights_3d(v, device) for v in KNOWN_ALL_VAES}
+    ch_weights = {v: load_channel_weights_3d(v, device) for v in active_vaes}
     centers_33 = {v: get_temporal_centers(v, 33, device) for v in KNOWN_3D_VAES}
 
     bb_m = sum(p.numel() for p in backbone.parameters()) / 1e6
-    pl_info = {v: plugins[v].param_breakdown() for v in KNOWN_ALL_VAES}
+    pl_info = {v: plugins[v].param_breakdown() for v in active_vaes}
     print(f"[Pretrain] Backbone params: {bb_m:.2f}M | Plugins: {json.dumps(pl_info)}", flush=True)
 
     all_params = list(backbone.parameters()) + list(plugins.parameters())
@@ -342,48 +343,52 @@ def run_pretrain(args: argparse.Namespace) -> None:
         loss_vid.backward()
 
         # ---- 2. 2D Image Half-Step (B_img, 512x512, T=1) ----
-        i_src, i_tgt = random.choice(img_pairs)
-        i_idx = torch.randint(0, n_img, (args.batch_img,))
-        x_img = img_train["pixels"][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
-        z_isrc = img_train[i_src][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
-        z_itgt = img_train[i_tgt][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
+        i_src, i_tgt = "-", "-"
+        l_x2t_i_val, l_pix_i_val, cos_i, u_std_i = 0.0, 0.0, 0.0, 0.0
+        if not args.video_only:
+            i_src, i_tgt = random.choice(img_pairs)
+            i_idx = torch.randint(0, n_img, (args.batch_img,))
+            x_img = img_train["pixels"][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
+            z_isrc = img_train[i_src][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
+            z_itgt = img_train[i_tgt][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
 
-        with torch.amp.autocast("npu", dtype=torch.bfloat16):
-            u_pix_i = backbone.encode_pixels_to_invariant(x_img)
-            x_rec_i = backbone.decode_invariant_to_pixels(u_pix_i)
-            z_tgt_pix_i = plugins[i_tgt].decode(backbone, u_pix_i, t_phys=1)
-
-            u_src_i = plugins[i_src].encode(backbone, z_isrc, t_phys=1)
-            z_tgt_src_i = plugins[i_tgt].decode(backbone, u_src_i, t_phys=1)
-
-        l_pix_i = pixel_ground_loss_3d(x_rec_i, x_img)
-        l_var_i, u_std_i = invariant_variance_reg_3d(u_pix_i, target_std=0.80)
-        l_a2t_i = loss_fn(z_tgt_pix_i, z_itgt, plugins[i_tgt].endpoint.z_std, ch_weights[i_tgt])
-        l_ali_i, cos_i = invariant_align_loss_3d(u_src_i, u_pix_i.detach())
-        l_x2t_i = loss_fn(z_tgt_src_i, z_itgt, plugins[i_tgt].endpoint.z_std, ch_weights[i_tgt])
-
-        loss_img = 1.0 * l_x2t_i + 0.8 * l_a2t_i + 0.6 * l_pix_i + 0.45 * l_ali_i + 0.15 * l_var_i
-
-        # 25% 2D In-Latent Alpha Compositing Consistency
-        if random.random() < 0.25 and args.batch_img >= 2:
-            m_lat = make_smooth_spatial_mask(args.batch_img, u_pix_i.shape[-2], u_pix_i.shape[-1], device)
-            m_px = F.interpolate(m_lat[:, :, 0], size=x_img.shape[-2:], mode="bilinear", align_corners=False).unsqueeze(2)
             with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                u_mix = m_lat.to(u_src_i.dtype) * u_src_i + (1.0 - m_lat.to(u_src_i.dtype)) * u_pix_i.detach().roll(1, 0)
-                x_mix_pred = backbone.decode_invariant_to_pixels(u_mix)
-            x_mix_gt = m_px * x_img.float() + (1.0 - m_px) * x_img.float().roll(1, 0)
-            loss_img = loss_img + 0.35 * pixel_ground_loss_3d(x_mix_pred, x_mix_gt)
+                u_pix_i = backbone.encode_pixels_to_invariant(x_img)
+                x_rec_i = backbone.decode_invariant_to_pixels(u_pix_i)
+                z_tgt_pix_i = plugins[i_tgt].decode(backbone, u_pix_i, t_phys=1)
 
-        # 15% Static-2D-to-3D Equivalence Regularizer (ensures repeating a 2D U along T is exact static 3D!)
-        if random.random() < 0.15:
-            x_crop = x_img[:1, :, :, :256, :256]
-            x_static = x_crop.repeat(1, 1, 9, 1, 1)  # 9 frames -> T_u = 3 static chunks
-            with torch.amp.autocast("npu", dtype=torch.bfloat16):
-                u_static_3d = backbone.encode_pixels_to_invariant(x_static)
-                u_static_2d = backbone.encode_pixels_to_invariant(x_crop).detach().repeat(1, 1, 3, 1, 1)
-            loss_img = loss_img + 0.20 * F.l1_loss(u_static_3d.float(), u_static_2d.float())
+                u_src_i = plugins[i_src].encode(backbone, z_isrc, t_phys=1)
+                z_tgt_src_i = plugins[i_tgt].decode(backbone, u_src_i, t_phys=1)
 
-        (0.85 * loss_img).backward()
+            l_pix_i = pixel_ground_loss_3d(x_rec_i, x_img)
+            l_var_i, u_std_i = invariant_variance_reg_3d(u_pix_i, target_std=0.80)
+            l_a2t_i = loss_fn(z_tgt_pix_i, z_itgt, plugins[i_tgt].endpoint.z_std, ch_weights[i_tgt])
+            l_ali_i, cos_i = invariant_align_loss_3d(u_src_i, u_pix_i.detach())
+            l_x2t_i = loss_fn(z_tgt_src_i, z_itgt, plugins[i_tgt].endpoint.z_std, ch_weights[i_tgt])
+
+            loss_img = 1.0 * l_x2t_i + 0.8 * l_a2t_i + 0.6 * l_pix_i + 0.45 * l_ali_i + 0.15 * l_var_i
+
+            # 25% 2D In-Latent Alpha Compositing Consistency
+            if random.random() < 0.25 and args.batch_img >= 2:
+                m_lat = make_smooth_spatial_mask(args.batch_img, u_pix_i.shape[-2], u_pix_i.shape[-1], device)
+                m_px = F.interpolate(m_lat[:, :, 0], size=x_img.shape[-2:], mode="bilinear", align_corners=False).unsqueeze(2)
+                with torch.amp.autocast("npu", dtype=torch.bfloat16):
+                    u_mix = m_lat.to(u_src_i.dtype) * u_src_i + (1.0 - m_lat.to(u_src_i.dtype)) * u_pix_i.detach().roll(1, 0)
+                    x_mix_pred = backbone.decode_invariant_to_pixels(u_mix)
+                x_mix_gt = m_px * x_img.float() + (1.0 - m_px) * x_img.float().roll(1, 0)
+                loss_img = loss_img + 0.35 * pixel_ground_loss_3d(x_mix_pred, x_mix_gt)
+
+            # 15% Static-2D-to-3D Equivalence Regularizer (ensures repeating a 2D U along T is exact static 3D!)
+            if random.random() < 0.15:
+                x_crop = x_img[:1, :, :, :256, :256]
+                x_static = x_crop.repeat(1, 1, 9, 1, 1)  # 9 frames -> T_u = 3 static chunks
+                with torch.amp.autocast("npu", dtype=torch.bfloat16):
+                    u_static_3d = backbone.encode_pixels_to_invariant(x_static)
+                    u_static_2d = backbone.encode_pixels_to_invariant(x_crop).detach().repeat(1, 1, 3, 1, 1)
+                loss_img = loss_img + 0.20 * F.l1_loss(u_static_3d.float(), u_static_2d.float())
+
+            (0.85 * loss_img).backward()
+            l_x2t_i_val, l_pix_i_val = l_x2t_i.item(), l_pix_i.item()
 
         torch.nn.utils.clip_grad_norm_(all_params, 1.0)
         opt.step()
@@ -399,15 +404,15 @@ def run_pretrain(args: argparse.Namespace) -> None:
             print(
                 f"[Pretrain {step+1:5d}/{args.steps}] lr={lr:.2e} | "
                 f"V({v_src}->{v_tgt}): x2t={l_x2t_v.item():.3f} pix={l_pix_v.item():.3f} cos={cos_v:.3f} std={u_std_v:.2f} | "
-                f"I({i_src}->{i_tgt}): x2t={l_x2t_i.item():.3f} pix={l_pix_i.item():.3f} cos={cos_i:.3f} std={u_std_i:.2f} | "
+                f"I({i_src}->{i_tgt}): x2t={l_x2t_i_val:.3f} pix={l_pix_i_val:.3f} cos={cos_i:.3f} std={u_std_i:.2f} | "
                 f"{ms:.1f}ms/it HBM={hbm_gb:.1f}GB",
                 flush=True,
             )
 
         if args.save_every > 0 and (step + 1) % args.save_every == 0 and (step + 1) < args.steps:
-            _save_pretrain_ckpt(out_dir, backbone, plugins, ema_bb, ema_pl, args, step + 1)
+            _save_pretrain_ckpt(out_dir, backbone, plugins, ema_bb, ema_pl, args, step + 1, active_vaes)
 
-    _save_pretrain_ckpt(out_dir, backbone, plugins, ema_bb, ema_pl, args, args.steps)
+    _save_pretrain_ckpt(out_dir, backbone, plugins, ema_bb, ema_pl, args, args.steps, active_vaes)
     train_sec = time.time() - t0
     print(f"[Pretrain] Training finished in {train_sec / 60.0:.2f} min ({sum(step_times)/len(step_times)*1000:.1f} ms/it)", flush=True)
 
@@ -432,21 +437,29 @@ def run_pretrain(args: argparse.Namespace) -> None:
     ]
     res_hr = evaluate_video_pairs(backbone, dict(plugins), eval_3d_pairs, "ood_hr", device, lpips_fn)
 
-    print("[Pretrain Eval] Evaluating known 2D pairs on OOD-1024 (1024x1024)...", flush=True)
-    eval_2d_pairs = [
-        ("sd21", "sdxl"), ("sdxl", "sd21"),
-        ("wan22", "sd21"), ("sd21", "wan22"),
-        ("wan22", "sdxl"), ("dcae32", "wan22"),
-    ]
-    res_2d = evaluate_2d_pairs(backbone, dict(plugins), eval_2d_pairs, device, lpips_fn)
+    print("[Pretrain Eval] Evaluating known 3D pairs on OOD-Long (256x256, 65f)...", flush=True)
+    eval_long_pairs = [("wan21", "wan22"), ("wan22", "wan21"), ("cogvideox", "wan21"), ("sd21", "wan21")]
+    res_long = evaluate_video_pairs(backbone, dict(plugins), eval_long_pairs, "ood_long", device, lpips_fn)
+
+    res_2d = {}
+    if not args.video_only:
+        print("[Pretrain Eval] Evaluating known 2D pairs on OOD-1024 (1024x1024)...", flush=True)
+        eval_2d_pairs = [
+            ("sd21", "sdxl"), ("sdxl", "sd21"),
+            ("wan22", "sd21"), ("sd21", "wan22"),
+            ("wan22", "sdxl"), ("dcae32", "wan22"),
+        ]
+        res_2d = evaluate_2d_pairs(backbone, dict(plugins), eval_2d_pairs, device, lpips_fn)
 
     summary = {
         "steps": args.steps,
+        "video_only": args.video_only,
         "train_min": round(train_sec / 60.0, 2),
         "ms_per_step": round(sum(step_times) / len(step_times) * 1000.0, 1),
         "backbone_params_m": round(bb_m, 2),
         "plugin_params": pl_info,
         "ood_hr_3d": res_hr,
+        "ood_long_3d": res_long,
         "ood_1024_2d": res_2d,
     }
     tmp = out_dir / "pretrain_eval_summary.json.partial"
@@ -463,6 +476,7 @@ def _save_pretrain_ckpt(
     ema_pl: EMAHelper,
     args: argparse.Namespace,
     step: int,
+    active_vaes: List[str],
 ) -> None:
     cfg = {
         "base_dim": args.base_dim,
@@ -472,7 +486,7 @@ def _save_pretrain_ckpt(
         "n_mid": args.n_mid,
         "n_attn": args.n_attn,
         "stem_dim": args.stem_dim,
-        "known_vaes": KNOWN_ALL_VAES,
+        "known_vaes": active_vaes,
         "step": step,
     }
     for name, payload in [
@@ -692,6 +706,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--skip-long-eval", action="store_true")
+    ap.add_argument("--video-only", action="store_true")
     args = ap.parse_args()
 
     if args.mode == "pretrain":
