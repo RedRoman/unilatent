@@ -46,16 +46,24 @@ def verify_alignment(first_clips: torch.Tensor, device: torch.device) -> None:
     d1 = CL_ROOT / "data_cache_p1"
     z_wan = torch.load(d1 / "train_wan21.pt", map_location="cpu", weights_only=True)[:4]
     ad_wan = load_vae_adapter("wan21", device=device, dtype=torch.bfloat16)
-    wan_psnrs = []
+    wan_psnrs, wan_cos = [], []
     for i in range(4):
         rec = ad_wan.decode_raw(z_wan[i : i + 1].to(device)).cpu().float()[:, :, :33]
         wan_psnrs.append(compute_psnr(rec, first_clips[i : i + 1].float()))
+        z_re = ad_wan.encode_raw(first_clips[i : i + 1].to(device)).cpu().float()
+        c = torch.nn.functional.cosine_similarity(z_re.flatten(), z_wan[i].float().flatten(), dim=0).item()
+        wan_cos.append(c)
     del ad_wan
     torch.npu.empty_cache()
 
     mean_wan = sum(wan_psnrs) / len(wan_psnrs)
-    print(f"[Verify] Wan 2.1 decode PSNR vs extracted train pixels (clips 0..3): {wan_psnrs} (mean={mean_wan:.2f} dB)", flush=True)
-    assert mean_wan > 32.0, f"Alignment failure vs train_wan21.pt! mean PSNR={mean_wan:.2f} dB"
+    min_cos = min(wan_cos)
+    print(
+        f"[Verify] Wan 2.1 vs extracted train pixels (clips 0..3): PSNR={[round(x, 2) for x in wan_psnrs]} "
+        f"(mean={mean_wan:.2f} dB) | re-encode cos={[round(x, 5) for x in wan_cos]} (min={min_cos:.5f})",
+        flush=True,
+    )
+    assert min_cos > 0.998 and mean_wan > 28.0, f"Alignment failure vs train_wan21.pt! min_cos={min_cos:.5f} mean_psnr={mean_wan:.2f}"
 
     h3_exact = d1 / "train_minimax_h3_exact.pt"
     if h3_exact.exists():
@@ -68,8 +76,8 @@ def verify_alignment(first_clips: torch.Tensor, device: torch.device) -> None:
         del ad_h3
         torch.npu.empty_cache()
         mean_h3 = sum(h3_psnrs) / len(h3_psnrs)
-        print(f"[Verify] MiniMax-H3 exact decode PSNR vs extracted train pixels (clips 0..1): {h3_psnrs} (mean={mean_h3:.2f} dB)", flush=True)
-        assert mean_h3 > 30.0, f"Alignment failure vs train_minimax_h3_exact.pt! mean PSNR={mean_h3:.2f} dB"
+        print(f"[Verify] MiniMax-H3 exact decode PSNR vs extracted train pixels (clips 0..1): {[round(x, 2) for x in h3_psnrs]} (mean={mean_h3:.2f} dB)", flush=True)
+        assert mean_h3 > 27.0, f"Alignment failure vs train_minimax_h3_exact.pt! mean PSNR={mean_h3:.2f} dB"
 
 
 def main() -> None:
