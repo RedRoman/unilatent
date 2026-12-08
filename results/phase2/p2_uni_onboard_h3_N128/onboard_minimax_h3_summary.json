@@ -1,0 +1,195 @@
+{
+  "new_vae": "minimax_h3",
+  "num_samples": 128,
+  "steps": 2000,
+  "train_min": 12.2,
+  "plugin_params": {
+    "interface_m": 2.273,
+    "endpoint_m": 2.272,
+    "total_m": 4.545
+  },
+  "ood_hr_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 27.674,
+      "ssim": 0.8592,
+      "tpsnr": 36.182,
+      "lpips": 0.2323
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 23.466,
+        "ssim": 0.8061,
+        "tpsnr": 34.88,
+        "lpips": 0.2724
+      },
+      "vs_gt": {
+        "psnr": 23.343,
+        "ssim": 0.7884,
+        "tpsnr": 34.986,
+        "lpips": 0.2729
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 22.764,
+        "ssim": 0.7966,
+        "tpsnr": 33.099,
+        "lpips": 0.2784
+      },
+      "vs_gt": {
+        "psnr": 22.537,
+        "ssim": 0.7666,
+        "tpsnr": 32.995,
+        "lpips": 0.305
+      }
+    },
+    "wan22->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 22.646,
+        "ssim": 0.7946,
+        "tpsnr": 33.065,
+        "lpips": 0.293
+      },
+      "vs_gt": {
+        "psnr": 22.353,
+        "ssim": 0.7643,
+        "tpsnr": 32.969,
+        "lpips": 0.3197
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 22.878,
+        "ssim": 0.7925,
+        "tpsnr": 33.088,
+        "lpips": 0.2878
+      },
+      "vs_gt": {
+        "psnr": 22.601,
+        "ssim": 0.7623,
+        "tpsnr": 32.991,
+        "lpips": 0.3144
+      }
+    },
+    "sd21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 22.876,
+        "ssim": 0.7951,
+        "tpsnr": 32.992,
+        "lpips": 0.2848
+      },
+      "vs_gt": {
+        "psnr": 22.591,
+        "ssim": 0.7639,
+        "tpsnr": 32.894,
+        "lpips": 0.3124
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 23.332,
+        "ssim": 0.7944,
+        "tpsnr": 35.067,
+        "lpips": 0.2893
+      },
+      "vs_gt": {
+        "psnr": 23.296,
+        "ssim": 0.7904,
+        "tpsnr": 35.109,
+        "lpips": 0.2916
+      }
+    },
+    "minimax_h3->cogvideox": {
+      "vs_oracle": {
+        "psnr": 24.09,
+        "ssim": 0.8175,
+        "tpsnr": 35.592,
+        "lpips": 0.2813
+      },
+      "vs_gt": {
+        "psnr": 23.898,
+        "ssim": 0.8026,
+        "tpsnr": 35.496,
+        "lpips": 0.2834
+      }
+    },
+    "minimax_h3->sd21": {
+      "vs_oracle": {
+        "psnr": 23.632,
+        "ssim": 0.8009,
+        "tpsnr": 34.07,
+        "lpips": 0.2793
+      },
+      "vs_gt": {
+        "psnr": 23.529,
+        "ssim": 0.7942,
+        "tpsnr": 34.205,
+        "lpips": 0.2876
+      }
+    }
+  },
+  "ood_long_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 24.772,
+      "ssim": 0.7437,
+      "tpsnr": 32.109,
+      "lpips": 0.3946
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 21.526,
+        "ssim": 0.671,
+        "tpsnr": 30.893,
+        "lpips": 0.3721
+      },
+      "vs_gt": {
+        "psnr": 21.348,
+        "ssim": 0.6487,
+        "tpsnr": 30.537,
+        "lpips": 0.3846
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.388,
+        "ssim": 0.5988,
+        "tpsnr": 29.467,
+        "lpips": 0.3539
+      },
+      "vs_gt": {
+        "psnr": 19.936,
+        "ssim": 0.5684,
+        "tpsnr": 29.031,
+        "lpips": 0.3695
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.393,
+        "ssim": 0.5986,
+        "tpsnr": 29.593,
+        "lpips": 0.3542
+      },
+      "vs_gt": {
+        "psnr": 19.933,
+        "ssim": 0.5674,
+        "tpsnr": 29.137,
+        "lpips": 0.3678
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 21.351,
+        "ssim": 0.6525,
+        "tpsnr": 30.908,
+        "lpips": 0.3935
+      },
+      "vs_gt": {
+        "psnr": 21.242,
+        "ssim": 0.6419,
+        "tpsnr": 30.711,
+        "lpips": 0.4042
+      }
+    }
+  }
+}

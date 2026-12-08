@@ -1,0 +1,195 @@
+{
+  "new_vae": "minimax_h3",
+  "num_samples": 1024,
+  "steps": 2500,
+  "train_min": 15.07,
+  "plugin_params": {
+    "interface_m": 2.273,
+    "endpoint_m": 2.272,
+    "total_m": 4.545
+  },
+  "ood_hr_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 27.674,
+      "ssim": 0.8592,
+      "tpsnr": 36.182,
+      "lpips": 0.2323
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 24.502,
+        "ssim": 0.8225,
+        "tpsnr": 35.004,
+        "lpips": 0.2603
+      },
+      "vs_gt": {
+        "psnr": 24.343,
+        "ssim": 0.8044,
+        "tpsnr": 35.136,
+        "lpips": 0.2613
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.699,
+        "ssim": 0.8136,
+        "tpsnr": 33.639,
+        "lpips": 0.2532
+      },
+      "vs_gt": {
+        "psnr": 23.278,
+        "ssim": 0.7851,
+        "tpsnr": 33.525,
+        "lpips": 0.281
+      }
+    },
+    "wan22->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.137,
+        "ssim": 0.8089,
+        "tpsnr": 33.548,
+        "lpips": 0.2678
+      },
+      "vs_gt": {
+        "psnr": 22.688,
+        "ssim": 0.7828,
+        "tpsnr": 33.442,
+        "lpips": 0.2955
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.553,
+        "ssim": 0.8084,
+        "tpsnr": 33.599,
+        "lpips": 0.2625
+      },
+      "vs_gt": {
+        "psnr": 23.073,
+        "ssim": 0.7813,
+        "tpsnr": 33.497,
+        "lpips": 0.2903
+      }
+    },
+    "sd21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.597,
+        "ssim": 0.8126,
+        "tpsnr": 33.582,
+        "lpips": 0.2584
+      },
+      "vs_gt": {
+        "psnr": 23.107,
+        "ssim": 0.7821,
+        "tpsnr": 33.465,
+        "lpips": 0.2871
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 24.078,
+        "ssim": 0.8081,
+        "tpsnr": 35.167,
+        "lpips": 0.2805
+      },
+      "vs_gt": {
+        "psnr": 24.038,
+        "ssim": 0.8039,
+        "tpsnr": 35.213,
+        "lpips": 0.2831
+      }
+    },
+    "minimax_h3->cogvideox": {
+      "vs_oracle": {
+        "psnr": 25.395,
+        "ssim": 0.8334,
+        "tpsnr": 35.706,
+        "lpips": 0.2688
+      },
+      "vs_gt": {
+        "psnr": 24.936,
+        "ssim": 0.8178,
+        "tpsnr": 35.647,
+        "lpips": 0.2716
+      }
+    },
+    "minimax_h3->sd21": {
+      "vs_oracle": {
+        "psnr": 24.811,
+        "ssim": 0.8124,
+        "tpsnr": 34.164,
+        "lpips": 0.266
+      },
+      "vs_gt": {
+        "psnr": 24.702,
+        "ssim": 0.8062,
+        "tpsnr": 34.303,
+        "lpips": 0.2749
+      }
+    }
+  },
+  "ood_long_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 24.772,
+      "ssim": 0.7437,
+      "tpsnr": 32.109,
+      "lpips": 0.3946
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 22.291,
+        "ssim": 0.7016,
+        "tpsnr": 30.988,
+        "lpips": 0.3628
+      },
+      "vs_gt": {
+        "psnr": 22.091,
+        "ssim": 0.6769,
+        "tpsnr": 30.627,
+        "lpips": 0.3758
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.467,
+        "ssim": 0.6083,
+        "tpsnr": 29.53,
+        "lpips": 0.3465
+      },
+      "vs_gt": {
+        "psnr": 19.987,
+        "ssim": 0.5776,
+        "tpsnr": 29.097,
+        "lpips": 0.3603
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.483,
+        "ssim": 0.6083,
+        "tpsnr": 29.656,
+        "lpips": 0.3477
+      },
+      "vs_gt": {
+        "psnr": 19.99,
+        "ssim": 0.5774,
+        "tpsnr": 29.202,
+        "lpips": 0.362
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 22.087,
+        "ssim": 0.68,
+        "tpsnr": 31.016,
+        "lpips": 0.3887
+      },
+      "vs_gt": {
+        "psnr": 21.965,
+        "ssim": 0.6689,
+        "tpsnr": 30.817,
+        "lpips": 0.3996
+      }
+    }
+  }
+}

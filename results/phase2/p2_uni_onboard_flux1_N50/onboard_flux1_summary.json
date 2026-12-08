@@ -1,0 +1,114 @@
+{
+  "new_vae": "flux1",
+  "num_samples": 50,
+  "steps": 1500,
+  "train_min": 5.2,
+  "plugin_params": {
+    "interface_m": 0.985,
+    "endpoint_m": 0.984,
+    "total_m": 1.969
+  },
+  "ood_1024_2d": {
+    "pixel_anchor_2d_ceiling": {
+      "psnr": 33.221,
+      "ssim": 0.9346,
+      "lpips": 0.1085
+    },
+    "flux1->sd21": {
+      "vs_oracle": {
+        "psnr": 30.128,
+        "ssim": 0.8922,
+        "lpips": 0.1133
+      },
+      "vs_gt": {
+        "psnr": 29.909,
+        "ssim": 0.8833,
+        "lpips": 0.1188
+      }
+    },
+    "sd21->flux1": {
+      "vs_oracle": {
+        "psnr": 29.728,
+        "ssim": 0.9156,
+        "lpips": 0.1323
+      },
+      "vs_gt": {
+        "psnr": 29.2,
+        "ssim": 0.9066,
+        "lpips": 0.136
+      }
+    },
+    "sdxl->flux1": {
+      "vs_oracle": {
+        "psnr": 29.257,
+        "ssim": 0.9118,
+        "lpips": 0.156
+      },
+      "vs_gt": {
+        "psnr": 28.483,
+        "ssim": 0.9012,
+        "lpips": 0.1604
+      }
+    },
+    "wan22->flux1": {
+      "vs_oracle": {
+        "psnr": 29.614,
+        "ssim": 0.9232,
+        "lpips": 0.1229
+      },
+      "vs_gt": {
+        "psnr": 28.819,
+        "ssim": 0.9129,
+        "lpips": 0.1273
+      }
+    },
+    "dcae32->flux1": {
+      "vs_oracle": {
+        "psnr": 26.745,
+        "ssim": 0.8723,
+        "lpips": 0.2263
+      },
+      "vs_gt": {
+        "psnr": 26.231,
+        "ssim": 0.8637,
+        "lpips": 0.2317
+      }
+    },
+    "flux1->sdxl": {
+      "vs_oracle": {
+        "psnr": 29.078,
+        "ssim": 0.8798,
+        "lpips": 0.2073
+      },
+      "vs_gt": {
+        "psnr": 28.861,
+        "ssim": 0.8638,
+        "lpips": 0.2122
+      }
+    },
+    "flux1->wan22": {
+      "vs_oracle": {
+        "psnr": 29.926,
+        "ssim": 0.9132,
+        "lpips": 0.1168
+      },
+      "vs_gt": {
+        "psnr": 29.874,
+        "ssim": 0.905,
+        "lpips": 0.1146
+      }
+    },
+    "flux1->dcae32": {
+      "vs_oracle": {
+        "psnr": 26.588,
+        "ssim": 0.8572,
+        "lpips": 0.1381
+      },
+      "vs_gt": {
+        "psnr": 26.528,
+        "ssim": 0.854,
+        "lpips": 0.1384
+      }
+    }
+  }
+}

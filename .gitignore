@@ -10,6 +10,7 @@ __pycache__/
 *.partial
 runs/
 visual_qc/
+results_phase2/
 checkpoints/
 data/
 logs/
