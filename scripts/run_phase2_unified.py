@@ -99,11 +99,13 @@ def make_smooth_spatial_mask(b: int, h_lat: int, w_lat: int, device: torch.devic
 class EMAHelper:
     def __init__(self, module: nn.Module, decay: float = 0.995):
         self.decay = decay
+        self.step = 0
         self.shadow = {k: v.detach().clone().float() for k, v in module.state_dict().items()}
 
     @torch.no_grad()
     def update(self, module: nn.Module) -> None:
-        d = self.decay
+        self.step += 1
+        d = min(self.decay, (1.0 + self.step) / (10.0 + self.step))
         for k, v in module.state_dict().items():
             if v.dtype.is_floating_point:
                 self.shadow[k].mul_(d).add_(v.detach().float(), alpha=1.0 - d)
@@ -272,7 +274,8 @@ def run_pretrain(args: argparse.Namespace) -> None:
         n_high=args.n_high,
         n_mid=args.n_mid,
         n_attn=args.n_attn,
-        bound_scale=6.0,
+        bound_scale=args.bound_scale,
+        per_frame_norm=args.per_frame_norm,
     ).to(device)
     plugins = nn.ModuleDict({
         v: VAEPlugin3D(VAE_SPECS_3D[v], backbone, stem_dim=args.stem_dim)
@@ -312,7 +315,11 @@ def run_pretrain(args: argparse.Namespace) -> None:
         opt.zero_grad(set_to_none=True)
 
         # ---- 1. 3D Video Half-Step (B_vid, 33x256x256) ----
-        v_src, v_tgt = random.choice(vid_pairs)
+        if args.self_prob > 0.0 and random.random() < args.self_prob:
+            v_src = random.choice(KNOWN_3D_VAES)
+            v_tgt = v_src
+        else:
+            v_src, v_tgt = random.choice(vid_pairs)
         v_idx = torch.randint(0, n_vid, (args.batch_vid,))
         x_vid = vid_train["pixels"][v_idx].to(device, dtype=torch.bfloat16)
         z_vsrc = vid_train[v_src][v_idx].to(device, dtype=torch.bfloat16)
@@ -332,7 +339,7 @@ def run_pretrain(args: argparse.Namespace) -> None:
         l_ali_v, cos_v = invariant_align_loss_3d(u_src_v, u_pix_v.detach())
         l_x2t_v = loss_fn(z_tgt_src_v, z_vtgt, plugins[v_tgt].endpoint.z_std, ch_weights[v_tgt])
 
-        loss_vid = 1.0 * l_x2t_v + 0.8 * l_a2t_v + 0.6 * l_pix_v + 0.45 * l_ali_v + 0.15 * l_var_v
+        loss_vid = 1.0 * l_x2t_v + 0.8 * l_a2t_v + args.w_pix * l_pix_v + 0.45 * l_ali_v + 0.15 * l_var_v
 
         # 25% 3D In-Latent Alpha Compositing Consistency
         if random.random() < 0.25 and args.batch_vid >= 2:
@@ -350,7 +357,11 @@ def run_pretrain(args: argparse.Namespace) -> None:
         i_src, i_tgt = "-", "-"
         l_x2t_i_val, l_pix_i_val, cos_i, u_std_i = 0.0, 0.0, 0.0, 0.0
         if not args.video_only:
-            i_src, i_tgt = random.choice(img_pairs)
+            if args.self_prob > 0.0 and random.random() < args.self_prob:
+                i_src = random.choice(KNOWN_2D_VAES)
+                i_tgt = i_src
+            else:
+                i_src, i_tgt = random.choice(img_pairs)
             i_idx = torch.randint(0, n_img, (args.batch_img,))
             x_img = img_train["pixels"][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
             z_isrc = img_train[i_src][i_idx].unsqueeze(2).to(device, dtype=torch.bfloat16)
@@ -370,7 +381,7 @@ def run_pretrain(args: argparse.Namespace) -> None:
             l_ali_i, cos_i = invariant_align_loss_3d(u_src_i, u_pix_i.detach())
             l_x2t_i = loss_fn(z_tgt_src_i, z_itgt, plugins[i_tgt].endpoint.z_std, ch_weights[i_tgt])
 
-            loss_img = 1.0 * l_x2t_i + 0.8 * l_a2t_i + 0.6 * l_pix_i + 0.45 * l_ali_i + 0.15 * l_var_i
+            loss_img = 1.0 * l_x2t_i + 0.8 * l_a2t_i + args.w_pix * l_pix_i + 0.45 * l_ali_i + 0.15 * l_var_i
 
             # 25% 2D In-Latent Alpha Compositing Consistency
             if random.random() < 0.25 and args.batch_img >= 2:
@@ -486,6 +497,8 @@ def _save_pretrain_ckpt(
         "base_dim": args.base_dim,
         "mid_dim": args.mid_dim,
         "invariant_ch": args.invariant_ch,
+        "bound_scale": args.bound_scale,
+        "per_frame_norm": args.per_frame_norm,
         "n_high": args.n_high,
         "n_mid": args.n_mid,
         "n_attn": args.n_attn,
@@ -517,7 +530,8 @@ def load_frozen_backbone_and_known(
         n_high=cfg["n_high"],
         n_mid=cfg["n_mid"],
         n_attn=cfg["n_attn"],
-        bound_scale=6.0,
+        bound_scale=cfg.get("bound_scale", 6.0),
+        per_frame_norm=cfg.get("per_frame_norm", False),
     ).to(device)
     backbone.load_state_dict(bb_ck["state"])
     backbone.eval().requires_grad_(False)
@@ -707,6 +721,10 @@ def main() -> None:
     ap.add_argument("--base-dim", type=int, default=256)
     ap.add_argument("--mid-dim", type=int, default=384)
     ap.add_argument("--invariant-ch", type=int, default=64)
+    ap.add_argument("--bound-scale", type=float, default=6.0)
+    ap.add_argument("--per-frame-norm", action="store_true")
+    ap.add_argument("--self-prob", type=float, default=0.0)
+    ap.add_argument("--w-pix", type=float, default=0.6)
     ap.add_argument("--stem-dim", type=int, default=128)
     ap.add_argument("--n-high", type=int, default=3)
     ap.add_argument("--n-mid", type=int, default=3)

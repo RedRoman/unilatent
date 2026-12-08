@@ -205,6 +205,14 @@ class ReplicateTemporalConv3d(nn.Module):
         return self.conv(xp)
 
 
+def _gn_5d(norm: nn.GroupNorm, x: torch.Tensor, per_frame: bool) -> torch.Tensor:
+    if (not per_frame) or x.shape[2] <= 1:
+        return norm(x)
+    b, c, t, h, w = x.shape
+    y = norm(x.permute(0, 2, 1, 3, 4).reshape(b * t, c, h, w))
+    return y.reshape(b, t, c, h, w).permute(0, 2, 1, 3, 4).contiguous()
+
+
 class MultiScaleSTBlock3D(nn.Module):
     """
     Unified 2D+3D spatiotemporal block:
@@ -212,9 +220,10 @@ class MultiScaleSTBlock3D(nn.Module):
       - Zero-init temporal residual branch activates ONLY when T>1, guaranteeing clean 2D/3D sharing.
     """
 
-    def __init__(self, channels: int, mlp_ratio: float = 1.5):
+    def __init__(self, channels: int, mlp_ratio: float = 1.5, per_frame_norm: bool = False):
         super().__init__()
         self.channels = channels
+        self.per_frame_norm = per_frame_norm
         hid = max(64, int(round(channels * mlp_ratio / 32)) * 32)
         self.norm1 = _gn(channels)
         self.conv3 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
@@ -249,8 +258,8 @@ class MultiScaleSTBlock3D(nn.Module):
 
         out = x2d.reshape(b, t, c, h, w).permute(0, 2, 1, 3, 4).contiguous()
         if t > 1:
-            ht = self.t_conv1(F.silu(self.t_norm1(out)))
-            out = out + self.t_conv2(F.silu(self.t_norm2(ht)))
+            ht = self.t_conv1(F.silu(_gn_5d(self.t_norm1, out, self.per_frame_norm)))
+            out = out + self.t_conv2(F.silu(_gn_5d(self.t_norm2, ht, self.per_frame_norm)))
         return out
 
 
@@ -308,13 +317,15 @@ class CanonicalUNetHalf3D(nn.Module):
         n_attn: int = 2,
         num_heads: int = 8,
         bound_scale: float = 0.0,
+        per_frame_norm: bool = False,
     ):
         super().__init__()
+        self.per_frame_norm = per_frame_norm
         self.in_proj = nn.Conv3d(in_dim, base_dim, kernel_size=1) if in_dim != base_dim else nn.Identity()
-        self.pre_blocks = nn.ModuleList([MultiScaleSTBlock3D(base_dim) for _ in range(n_high)])
+        self.pre_blocks = nn.ModuleList([MultiScaleSTBlock3D(base_dim, per_frame_norm=per_frame_norm) for _ in range(n_high)])
 
         self.down = nn.Conv2d(base_dim, mid_dim, kernel_size=3, stride=2, padding=1)
-        self.mid_blocks = nn.ModuleList([MultiScaleSTBlock3D(mid_dim) for _ in range(n_mid)])
+        self.mid_blocks = nn.ModuleList([MultiScaleSTBlock3D(mid_dim, per_frame_norm=per_frame_norm) for _ in range(n_mid)])
         self.mid_s_attns = nn.ModuleList([
             Windowed2DRoPEAttn(mid_dim, num_heads=num_heads, win_size=8, shift_size=0 if i % 2 == 0 else 4)
             for i in range(n_attn)
@@ -323,7 +334,7 @@ class CanonicalUNetHalf3D(nn.Module):
 
         self.up_conv = nn.Conv2d(mid_dim, base_dim, kernel_size=3, padding=1)
         self.skip_fuse = nn.Conv3d(base_dim * 2, base_dim, kernel_size=1)
-        self.post_blocks = nn.ModuleList([MultiScaleSTBlock3D(base_dim) for _ in range(n_high)])
+        self.post_blocks = nn.ModuleList([MultiScaleSTBlock3D(base_dim, per_frame_norm=per_frame_norm) for _ in range(n_high)])
 
         self.out_norm = _gn(base_dim)
         self.out_proj = nn.Conv3d(base_dim, out_dim, kernel_size=1)
@@ -362,7 +373,7 @@ class CanonicalUNetHalf3D(nn.Module):
         for blk in self.post_blocks:
             h = blk(h)
 
-        out = self.out_proj(F.silu(self.out_norm(h))) + self.direct_skip(x)
+        out = self.out_proj(F.silu(_gn_5d(self.out_norm, h, self.per_frame_norm))) + self.direct_skip(x)
         if self.bound_scale > 0.0:
             out = self.bound_scale * torch.tanh(out / self.bound_scale)
         return out
@@ -444,24 +455,28 @@ class SharedInvariantBackbone3D(nn.Module):
         n_attn: int = 2,
         num_heads: int = 8,
         bound_scale: float = 6.0,
+        per_frame_norm: bool = False,
     ):
         super().__init__()
         self.base_dim = base_dim
         self.mid_dim = mid_dim
         self.invariant_ch = invariant_ch
         self.bound_scale = bound_scale
+        self.per_frame_norm = per_frame_norm
 
         self.b_enc = CanonicalUNetHalf3D(
             in_dim=base_dim, out_dim=invariant_ch,
             base_dim=base_dim, mid_dim=mid_dim,
             n_high=n_high, n_mid=n_mid, n_attn=n_attn,
             num_heads=num_heads, bound_scale=bound_scale,
+            per_frame_norm=per_frame_norm,
         )
         self.b_dec = CanonicalUNetHalf3D(
             in_dim=invariant_ch, out_dim=base_dim,
             base_dim=base_dim, mid_dim=mid_dim,
             n_high=n_high, n_mid=n_mid, n_attn=n_attn,
             num_heads=num_heads, bound_scale=0.0,
+            per_frame_norm=per_frame_norm,
         )
         self.pix_interface = PixelAnchorInterface3D(out_dim=base_dim)
         self.pix_endpoint = PixelAnchorEndpoint3D(in_dim=base_dim)
