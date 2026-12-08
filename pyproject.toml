@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unilatent"
+version = "0.1.0"
+description = "UniLatent: A Pretrained Invariant Latent Backbone for Plug-and-Play Cross-VAE Interoperability"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "scipy",
+    "einops",
+    "diffusers>=0.34",
+    "lpips",
+    "Pillow",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
