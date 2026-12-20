@@ -1,0 +1,260 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahmed et~al.(1974)Ahmed, Natarajan, and Rao]{ahmed1974dct}
+Ahmed, N., Natarajan, T., and Rao, K.~R.
+\newblock Discrete cosine transform.
+\newblock \emph{IEEE Transactions on Computers}, C-23\penalty0 (1):\penalty0
+  90--93, 1974.
+
+\bibitem[Arvanitidis et~al.(2018)Arvanitidis, Hansen, and
+  Hauberg]{arvanitidis2018latent}
+Arvanitidis, G., Hansen, L.~K., and Hauberg, S.
+\newblock Latent space oddity: On the curvature of deep generative models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Bansal et~al.(2021)Bansal, Nakkiran, and Barak]{bansal2021stitching}
+Bansal, Y., Nakkiran, P., and Barak, B.
+\newblock Revisiting model stitching to compare neural representations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~34, pp.\  225--236, 2021.
+
+\bibitem[{Black Forest Labs}(2024)]{bfl2024flux}
+{Black Forest Labs}.
+\newblock {FLUX.1}: Open-weight rectified flow transformer for text-to-image
+  generation.
+\newblock \url{https://github.com/black-forest-labs/flux}, 2024.
+
+\bibitem[Blau \& Michaeli(2018)Blau and Michaeli]{blau2018perception}
+Blau, Y. and Michaeli, T.
+\newblock The perception-distortion tradeoff.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  6228--6237, 2018.
+
+\bibitem[Chen et~al.(2026)Chen, Sun, and Yuan]{chen2026cmuon}
+Chen, C., Sun, P., and Yuan, K.
+\newblock {CMuon}: Accelerating and stabilizing diffusion transformer training
+  via chunked momentum orthogonalization.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2026.
+
+\bibitem[Chen et~al.(2025)Chen, Cai, Chen, Xie, Yang, Tang, Li, Lu, and
+  Han]{chen2025dcae}
+Chen, J., Cai, H., Chen, J., Xie, E., Yang, S., Tang, H., Li, M., Lu, Y., and
+  Han, S.
+\newblock Deep compression autoencoder for efficient high-resolution diffusion
+  models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Ding et~al.(2022)Ding, Ma, Wang, and Simoncelli]{ding2022dists}
+Ding, K., Ma, K., Wang, S., and Simoncelli, E.~P.
+\newblock Image quality assessment: Unifying structure and texture similarity.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence
+  (TPAMI)}, 44\penalty0 (5):\penalty0 2567--2581, 2022.
+
+\bibitem[Esser et~al.(2021)Esser, Rombach, and Ommer]{esser2021taming}
+Esser, P., Rombach, R., and Ommer, B.
+\newblock Taming transformers for high-resolution image synthesis.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  12873--12883, 2021.
+
+\bibitem[{Genmo Team}(2024)]{genmo2024mochi1}
+{Genmo Team}.
+\newblock {Mochi 1}: Open-weight video generation model with asymmetric
+  diffusion transformer.
+\newblock \url{https://github.com/genmoai/mochi}, 2024.
+
+\bibitem[HaCohen et~al.(2025)HaCohen, Chiprut, Brazowski, Shalem, Moshe,
+  Richardson, Levin, Shiran, Zabari, Gordon, Panet, Weissbuch, Kulikov,
+  Bitterman, Melumian, and Bibi]{hacohen2025ltxvideo}
+HaCohen, Y., Chiprut, N., Brazowski, B., Shalem, D., Moshe, D., Richardson, E.,
+  Levin, E., Shiran, G., Zabari, N., Gordon, O., Panet, P., Weissbuch, S.,
+  Kulikov, V., Bitterman, Y., Melumian, Z., and Bibi, O.
+\newblock {LTX-Video}: Realtime video latent diffusion.
+\newblock \emph{arXiv preprint arXiv:2501.00103}, 2025.
+
+\bibitem[HaCohen et~al.(2026)HaCohen, Brazowski, Chiprut,
+  et~al.]{hacohen2026ltx2}
+HaCohen, Y., Brazowski, B., Chiprut, N., et~al.
+\newblock {LTX-2}: Efficient joint audio-visual foundation model.
+\newblock \emph{arXiv preprint arXiv:2601.03233}, 2026.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
+  Chen, W.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Huang et~al.(2024)Huang, Gokaslan, Kuleshov, and
+  Tompkin]{huang2024r3gan}
+Huang, Y., Gokaslan, A., Kuleshov, V., and Tompkin, J.
+\newblock The {GAN} is dead; long live the {GAN}! a modern {GAN} baseline.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Kingma \& Welling(2014)Kingma and Welling]{kingma2014vae}
+Kingma, D.~P. and Welling, M.
+\newblock Auto-encoding variational bayes.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2014.
+
+\bibitem[Kong et~al.(2024)Kong, Tian, Zhang, Min, Dai, Zhou, Xiong, Li, Wu,
+  Zhang, et~al.]{kong2024hunyuanvideo}
+Kong, W., Tian, Q., Zhang, Z., Min, R., Dai, Z., Zhou, J., Xiong, J., Li, X.,
+  Wu, B., Zhang, J., et~al.
+\newblock {HunyuanVideo}: A systematic framework for large video generative
+  models.
+\newblock \emph{arXiv preprint arXiv:2412.03603}, 2024.
+
+\bibitem[Kornblith et~al.(2019)Kornblith, Norouzi, Lee, and
+  Hinton]{kornblith2019cka}
+Kornblith, S., Norouzi, M., Lee, H., and Hinton, G.
+\newblock Similarity of neural network representations revisited.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pp.\
+  3519--3529, 2019.
+
+\bibitem[Kouzelis et~al.(2025)Kouzelis, Kakogeorgiou, Gidaris, and
+  Komodakis]{kouzelis2025eqvae}
+Kouzelis, T., Kakogeorgiou, I., Gidaris, S., and Komodakis, N.
+\newblock {EQ-VAE}: Equivariance regularized latent space for improved
+  generative image modeling.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+
+\bibitem[Lenc \& Vedaldi(2015)Lenc and Vedaldi]{lenc2015understanding}
+Lenc, K. and Vedaldi, A.
+\newblock Understanding image representations by measuring their equivariance
+  and equivalence.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  991--999, 2015.
+
+\bibitem[Leng et~al.(2025)Leng, Singh, Hou, Xing, Xie, and
+  Zheng]{leng2025repae}
+Leng, X., Singh, J., Hou, Y., Xing, Z., Xie, S., and Zheng, L.
+\newblock {REPA-E}: Unlocking {VAE} for end-to-end tuning of latent diffusion
+  transformers.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2025.
+
+\bibitem[Lipman et~al.(2023)Lipman, Chen, Ben-Hamu, Nickel, and
+  Le]{lipman2023flow}
+Lipman, Y., Chen, R. T.~Q., Ben-Hamu, H., Nickel, M., and Le, M.
+\newblock Flow matching for generative modeling.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Liu et~al.(2023)Liu, Gong, and Liu]{liu2023rectified}
+Liu, X., Gong, C., and Liu, Q.
+\newblock Flow straight and fast: Learning to generate and transfer data with
+  rectified flow.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Meng et~al.(2022)Meng, He, Song, Song, Wu, Zhu, and
+  Ermon]{meng2022sdedit}
+Meng, C., He, Y., Song, Y., Song, J., Wu, J., Zhu, J.-Y., and Ermon, S.
+\newblock {SDEdit}: Guided image synthesis and editing with stochastic
+  differential equations.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Moschella et~al.(2023)Moschella, Maiorca, Fumero, Norelli, Locatello,
+  and Rodol{\`a}]{moschella2023relative}
+Moschella, L., Maiorca, V., Fumero, M., Norelli, A., Locatello, F., and
+  Rodol{\`a}, E.
+\newblock Relative representations enable zero-shot latent space communication.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Nguyen et~al.(2026)Nguyen, Nguyen, Vu, Dao, Nguyen, Dao, Nguyen, Tran,
+  Nguyen, Nguyen, Pham, Metaxas, Patel, and Tran]{nguyen2026crossspace}
+Nguyen, A., Nguyen, N., Vu, H.~D., Dao, T., Nguyen, V., Dao, M.~Q., Nguyen, K.,
+  Tran, T. B.~C., Nguyen, P., Nguyen, K., Pham, C., Metaxas, D.~N., Patel,
+  V.~M., and Tran, A.
+\newblock {Cross-Space Distillation}: Teaching one-step students with modern
+  diffusion teachers.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, 2026.
+\newblock arXiv:2606.32020.
+
+\bibitem[Peebles \& Xie(2023)Peebles and Xie]{peebles2023dit}
+Peebles, W. and Xie, S.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, pp.\  4195--4205, 2023.
+
+\bibitem[Podell et~al.(2024)Podell, English, Lacey, Blattmann, Dockhorn,
+  M{\"u}ller, Penna, and Rombach]{podell2024sdxl}
+Podell, D., English, Z., Lacey, K., Blattmann, A., Dockhorn, T., M{\"u}ller,
+  J., Penna, J., and Rombach, R.
+\newblock {SDXL}: Improving latent diffusion models for high-resolution image
+  synthesis.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Rombach et~al.(2022)Rombach, Blattmann, Lorenz, Esser, and
+  Ommer]{rombach2022ldm}
+Rombach, R., Blattmann, A., Lorenz, D., Esser, P., and Ommer, B.
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  10684--10695, 2022.
+
+\bibitem[Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu]{su2024roformer}
+Su, J., Ahmed, M., Lu, Y., Pan, S., Bo, W., and Liu, Y.
+\newblock {RoFormer}: Enhanced transformer with rotary position embedding.
+\newblock \emph{Neurocomputing}, 568:\penalty0 127063, 2024.
+
+\bibitem[{Team Wan} et~al.(2025){Team Wan}, Wang, Ai, Wen, Mao, Xie, Chen, Yu,
+  Zhao, Yang, et~al.]{wan2025wan}
+{Team Wan}, Wang, A., Ai, B., Wen, B., Mao, C., Xie, C.-W., Chen, D., Yu, F.,
+  Zhao, H., Yang, J., et~al.
+\newblock Wan: Open and advanced large-scale video generative models.
+\newblock \emph{arXiv preprint arXiv:2503.20314}, 2025.
+
+\bibitem[Yang et~al.(2025)Yang, Teng, Zheng, Ding, Huang, Xu, Yang, Hong,
+  Zhang, Feng, Yin, Zhang, Wang, Cheng, Xu, Gu, Dong, and
+  Tang]{yang2025cogvideox}
+Yang, Z., Teng, J., Zheng, W., Ding, M., Huang, S., Xu, J., Yang, Y., Hong, W.,
+  Zhang, X., Feng, G., Yin, D., Zhang, Y., Wang, W., Cheng, Y., Xu, B., Gu, X.,
+  Dong, Y., and Tang, J.
+\newblock {CogVideoX}: Text-to-video diffusion models with an expert
+  transformer.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Yu et~al.(2024)Yu, Lezama, Gundavarapu, Versari, Sohn, Minnen, Cheng,
+  Birodkar, Gupta, Gu, Hauptmann, et~al.]{yu2024magvit2}
+Yu, L., Lezama, J., Gundavarapu, N.~B., Versari, L., Sohn, K., Minnen, D.,
+  Cheng, Y., Birodkar, V., Gupta, A., Gu, X., Hauptmann, A.~G., et~al.
+\newblock Language model beats diffusion -- tokenizer is key to visual
+  generation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Zhang(2019)]{zhang2019blurpool}
+Zhang, R.
+\newblock Making convolutional networks shift-invariant again.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  volume~97, pp.\  7324--7334, 2019.
+
+\bibitem[Zhang et~al.(2018)Zhang, Isola, Efros, Shechtman, and
+  Wang]{zhang2018lpips}
+Zhang, R., Isola, P., Efros, A.~A., Shechtman, E., and Wang, O.
+\newblock The unreasonable effectiveness of deep features as a perceptual
+  metric.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  586--595, 2018.
+
+\bibitem[Zhu et~al.(2017)Zhu, Park, Isola, and Efros]{zhu2017cyclegan}
+Zhu, J.-Y., Park, T., Isola, P., and Efros, A.~A.
+\newblock Unpaired image-to-image translation using cycle-consistent
+  adversarial networks.
+\newblock In \emph{Proceedings of the IEEE International Conference on Computer
+  Vision (ICCV)}, 2017.
+
+\end{thebibliography}

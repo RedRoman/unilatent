@@ -1,0 +1,47 @@
+{
+  "app3a_flux_to_wan22_i2v_24": {
+    "n_rollouts": 24,
+    "failures": 2,
+    "f0_cond_vs_gt": {
+      "psnr": 38.01,
+      "lpips": 0.0156
+    },
+    "vs_pixelrt": {
+      "psnr": 20.17,
+      "ssim": 0.7901,
+      "tpsnr": 29.72,
+      "lpips": 0.247
+    },
+    "vs_oracle": {
+      "psnr": 20.34,
+      "ssim": 0.7922,
+      "tpsnr": 29.81,
+      "lpips": 0.2514
+    }
+  },
+  "app3b_h3_to_wan22_v2v_enc_18": {
+    "n_rollouts": 18,
+    "vs_pixelrt": {
+      "psnr": 32.5,
+      "ssim": 0.9135,
+      "tpsnr": 41.05,
+      "lpips": 0.0742
+    },
+    "vs_oracle": {
+      "psnr": 31.84,
+      "ssim": 0.9401,
+      "tpsnr": 40.0,
+      "lpips": 0.0716
+    }
+  },
+  "app3b_h3_to_wan22_v2v_gen_16": {
+    "n_rollouts": 16,
+    "latent_r2_vs_pixelrt": 0.9175,
+    "vs_pixelrt": {
+      "psnr": 26.3,
+      "ssim": 0.8613,
+      "tpsnr": 35.3,
+      "lpips": 0.0914
+    }
+  }
+}

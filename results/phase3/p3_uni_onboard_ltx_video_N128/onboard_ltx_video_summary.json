@@ -1,0 +1,195 @@
+{
+  "new_vae": "ltx_video",
+  "num_samples": 128,
+  "steps": 2000,
+  "train_min": 11.53,
+  "plugin_params": {
+    "interface_m": 3.179,
+    "endpoint_m": 3.178,
+    "total_m": 6.357
+  },
+  "ood_hr_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 27.674,
+      "ssim": 0.8592,
+      "tpsnr": 36.182,
+      "lpips": 0.2323
+    },
+    "ltx_video->wan21": {
+      "vs_oracle": {
+        "psnr": 22.202,
+        "ssim": 0.7929,
+        "tpsnr": 34.298,
+        "lpips": 0.3586
+      },
+      "vs_gt": {
+        "psnr": 22.091,
+        "ssim": 0.7748,
+        "tpsnr": 34.578,
+        "lpips": 0.3592
+      }
+    },
+    "wan21->ltx_video": {
+      "vs_oracle": {
+        "psnr": 22.158,
+        "ssim": 0.8096,
+        "tpsnr": 35.759,
+        "lpips": 0.3175
+      },
+      "vs_gt": {
+        "psnr": 22.096,
+        "ssim": 0.7883,
+        "tpsnr": 35.106,
+        "lpips": 0.3304
+      }
+    },
+    "wan22->ltx_video": {
+      "vs_oracle": {
+        "psnr": 21.997,
+        "ssim": 0.8076,
+        "tpsnr": 35.751,
+        "lpips": 0.3242
+      },
+      "vs_gt": {
+        "psnr": 22.024,
+        "ssim": 0.7859,
+        "tpsnr": 35.106,
+        "lpips": 0.3359
+      }
+    },
+    "cogvideox->ltx_video": {
+      "vs_oracle": {
+        "psnr": 22.124,
+        "ssim": 0.8068,
+        "tpsnr": 35.764,
+        "lpips": 0.3212
+      },
+      "vs_gt": {
+        "psnr": 22.09,
+        "ssim": 0.7849,
+        "tpsnr": 35.116,
+        "lpips": 0.3337
+      }
+    },
+    "sd21->ltx_video": {
+      "vs_oracle": {
+        "psnr": 22.149,
+        "ssim": 0.8083,
+        "tpsnr": 35.763,
+        "lpips": 0.3194
+      },
+      "vs_gt": {
+        "psnr": 22.107,
+        "ssim": 0.7852,
+        "tpsnr": 35.106,
+        "lpips": 0.3326
+      }
+    },
+    "ltx_video->wan22": {
+      "vs_oracle": {
+        "psnr": 22.296,
+        "ssim": 0.7889,
+        "tpsnr": 34.65,
+        "lpips": 0.3627
+      },
+      "vs_gt": {
+        "psnr": 22.266,
+        "ssim": 0.785,
+        "tpsnr": 34.776,
+        "lpips": 0.365
+      }
+    },
+    "ltx_video->cogvideox": {
+      "vs_oracle": {
+        "psnr": 22.896,
+        "ssim": 0.8068,
+        "tpsnr": 35.023,
+        "lpips": 0.3631
+      },
+      "vs_gt": {
+        "psnr": 22.526,
+        "ssim": 0.7911,
+        "tpsnr": 34.996,
+        "lpips": 0.367
+      }
+    },
+    "ltx_video->sd21": {
+      "vs_oracle": {
+        "psnr": 22.528,
+        "ssim": 0.7806,
+        "tpsnr": 33.425,
+        "lpips": 0.3513
+      },
+      "vs_gt": {
+        "psnr": 22.443,
+        "ssim": 0.7749,
+        "tpsnr": 33.557,
+        "lpips": 0.3596
+      }
+    }
+  },
+  "ood_long_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 24.772,
+      "ssim": 0.7437,
+      "tpsnr": 32.109,
+      "lpips": 0.3946
+    },
+    "ltx_video->wan21": {
+      "vs_oracle": {
+        "psnr": 20.222,
+        "ssim": 0.6239,
+        "tpsnr": 30.885,
+        "lpips": 0.4782
+      },
+      "vs_gt": {
+        "psnr": 20.063,
+        "ssim": 0.6064,
+        "tpsnr": 30.529,
+        "lpips": 0.4908
+      }
+    },
+    "wan21->ltx_video": {
+      "vs_oracle": {
+        "psnr": 20.515,
+        "ssim": 0.6314,
+        "tpsnr": 32.464,
+        "lpips": 0.4867
+      },
+      "vs_gt": {
+        "psnr": 20.022,
+        "ssim": 0.5934,
+        "tpsnr": 30.69,
+        "lpips": 0.4847
+      }
+    },
+    "cogvideox->ltx_video": {
+      "vs_oracle": {
+        "psnr": 20.574,
+        "ssim": 0.63,
+        "tpsnr": 32.468,
+        "lpips": 0.4897
+      },
+      "vs_gt": {
+        "psnr": 20.06,
+        "ssim": 0.5907,
+        "tpsnr": 30.689,
+        "lpips": 0.4879
+      }
+    },
+    "ltx_video->wan22": {
+      "vs_oracle": {
+        "psnr": 20.161,
+        "ssim": 0.6094,
+        "tpsnr": 30.765,
+        "lpips": 0.4961
+      },
+      "vs_gt": {
+        "psnr": 20.061,
+        "ssim": 0.5995,
+        "tpsnr": 30.572,
+        "lpips": 0.5068
+      }
+    }
+  }
+}

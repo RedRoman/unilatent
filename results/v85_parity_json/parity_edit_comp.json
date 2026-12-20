@@ -1,0 +1,114 @@
+{
+  "app5_compression_8x_2d": {
+    "compression_ratio": "8x (16x128x128 -> 32x32x32)",
+    "vs_gt": {
+      "psnr": 33.075,
+      "ssim": 0.9481,
+      "lpips": 0.0655
+    },
+    "vs_flux_oracle": {
+      "psnr": 33.21,
+      "ssim": 0.9529,
+      "lpips": 0.0622
+    },
+    "roundtrip_ms": 602.5
+  },
+  "app5_compression_4x_3d": {
+    "compression_ratio": "3.6x-4x (16x9x60x104 -> 128x5x15x26)",
+    "vs_gt": {
+      "psnr": 30.856,
+      "ssim": 0.9326,
+      "tpsnr": 40.281,
+      "lpips": 0.0816
+    },
+    "vs_wan21_oracle": {
+      "psnr": 31.198,
+      "ssim": 0.9363,
+      "tpsnr": 40.606,
+      "lpips": 0.073
+    },
+    "roundtrip_ms": 1491.2
+  },
+  "app6_u_compositing": {
+    "3d_h3_plus_wan21": {
+      "psnr": 29.975,
+      "ssim": 0.9344,
+      "tpsnr": 39.7,
+      "lpips": 0.0852
+    },
+    "3d_hunyuan_plus_ltx23": {
+      "psnr": 29.75,
+      "ssim": 0.9333,
+      "tpsnr": 39.362,
+      "lpips": 0.0918
+    },
+    "crossmodal_2d_flux_on_3d_wan21_box": {
+      "psnr": 23.718,
+      "ssim": 0.9217,
+      "tpsnr": 43.203,
+      "lpips": 0.159
+    }
+  },
+  "app4a_sdxl_sdedit_1024": {
+    "flux1->SDXL": {
+      "vs_pixelrt": {
+        "psnr": 31.816,
+        "ssim": 0.9739,
+        "lpips": 0.0583
+      },
+      "vs_sdxl_oracle": {
+        "psnr": 32.703,
+        "ssim": 0.9734,
+        "lpips": 0.058
+      }
+    },
+    "dcae32->SDXL": {
+      "vs_pixelrt": {
+        "psnr": 32.026,
+        "ssim": 0.9714,
+        "lpips": 0.0679
+      },
+      "vs_sdxl_oracle": {
+        "psnr": 31.466,
+        "ssim": 0.9646,
+        "lpips": 0.0844
+      }
+    }
+  },
+  "app4b_sdxl_inpaint_1024": {
+    "flux1->SDXL": {
+      "vs_pixelrt": {
+        "psnr": 24.806,
+        "ssim": 0.9311,
+        "lpips": 0.0738
+      }
+    },
+    "dcae32->SDXL": {
+      "vs_pixelrt": {
+        "psnr": 23.925,
+        "ssim": 0.9178,
+        "lpips": 0.0865
+      }
+    }
+  },
+  "app4c_3d_to_2d_v2v_sd21": {
+    "minimax_h3->SD2.1": {
+      "psnr": 18.253,
+      "ssim": 0.8842,
+      "tpsnr": 28.48,
+      "lpips": 0.1488
+    },
+    "hunyuan->SD2.1": {
+      "psnr": 17.428,
+      "ssim": 0.8839,
+      "tpsnr": 27.721,
+      "lpips": 0.1515
+    },
+    "cogvideox->SD2.1": {
+      "psnr": 17.533,
+      "ssim": 0.8918,
+      "tpsnr": 27.693,
+      "lpips": 0.1443
+    }
+  }
+}

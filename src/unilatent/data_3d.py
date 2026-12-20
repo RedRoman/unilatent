@@ -40,6 +40,8 @@ VAE_SPECS_3D: Dict[str, VAESpec3D] = {
     "minimax_h3": VAESpec3D("minimax_h3", channels=24, spatial_stride=16, nominal_t_stride=3.4, is_video=True),
     "mochi1": VAESpec3D("mochi1", channels=12, spatial_stride=8, nominal_t_stride=6.0, is_video=True),
     "ltx23": VAESpec3D("ltx23", channels=128, spatial_stride=32, nominal_t_stride=8.0, is_video=True),
+    "ltx2": VAESpec3D("ltx2", channels=128, spatial_stride=32, nominal_t_stride=8.0, is_video=True),
+    "ltx_video": VAESpec3D("ltx_video", channels=128, spatial_stride=32, nominal_t_stride=8.0, is_video=True),
     # 2D-only image VAEs
     "sdxl": VAESpec3D("sdxl", channels=4, spatial_stride=8, nominal_t_stride=1.0, is_video=False),
     "flux1": VAESpec3D("flux1", channels=16, spatial_stride=8, nominal_t_stride=1.0, is_video=False),
@@ -80,7 +82,7 @@ def get_temporal_centers(vae_name: str, t_phys: int, device: torch.device) -> to
         t_u = 1 + (t_phys - 1) // 4
         return torch.tensor([0.0] + [2.5 + 4.0 * k for k in range(t_u - 1)], device=device, dtype=torch.float32)
 
-    if vae_name in ("ltx23", "mochi1"):
+    if vae_name in ("ltx23", "ltx2", "ltx_video", "mochi1"):
         npz = sdir / f"support_{vae_name}_T{t_phys}.npz"
         d = np.load(npz)
         sup = d["support_matrix"]
@@ -223,6 +225,8 @@ def load_video_cache(
     for v in vaes:
         if split == "train" and v == "minimax_h3":
             fname = d1 / "train_minimax_h3_exact.pt"
+        elif split == "train" and (UL_ROOT / "data_3d" / f"train_{v}.pt").exists():
+            fname = UL_ROOT / "data_3d" / f"train_{v}.pt"
         else:
             fname = d1 / f"{split}_{v}.pt"
         out[v] = torch.load(fname, map_location="cpu", weights_only=True).contiguous()
@@ -255,8 +259,9 @@ def compute_channel_stats_5d(tensor: torch.Tensor, max_n: Optional[int] = None) 
 def load_channel_weights_3d(vae_name: str, device: torch.device) -> torch.Tensor:
     """Load normalized per-channel pullback importance weights [1, C, 1, 1, 1] from offline pullback bank."""
     p3 = CL_ROOT / "pullback_bank" / f"pullback_{vae_name}.pt"
+    p6 = CL_ROOT / "pullback_bank_v6" / f"pullback_{vae_name}.pt"
     p2 = CL_ROOT / "pullback_bank_2d" / f"pullback_2d_{vae_name}.pt"
-    p = p3 if p3.exists() else p2
+    p = p3 if p3.exists() else (p6 if p6.exists() else p2)
     if not p.exists():
         c = VAE_SPECS_3D[vae_name].channels
         return torch.ones(1, c, 1, 1, 1, device=device, dtype=torch.float32)
@@ -434,9 +439,10 @@ def compute_video_metrics(
     from cross_latent.video_io import compute_lpips_video, compute_psnr, compute_ssim_video, compute_temporal_psnr
 
     ps, ss, tp, lp = [], [], [], []
+    t_cmp = min(pred_vids.shape[2], ref_vids.shape[2])
     for i in range(pred_vids.shape[0]):
-        p = pred_vids[i : i + 1].float().clamp(-1.0, 1.0)
-        r = ref_vids[i : i + 1].float().clamp(-1.0, 1.0)
+        p = pred_vids[i : i + 1, :, :t_cmp].float().clamp(-1.0, 1.0)
+        r = ref_vids[i : i + 1, :, :t_cmp].float().clamp(-1.0, 1.0)
         ps.append(float(compute_psnr(p, r)))
         ss.append(float(compute_ssim_video(p, r)))
         tp.append(float(compute_temporal_psnr(p, r)))

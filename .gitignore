@@ -17,3 +17,18 @@ logs/
 *.egg-info/
 build/
 dist/
+
+# Paper build intermediates, preview renders & bulk staging caches
+paper/pdf_pages*/
+paper/gallery_v85_staging/
+paper/teaser_assets/
+paper/diagram_*/audit/
+paper/figures/*.png
+paper/figures/*.svg
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

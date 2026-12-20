@@ -1,0 +1,86 @@
+{
+  "pretrain_dir": "runs/phase3_pro_ms_6k",
+  "tasks": [
+    "d_sr"
+  ],
+  "app_d_ultraflash_1k_sr": {
+    "d1_ood_hr_960x1664": {
+      "minimax_h3->U->wan21_1ksr": {
+        "psnr": 24.161,
+        "ssim": 0.8661,
+        "tpsnr": 32.224,
+        "lpips": 0.2645,
+        "bridge_ms": 120.3,
+        "ultraflash_sr_decode_ms": 4293.1
+      },
+      "hunyuan->U->wan21_1ksr": {
+        "psnr": 27.245,
+        "ssim": 0.8946,
+        "tpsnr": 34.132,
+        "lpips": 0.1597,
+        "bridge_ms": 117.4,
+        "ultraflash_sr_decode_ms": 4276.8
+      },
+      "mochi1->U->wan21_1ksr": {
+        "psnr": 22.803,
+        "ssim": 0.8241,
+        "tpsnr": 31.949,
+        "lpips": 0.3333,
+        "bridge_ms": 119.2,
+        "ultraflash_sr_decode_ms": 4281.3
+      },
+      "ltx23->U->wan21_1ksr": {
+        "psnr": 21.604,
+        "ssim": 0.8562,
+        "tpsnr": 31.227,
+        "lpips": 0.3495,
+        "bridge_ms": 120.5,
+        "ultraflash_sr_decode_ms": 4278.4
+      },
+      "cogvideox->U->wan21_1ksr": {
+        "psnr": 27.53,
+        "ssim": 0.8983,
+        "tpsnr": 34.381,
+        "lpips": 0.1414,
+        "bridge_ms": 117.5,
+        "ultraflash_sr_decode_ms": 4277.9
+      },
+      "wan22->U->wan21_1ksr": {
+        "psnr": 27.046,
+        "ssim": 0.8903,
+        "tpsnr": 33.861,
+        "lpips": 0.1617,
+        "bridge_ms": 117.8,
+        "ultraflash_sr_decode_ms": 4291.2
+      }
+    },
+    "d1_curated_bright_960x1664": {
+      "minimax_h3->U->wan21_1ksr": {
+        "mean_psnr": 22.03,
+        "mean_ssim": 0.7522,
+        "mean_tpsnr": 32.67,
+        "mean_lpips": 0.3865
+      },
+      "hunyuan->U->wan21_1ksr": {
+        "mean_psnr": 24.73,
+        "mean_ssim": 0.8035,
+        "mean_tpsnr": 33.61,
+        "mean_lpips": 0.2199
+      },
+      "cogvideox->U->wan21_1ksr": {
+        "mean_psnr": 24.94,
+        "mean_ssim": 0.8115,
+        "mean_tpsnr": 33.96,
+        "mean_lpips": 0.1993
+      }
+    },
+    "d2_real_h3_dit_768x1280": {
+      "psnr": 19.286,
+      "ssim": 0.6583,
+      "tpsnr": 30.954,
+      "lpips": 0.3378,
+      "bridge_ms": 88.7,
+      "num_dit_clips": 8
+    }
+  }
+}

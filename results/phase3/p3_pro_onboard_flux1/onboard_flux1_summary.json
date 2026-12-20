@@ -1,0 +1,115 @@
+{
+  "new_vae": "flux1",
+  "num_samples": 2048,
+  "num_hr_samples": 2000,
+  "steps": 2500,
+  "train_min": 9.71,
+  "plugin_params": {
+    "interface_m": 0.985,
+    "endpoint_m": 0.984,
+    "total_m": 1.969
+  },
+  "ood_1024_2d": {
+    "pixel_anchor_2d_ceiling": {
+      "psnr": 34.111,
+      "ssim": 0.9144,
+      "lpips": 0.0818
+    },
+    "flux1->sd21": {
+      "vs_oracle": {
+        "psnr": 31.611,
+        "ssim": 0.921,
+        "lpips": 0.1125
+      },
+      "vs_gt": {
+        "psnr": 31.345,
+        "ssim": 0.9209,
+        "lpips": 0.1158
+      }
+    },
+    "flux1->wan22": {
+      "vs_oracle": {
+        "psnr": 31.523,
+        "ssim": 0.9116,
+        "lpips": 0.1263
+      },
+      "vs_gt": {
+        "psnr": 31.447,
+        "ssim": 0.9033,
+        "lpips": 0.1224
+      }
+    },
+    "flux1->sdxl": {
+      "vs_oracle": {
+        "psnr": 29.83,
+        "ssim": 0.8911,
+        "lpips": 0.2364
+      },
+      "vs_gt": {
+        "psnr": 29.592,
+        "ssim": 0.8768,
+        "lpips": 0.2408
+      }
+    },
+    "flux1->dcae32": {
+      "vs_oracle": {
+        "psnr": 28.343,
+        "ssim": 0.8709,
+        "lpips": 0.1661
+      },
+      "vs_gt": {
+        "psnr": 28.319,
+        "ssim": 0.8679,
+        "lpips": 0.1616
+      }
+    },
+    "sd21->flux1": {
+      "vs_oracle": {
+        "psnr": 30.829,
+        "ssim": 0.9062,
+        "lpips": 0.1412
+      },
+      "vs_gt": {
+        "psnr": 30.009,
+        "ssim": 0.8925,
+        "lpips": 0.1453
+      }
+    },
+    "wan22->flux1": {
+      "vs_oracle": {
+        "psnr": 31.693,
+        "ssim": 0.9238,
+        "lpips": 0.1193
+      },
+      "vs_gt": {
+        "psnr": 30.748,
+        "ssim": 0.9182,
+        "lpips": 0.1231
+      }
+    },
+    "sdxl->flux1": {
+      "vs_oracle": {
+        "psnr": 29.815,
+        "ssim": 0.9033,
+        "lpips": 0.1656
+      },
+      "vs_gt": {
+        "psnr": 28.951,
+        "ssim": 0.8954,
+        "lpips": 0.1701
+      }
+    },
+    "dcae32->flux1": {
+      "vs_oracle": {
+        "psnr": 27.533,
+        "ssim": 0.8599,
+        "lpips": 0.2287
+      },
+      "vs_gt": {
+        "psnr": 27.084,
+        "ssim": 0.8479,
+        "lpips": 0.2339
+      }
+    }
+  }
+}
