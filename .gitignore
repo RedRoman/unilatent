@@ -18,11 +18,18 @@ logs/
 build/
 dist/
 
+# Scratch notes & transient artifacts
+results/_pull_*.txt
+results/wan22_gen_visual_check.png
+
 # Paper build intermediates, preview renders & bulk staging caches
 paper/pdf_pages*/
 paper/gallery_v85_staging/
 paper/teaser_assets/
 paper/diagram_*/audit/
+paper/diagram_*/assets/
+paper/diagram_*/*preview*.png
+paper/diagram_*/*raw.pdf
 paper/figures/*.png
 paper/figures/*.svg
 paper/*.aux
@@ -32,3 +39,11 @@ paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+
+paper_arxiv/*.aux
+paper_arxiv/*.log
+paper_arxiv/*.out
+paper_arxiv/*.blg
+paper_arxiv/*.fls
+paper_arxiv/*.fdb_latexmk
+paper_arxiv/*.synctex.gz

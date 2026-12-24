@@ -1,0 +1,114 @@
+{
+  "enc_graft_small8m": {
+    "ckpt": "w3_enc_small8m.pt",
+    "base_dim": 128,
+    "mid_dim": 224,
+    "sub_dim": 64,
+    "bb_enc_M": 8.168,
+    "iface_enc_M": 23.724,
+    "total_enc_M": 31.892,
+    "graft_enc": "h3_vit18_wan4x_t2",
+    "steps": 800,
+    "train_min": 38.04,
+    "hr_480p_33f": {
+      "h3->wan21": {
+        "psnr": 31.697,
+        "ssim": 0.9315,
+        "tpsnr": 39.991,
+        "lpips": 0.05,
+        "psnr_std": 2.721,
+        "lpips_vgg": 0.1338,
+        "f0_f8_psnr": 30.434,
+        "f9_end_psnr": 31.129
+      },
+      "h3->wan22": {
+        "psnr": 31.216,
+        "ssim": 0.9268,
+        "tpsnr": 40.084,
+        "lpips": 0.0573,
+        "psnr_std": 2.716,
+        "lpips_vgg": 0.1409,
+        "f0_f8_psnr": 30.013,
+        "f9_end_psnr": 30.623
+      },
+      "h3->hunyuan": {
+        "psnr": 31.056,
+        "ssim": 0.9239,
+        "tpsnr": 39.982,
+        "lpips": 0.0616,
+        "psnr_std": 2.888,
+        "lpips_vgg": 0.1401,
+        "f0_f8_psnr": 29.811,
+        "f9_end_psnr": 30.322
+      }
+    },
+    "long_256p_65f": {
+      "h3->wan21": {
+        "psnr": 28.049,
+        "ssim": 0.8365,
+        "tpsnr": 35.751,
+        "lpips": 0.0861,
+        "psnr_std": 4.11,
+        "lpips_vgg": 0.1516,
+        "f0_f8_psnr": 26.008,
+        "f9_end_psnr": 26.02
+      }
+    }
+  },
+  "enc_pio_small8m": {
+    "ckpt": "w3_enc_pio_small8m.pt",
+    "base_dim": 128,
+    "mid_dim": 224,
+    "sub_dim": 64,
+    "bb_enc_M": 8.168,
+    "iface_enc_M": 3.258,
+    "total_enc_M": 11.426,
+    "graft_enc": "Pure-IO",
+    "steps": 600,
+    "train_min": 12.54,
+    "hr_480p_33f": {
+      "h3->wan21": {
+        "psnr": 25.183,
+        "ssim": 0.8286,
+        "tpsnr": 33.865,
+        "lpips": 0.2352,
+        "psnr_std": 3.357,
+        "lpips_vgg": 0.3363,
+        "f0_f8_psnr": 23.774,
+        "f9_end_psnr": 24.069
+      },
+      "h3->wan22": {
+        "psnr": 25.314,
+        "ssim": 0.8295,
+        "tpsnr": 34.553,
+        "lpips": 0.2317,
+        "psnr_std": 3.36,
+        "lpips_vgg": 0.3339,
+        "f0_f8_psnr": 23.877,
+        "f9_end_psnr": 24.2
+      },
+      "h3->hunyuan": {
+        "psnr": 25.207,
+        "ssim": 0.8312,
+        "tpsnr": 34.539,
+        "lpips": 0.2372,
+        "psnr_std": 3.327,
+        "lpips_vgg": 0.3162,
+        "f0_f8_psnr": 23.847,
+        "f9_end_psnr": 24.08
+      }
+    },
+    "long_256p_65f": {
+      "h3->wan21": {
+        "psnr": 21.556,
+        "ssim": 0.6595,
+        "tpsnr": 29.77,
+        "lpips": 0.3092,
+        "psnr_std": 2.939,
+        "lpips_vgg": 0.401,
+        "f0_f8_psnr": 21.429,
+        "f9_end_psnr": 20.386
+      }
+    }
+  }
+}

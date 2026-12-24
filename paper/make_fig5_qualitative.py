@@ -62,7 +62,7 @@ ROW_B = [
 ROW_C = [
     (ASSETS / "diag_insave_house_w21_ltx23_ours.png", "House: W2.1→LTX-2.3", INDIGO, 1.25),
     (ASSETS / "diag_insave_house_w21_ltx23_oracle.png", "LTX-2.3 Oracle", MUTED, 0.7),
-    (ASSETS / "diag_girl_eggs_h3_wan22_ours.png", "Unseen: H3→W2.2*", INDIGO, 1.25),
+    (ASSETS / "diag_girl_eggs_h3_wan22_ours.png", "0-Shot: H3→W2.2†", INDIGO, 1.25),
     (ASSETS / "diag_girl_eggs_h3_wan22_oracle.png", "W2.2 Oracle", MUTED, 0.7),
     (STAGE / "temporal_3d/v10_reef_shark_ltx23_to_wan21_f16.png", "Shark: LTX→W2.1 (24.8)", INDIGO, 1.25),
     (STAGE / "temporal_3d/v10_reef_shark_wan21_ora_f16.png", "W2.1 Oracle", MUTED, 0.7),

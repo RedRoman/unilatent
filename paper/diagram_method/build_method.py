@@ -96,7 +96,7 @@ class Figure:
         self.root = ET.Element('svg', {
             'xmlns': 'http://www.w3.org/2000/svg', 'viewBox': '0 0 920 412',
             'width': '6.75in', 'height': '3.02in', 'role': 'img',
-            'aria-label': 'UniLatent architecture and zero-pair onboarding',
+            'aria-label': 'UniLatent architecture and anchor-only onboarding',
             'stroke-linejoin': 'round', 'stroke-linecap': 'round',
         })
         self.parent = self.root
@@ -294,7 +294,7 @@ def heading(f, x, w, title, symbol, index, color):
 def page(f):
     f.rect(0, 0, W, H, WHITE)
     with f.group('Title-and-legend'):
-        f.text(16, 25, 'UniLatent Architecture & Zero-Pair Onboarding', 15, bold=True, align='left')
+        f.text(16, 25, 'UniLatent Architecture & Anchor-Only Onboarding', 15, bold=True, align='left')
         f.line(534, 20.5, 567, 20.5, INK, 1.5, 5.8)
         f.text(574, 25, 'Inference', 12, align='left')
         f.line(650, 20.5, 683, 20.5, SLATE, 1.35, 5.8, True)
@@ -692,7 +692,7 @@ def supervision(f):
                     [Run('δ', 15, 2, before=3.5), Run('·', 12.9, before=5.5),
                      Run('4× Aux-RGB', 12.9, before=5.5)])
         for x, title, note in [
-            (98, 'Zero-Pair Onboarding', 'Anchor pairs · Self-cycle'),
+            (98, 'Anchor-Only Onboarding', 'Anchor pairs · Self-cycle'),
             (398, 'Stage 1: Spectral Pullback', pullback),
             (698, 'Stage 2: Perceptual & [Gen]', 'LPIPS · DISTS · [Gen] Latents')
         ]:

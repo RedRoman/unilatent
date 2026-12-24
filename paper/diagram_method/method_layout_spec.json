@@ -31,7 +31,7 @@
       "kind": "text",
       "x": 16.0,
       "y": 10.15,
-      "w": 351.6152,
+      "w": 377.6048,
       "h": 19.2,
       "fill": null,
       "stroke": null,
@@ -45,7 +45,7 @@
         {
           "runs": [
             {
-              "text": "UniLatent Architecture & Zero-Pair Onboarding",
+              "text": "UniLatent Architecture & Anchor-Only Onboarding",
               "color": "#1A202C",
               "size_pt": 15.6518,
               "font_family": "Arial",
@@ -18157,7 +18157,7 @@
       "kind": "text",
       "x": 98.0,
       "y": 344.536,
-      "w": 148.4782,
+      "w": 172.0421,
       "h": 17.408,
       "fill": null,
       "stroke": null,
@@ -18171,7 +18171,7 @@
         {
           "runs": [
             {
-              "text": "Zero-Pair Onboarding",
+              "text": "Anchor-Only Onboarding",
               "color": "#A84A3E",
               "size_pt": 14.1909,
               "font_family": "Arial",

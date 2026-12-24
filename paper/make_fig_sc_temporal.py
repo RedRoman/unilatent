@@ -39,7 +39,7 @@ RULE = "#D6DCE5"
 
 ROWS = [
     ("v09_playful_puppy", "minimax_h3", "hunyuan", "H3→HY*\n33.3 dB", SAGE),
-    ("v08_track_athletes", "minimax_h3", "wan22", "H3→W2.2*\n30.6 dB", SAGE),
+    ("v08_track_athletes", "minimax_h3", "wan22", "H3→W2.2†\n30.6 dB", SAGE),
     ("v13_harbor_boats", "wan21", "ltx23", "W2.1→LTX\n31.8 dB", INDIGO),
     ("v11_ocean_waves", "cogvideox", "wan21", "Cog→W2.1\n27.3 dB", INDIGO),
 ]

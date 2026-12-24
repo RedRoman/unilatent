@@ -1,0 +1,69 @@
+{
+  "ckpt": "adapter_fm_minimax_h3_pureio_full.pt",
+  "steps": 9100,
+  "graft_enc": "",
+  "interface_v2": true,
+  "n_clips": 30,
+  "ood12_check": {
+    "psnr": 28.92,
+    "lpips": 0.1103
+  },
+  "n30_pureio_full": {
+    "psnr_mean": 26.76,
+    "psnr_std": 3.9,
+    "psnr_95ci": [
+      25.4,
+      28.17
+    ],
+    "lpips_mean": 0.1424,
+    "lpips_95ci": [
+      0.1518,
+      0.1518
+    ],
+    "tpsnr_mean": 34.52,
+    "ssim_mean": 0.8026,
+    "per_clip_psnr": [
+      24.878,
+      26.519,
+      33.579,
+      27.789,
+      34.738,
+      25.846,
+      25.567,
+      32.64,
+      33.38,
+      26.057,
+      32.512,
+      23.555,
+      27.55,
+      27.534,
+      20.065,
+      21.99,
+      25.226,
+      28.077,
+      32.277,
+      27.305,
+      27.445,
+      22.279,
+      23.735,
+      27.633,
+      28.103,
+      20.701,
+      21.125,
+      24.131,
+      25.859,
+      24.766
+    ]
+  },
+  "paired_fullgraft_minus_fullpureio": {
+    "graft_mean": 32.16,
+    "pureio_full_mean": 26.76,
+    "delta_psnr_mean": 5.4,
+    "delta_std": 1.83,
+    "paired_95ci": [
+      4.76,
+      6.06
+    ],
+    "wins": "30/30"
+  }
+}

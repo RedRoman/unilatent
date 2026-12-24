@@ -80,7 +80,7 @@ ax1.set_title("(a) Per-Frame Fidelity Across 2.01× Beat Cycle", fontsize=7.8, f
 ax1.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.015), ncol=3, handlelength=1.35, columnspacing=0.60, handletextpad=0.28, fontsize=5.8)
 
 # Panel (b): Cycle 1 (f0..67) vs Beat-1 Seam (f65..71) vs Cycle 2 (f68..135) grouped stability
-r_short = ["H3→W2.1", "H3→HY*", "H3→W2.2*", "LTX→W2.1", "W2.1→H3"]
+r_short = ["H3→W2.1", "H3→HY*", "H3→W2.2†", "LTX→W2.1", "W2.1→H3"]
 r_keys = ["minimax_h3->wan21", "minimax_h3->hunyuan", "minimax_h3->wan22", "ltx23->wan21", "wan21->minimax_h3"]
 c1 = [d[k]["T137"]["slices_gt"]["cycle1_f0_67"] for k in r_keys]
 sm = [d[k]["T137"]["slices_gt"]["beat1_seam_f65_71"] for k in r_keys]

@@ -1,4 +1,4 @@
-\begin{thebibliography}{35}
+\begin{thebibliography}{39}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -92,6 +92,14 @@ Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2022.
 
+\bibitem[Huang et~al.(2026)Huang, Lu, Fan, Ma, Zhuang, Li, Xue, Fu, Li, Zhong,
+  et~al.]{huang2026ultraflash}
+Huang, J., Lu, X., Fan, Z., Ma, X., Zhuang, J.-h., Li, Y., Xue, Z., Fu, S., Li,
+  H., Zhong, M., et~al.
+\newblock {Ultra Flash}: Scaling real-time streaming video generation to high
+  resolutions.
+\newblock \emph{arXiv preprint arXiv:2606.09150}, 2026.
+
 \bibitem[Huang et~al.(2024)Huang, Gokaslan, Kuleshov, and
   Tompkin]{huang2024r3gan}
 Huang, Y., Gokaslan, A., Kuleshov, V., and Tompkin, J.
@@ -142,6 +150,11 @@ Leng, X., Singh, J., Hou, Y., Xing, Z., Xie, S., and Zheng, L.
 \newblock In \emph{Proceedings of the IEEE/CVF International Conference on
   Computer Vision (ICCV)}, 2025.
 
+\bibitem[{Lightricks}(2026)]{lightricks2026ltx23}
+{Lightricks}.
+\newblock {LTX-2.3}: Open-weights audio-video foundation model.
+\newblock \url{https://huggingface.co/Lightricks/LTX-2.3}, 2026.
+
 \bibitem[Lipman et~al.(2023)Lipman, Chen, Ben-Hamu, Nickel, and
   Le]{lipman2023flow}
 Lipman, Y., Chen, R. T.~Q., Ben-Hamu, H., Nickel, M., and Le, M.
@@ -163,6 +176,11 @@ Meng, C., He, Y., Song, Y., Song, J., Wu, J., Zhu, J.-Y., and Ermon, S.
   differential equations.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2022.
+
+\bibitem[{MiniMax Team}(2026)]{minimax2026h3}
+{MiniMax Team}.
+\newblock {MiniMax-H3}: Open-weight omni-modal video generation model.
+\newblock \url{https://huggingface.co/MiniMaxAI/MiniMax-H3}, 2026.
 
 \bibitem[Moschella et~al.(2023)Moschella, Maiorca, Fumero, Norelli, Locatello,
   and Rodol{\`a}]{moschella2023relative}
@@ -256,5 +274,13 @@ Zhu, J.-Y., Park, T., Isola, P., and Efros, A.~A.
   adversarial networks.
 \newblock In \emph{Proceedings of the IEEE International Conference on Computer
   Vision (ICCV)}, 2017.
+
+\bibitem[Zhu et~al.(2026)Zhu, Huang, Ge, Xue, Liu, Zhang, Lin, and
+  Zhang]{zhu2026flashvaed}
+Zhu, L., Huang, Y., Ge, X., Xue, Y., Liu, Z., Zhang, Y., Lin, Z., and Zhang, J.
+\newblock {Flash-VAED}: Plug-and-play {VAE} decoders for efficient video
+  generation.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2602.19161.
 
 \end{thebibliography}

@@ -69,12 +69,12 @@ PARETO_2D = [
     ("PixelRT 2D", 186.7, 41.68, 8.20, (315, 41.6), "left"),
 ]
 
-# Exhaustive ALL 31 matched comparisons across Tables 2, 3, and 4:
+# Exhaustive ALL 31 matched baseline comparisons across Tables 2, 3, and 4
+# (uses strongest matched baseline per route — incl. 100% Matched-Recipe Direct PW on H3->W22 480p & 65f;
+# excludes internal enc-only vs. [Gen] distribution-matching ablation in Table 4 App 3B):
 # (label, primary_delta_db, extra_split_deltas)
 EXHAUSTIVE_ROWS = [
     ("App4A SDXL Edit [PW]", +7.59, []),
-    ("App3B 5B V2V [Gen]", +6.42, []),
-    ("H3→W22 480p [0-shot]", +5.98, []),
     ("FLUX→DC-AE [BiCyc]", +4.55, []),
     ("App5B 4× 3D Comp [BiCyc]", +3.07, []),
     ("App3B 5B V2V [Enc, PW]", +2.67, []),
@@ -85,6 +85,7 @@ EXHAUSTIVE_ROWS = [
     ("H3→W21 [PW-Spec]", +1.22, [+2.86, +1.47]),
     ("DC-AE→SDXL [DCT48]", +0.63, []),
     ("Cog→W21 480p [PW-Dir]", +0.55, []),
+    ("H3→W22 [Matched PW]", +0.32, [+1.54]),
     ("W21→H3 [PW-Spec]", +0.13, [+1.23]),
     ("FLUX→SDXL [DCT48]†", -0.08, []),
     ("App2 H3 1K SR [Enc, PW]", -0.27, []),
@@ -96,7 +97,7 @@ EXHAUSTIVE_ROWS = [
     ("SD2.1→FLUX [PW-Pro]", -2.98, []),
 ]
 
-# Compute exact full-31 statistics (excluding the App1 mean placeholder; using the 3 exact App1 values!)
+# Compute exact full-31 matched baseline statistics (using the 3 exact App1 values!)
 ALL_31_VALS = []
 for lbl, v, ex in EXHAUSTIVE_ROWS:
     if "3 VAEs" in lbl:
@@ -223,8 +224,8 @@ for y_i, (lbl, v, extras) in enumerate(EXHAUSTIVE_ROWS):
 
 ax2.text(
     9.25,
-    17.4,
-    f"All 31 paper checks:\n{wins_31}/31 PSNR (med +{med_31:.2f} dB)\n20/24 3D+Eco | 27/31 LP",
+    16.6,
+    f"All 31 matched checks:\n{wins_31}/31 PSNR (med +{med_31:.2f} dB)\n20/24 3D+Eco | 26/31 LP",
     ha="right",
     va="center",
     fontsize=5.8,
@@ -241,7 +242,7 @@ handles_b = [
 ax2.legend(handles=handles_b, loc="lower left", bbox_to_anchor=(-0.02, 1.005), ncol=3, handletextpad=0.18, columnspacing=0.55, fontsize=5.8)
 
 ax2.set_xlabel("Δ PSNR vs. Strongest Matched Baseline (dB ↑)", fontsize=7.2, color=INK)
-ax2.set_title("(b) Exhaustive Full-Paper Gains (All 31 Comparisons)", fontsize=7.7, fontweight="bold", color=INK, loc="left", pad=16.5)
+ax2.set_title("(b) Exhaustive Matched Baseline Gains (All 31 Checks)", fontsize=7.7, fontweight="bold", color=INK, loc="left", pad=16.5)
 
 pdf_p = OUT_DIR / "fig_pareto_ablation.pdf"
 png_p = OUT_DIR / "fig_pareto_ablation.png"

@@ -32,17 +32,17 @@
       "kind": "text",
       "x": 11.190186,
       "y": 8.903,
-      "w": 243.475998,
+      "w": 270.634753,
       "h": 19.22,
       "fill": null,
       "stroke": null,
       "stroke_width_pt": 0.0,
-      "text": "(a) Zero-Pair O(N) Plug-In Hub",
+      "text": "(a) Anchor-Only O(N) Plug-In Hub",
       "baseline_px": 24,
       "ink_px": {
         "x": 12.0,
         "y": 12.405273,
-        "w": 224.871094,
+        "w": 250.111572,
         "h": 14.856689
       },
       "align": "l",
@@ -53,7 +53,7 @@
         {
           "runs": [
             {
-              "text": "(a) Zero-Pair ",
+              "text": "(a) Anchor-Only ",
               "font_family": "Arial",
               "size_pt": 16.173509,
               "size_px": 15.5,
@@ -89,17 +89,17 @@
       "kind": "text",
       "x": 355.190186,
       "y": 8.903,
-      "w": 252.979526,
+      "w": 230.763909,
       "h": 19.22,
       "fill": null,
       "stroke": null,
       "stroke_width_pt": 0.0,
-      "text": "(b) Zero-Decode Interoperability",
+      "text": "(b) Pixel-Free Interoperability",
       "baseline_px": 24,
       "ink_px": {
         "x": 356.0,
         "y": 12.715576,
-        "w": 234.051514,
+        "w": 213.405029,
         "h": 14.546387
       },
       "align": "l",
@@ -110,7 +110,7 @@
         {
           "runs": [
             {
-              "text": "(b) Zero-Decode Interoperability",
+              "text": "(b) Pixel-Free Interoperability",
               "font_family": "Arial",
               "size_pt": 16.173509,
               "size_px": 15.5,
@@ -165,19 +165,19 @@
       "id": "unseen",
       "group": "legend",
       "kind": "text",
-      "x": 202.510254,
+      "x": 189.510254,
       "y": 34.5068,
-      "w": 131.592909,
+      "w": 152.739776,
       "h": 14.632,
       "fill": null,
       "stroke": null,
       "stroke_width_pt": 0.0,
-      "text": "+7 Unseen (Zero-Pair)",
+      "text": "+7 Unseen (Anchor-Only)",
       "baseline_px": 46,
       "ink_px": {
-        "x": 203.0,
+        "x": 190.0,
         "y": 37.409277,
-        "w": 121.197754,
+        "w": 140.850977,
         "h": 11.074023
       },
       "align": "l",
@@ -188,7 +188,7 @@
         {
           "runs": [
             {
-              "text": "+7 Unseen (Zero-Pair)",
+              "text": "+7 Unseen (Anchor-Only)",
               "font_family": "Arial",
               "size_pt": 12.312736,
               "size_px": 11.8,
@@ -1143,20 +1143,20 @@
       "id": "footer",
       "group": "summary",
       "kind": "text",
-      "x": 30.230498,
+      "x": 14.616309,
       "y": 324.7016,
-      "w": 282.938613,
+      "w": 314.166991,
       "h": 14.384,
       "fill": null,
       "stroke": null,
       "stroke_width_pt": 0.0,
-      "text": "13 VAEs · 156 Zero-Shot Routes · O(N) vs. O(N²)",
+      "text": "13 VAEs · 144 Composable (116 Eval) · O(N) vs. O(N²)",
       "baseline_px": 336,
       "ink_px": {
-        "x": 41.140332,
+        "x": 26.629004,
         "y": 327.322656,
-        "w": 261.719336,
-        "h": 10.535156
+        "w": 290.741992,
+        "h": 11.118555
       },
       "align": "ctr",
       "valign": "ctr",
@@ -1184,7 +1184,7 @@
               "italic": false
             },
             {
-              "text": "156",
+              "text": "144",
               "font_family": "Arial",
               "size_pt": 12.104045,
               "size_px": 11.6,
@@ -1193,7 +1193,25 @@
               "italic": false
             },
             {
-              "text": " Zero-Shot Routes",
+              "text": " Composable (",
+              "font_family": "Arial",
+              "size_pt": 12.104045,
+              "size_px": 11.6,
+              "color": "#1A202C",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": "116",
+              "font_family": "Arial",
+              "size_pt": 12.104045,
+              "size_px": 11.6,
+              "color": "#364980",
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " Eval)",
               "font_family": "Arial",
               "size_pt": 12.104045,
               "size_px": 11.6,
@@ -1253,7 +1271,7 @@
       "stroke": "#364980",
       "stroke_width_pt": 0.834762,
       "radius": 0.011811,
-      "image_path": "assets/hero_bengal_tiger_full_dcae_flux.png"
+      "image_path": "../teaser_assets/hero_bengal_tiger_full_dcae_flux.png"
     },
     {
       "id": "target-outer",
@@ -1304,7 +1322,7 @@
       "stroke": "#364980",
       "stroke_width_pt": 0.834762,
       "radius": 0.035714,
-      "image_path": "assets/hero_bengal_tiger_zoom_dcae_flux.png"
+      "image_path": "../teaser_assets/hero_bengal_tiger_zoom_dcae_flux.png"
     },
     {
       "id": "ratio-ground",
@@ -1369,7 +1387,7 @@
       "stroke": "#3D7A68",
       "stroke_width_pt": 0.834762,
       "radius": 0.022727,
-      "image_path": "assets/hero_florence_skyline_h3_hunyuan.png"
+      "image_path": "../teaser_assets/hero_florence_skyline_h3_hunyuan.png"
     },
     {
       "id": "meadow",
@@ -1383,7 +1401,7 @@
       "stroke": "#364980",
       "stroke_width_pt": 0.834762,
       "radius": 0.025424,
-      "image_path": "assets/hero_meadow_woman_flux_wan22.png"
+      "image_path": "../teaser_assets/hero_meadow_woman_flux_wan22.png"
     },
     {
       "id": "train",
@@ -1397,7 +1415,7 @@
       "stroke": "#3D7A68",
       "stroke_width_pt": 0.834762,
       "radius": 0.025424,
-      "image_path": "assets/hero_alpine_train_wan21_ltx23.png"
+      "image_path": "../teaser_assets/hero_alpine_train_wan21_ltx23.png"
     },
     {
       "id": "tiger-caption",
@@ -1662,6 +1680,36 @@
     {
       "id": "unseen-key-0",
       "group": "legend",
+      "x1": 158.0,
+      "y1": 41.9,
+      "x2": 162.5,
+      "y2": 41.9,
+      "stroke": "#3D7A68",
+      "stroke_width_pt": 1.721696,
+      "dash": "solid",
+      "arrow_start": false,
+      "arrow_end": false,
+      "dashed_line": "unseen-key",
+      "stroke_px": 1.65
+    },
+    {
+      "id": "unseen-key-1",
+      "group": "legend",
+      "x1": 164.5,
+      "y1": 41.9,
+      "x2": 169.0,
+      "y2": 41.9,
+      "stroke": "#3D7A68",
+      "stroke_width_pt": 1.721696,
+      "dash": "solid",
+      "arrow_start": false,
+      "arrow_end": false,
+      "dashed_line": "unseen-key",
+      "stroke_px": 1.65
+    },
+    {
+      "id": "unseen-key-2",
+      "group": "legend",
       "x1": 171.0,
       "y1": 41.9,
       "x2": 175.5,
@@ -1675,41 +1723,11 @@
       "stroke_px": 1.65
     },
     {
-      "id": "unseen-key-1",
+      "id": "unseen-key-3",
       "group": "legend",
       "x1": 177.5,
       "y1": 41.9,
       "x2": 182.0,
-      "y2": 41.9,
-      "stroke": "#3D7A68",
-      "stroke_width_pt": 1.721696,
-      "dash": "solid",
-      "arrow_start": false,
-      "arrow_end": false,
-      "dashed_line": "unseen-key",
-      "stroke_px": 1.65
-    },
-    {
-      "id": "unseen-key-2",
-      "group": "legend",
-      "x1": 184.0,
-      "y1": 41.9,
-      "x2": 188.5,
-      "y2": 41.9,
-      "stroke": "#3D7A68",
-      "stroke_width_pt": 1.721696,
-      "dash": "solid",
-      "arrow_start": false,
-      "arrow_end": false,
-      "dashed_line": "unseen-key",
-      "stroke_px": 1.65
-    },
-    {
-      "id": "unseen-key-3",
-      "group": "legend",
-      "x1": 190.5,
-      "y1": 41.9,
-      "x2": 195.0,
       "y2": 41.9,
       "stroke": "#3D7A68",
       "stroke_width_pt": 1.721696,
@@ -5083,7 +5101,7 @@
   "images": [
     {
       "id": "tiger",
-      "path": "assets/hero_bengal_tiger_full_dcae_flux.png",
+      "path": "../teaser_assets/hero_bengal_tiger_full_dcae_flux.png",
       "x": 356,
       "y": 38,
       "w": 254,
@@ -5108,7 +5126,7 @@
     },
     {
       "id": "loupe",
-      "path": "assets/hero_bengal_tiger_zoom_dcae_flux.png",
+      "path": "../teaser_assets/hero_bengal_tiger_zoom_dcae_flux.png",
       "x": 518,
       "y": 226,
       "w": 84,
@@ -5133,7 +5151,7 @@
     },
     {
       "id": "florence",
-      "path": "assets/hero_florence_skyline_h3_hunyuan.png",
+      "path": "../teaser_assets/hero_florence_skyline_h3_hunyuan.png",
       "x": 622,
       "y": 38,
       "w": 286,
@@ -5158,7 +5176,7 @@
     },
     {
       "id": "meadow",
-      "path": "assets/hero_meadow_woman_flux_wan22.png",
+      "path": "../teaser_assets/hero_meadow_woman_flux_wan22.png",
       "x": 622,
       "y": 200,
       "w": 138,
@@ -5183,7 +5201,7 @@
     },
     {
       "id": "train",
-      "path": "assets/hero_alpine_train_wan21_ltx23.png",
+      "path": "../teaser_assets/hero_alpine_train_wan21_ltx23.png",
       "x": 770,
       "y": 200,
       "w": 138,
@@ -5275,9 +5293,9 @@
     {
       "id": "unseen-key",
       "group": "legend",
-      "x1": 171,
+      "x1": 158,
       "y1": 41.9,
-      "x2": 195,
+      "x2": 182,
       "y2": 41.9,
       "stroke": "#3D7A68",
       "opacity": 1,

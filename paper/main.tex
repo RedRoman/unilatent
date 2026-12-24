@@ -56,7 +56,8 @@
 \usepackage{enumitem}
 \setlist{nosep, leftmargin=1.25em, topsep=1.5pt, itemsep=1.0pt}
 
-\theoremstyle{plain}
+\newtheoremstyle{icmlprop}{2.5pt}{2.5pt}{\itshape}{}{\bfseries}{.}{0.45em}{}
+\theoremstyle{icmlprop}
 \newtheorem{proposition}{Proposition}
 
 % Top-float discipline (prevent bottom-dumped tables and uneven voids)
@@ -70,10 +71,10 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
 \setcounter{dbltopnumber}{2}
-\setlength{\dblfloatsep}{3.8pt plus 1pt minus 1pt}
-\setlength{\dbltextfloatsep}{4.8pt plus 1pt minus 1pt}
-\setlength{\textfloatsep}{4.8pt plus 1pt minus 1pt}
-\setlength{\intextsep}{4.8pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{3.2pt plus 0.8pt minus 0.8pt}
+\setlength{\dbltextfloatsep}{3.5pt plus 0.8pt minus 0.8pt}
+\setlength{\textfloatsep}{3.5pt plus 0.8pt minus 0.8pt}
+\setlength{\intextsep}{3.5pt plus 0.8pt minus 0.8pt}
 
 \icmltitlerunning{UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs}
 
@@ -88,14 +89,14 @@
 
   \icmlaffiliation{anon}{Anonymous Institution, Anonymous City, Anonymous Region, Anonymous Country}
   \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
-  \icmlkeywords{Latent Foundation Model, Variational Autoencoders, Cross-VAE Interoperability, Video Generation, Low-Rank Adaptation, Latent Compositing}
+  \icmlkeywords{Canonical Latent Hub, Variational Autoencoders, Cross-VAE Interoperability, Video Generation, Low-Rank Adaptation, Latent Compositing}
 
   \vskip 0.01in
   {%
     \centering
     \includegraphics[width=\textwidth]{figures/fig_teaser.pdf}\par
     \vskip 0.04in
-    \captionof{figure}{\textbf{UniLatent replaces $O(N^2)$ bridges with one frozen latent foundation backbone.} \textbf{(a)}~Thirteen 2D/3D VAEs ($6$ known, $7$ unseen) attach to one frozen $53.98\text{M}$ backbone $\mathcal{B}_\Theta$ in $\mathcal{U}$ via anchor-only $O(N)$ onboarding and $0.0\text{\,ms}$ merged LoRA ($156$ composable; $94$ evaluated). \textbf{(b)}~Zero-decode $1024^2$ $32\times\!\to\!8\times$, unseen $480\text{p}$, $2\text{D}\!\to\!3\text{D}$, and $32\times$ video.}
+    \captionof{figure}{\textbf{UniLatent replaces $O(N^2)$ bridges with one canonical-space $O(N)$ hub and frozen shared substrate.} \textbf{(a)}~Thirteen 2D/3D VAEs ($6$ known, $7$ unseen; $12$ bidirectional $+$ enc-only Mochi-1) attach to one frozen $53.98\text{M}$ substrate $\mathcal{B}_\Theta$ in $\mathcal{U}$ via anchor-only $O(N)$ onboarding and $0.0\text{\,ms}$ merged LoRA ($144$ composable; $116/144$ unique routes evaluated). \textbf{(b)}~Pixel-free $1024^2$ $32\times\!\to\!8\times$, unseen $480\text{p}$, $2\text{D}\!\to\!3\text{D}$, and $32\times$ video.}
     \label{fig:teaser}
   }
   \vskip 0.15in
@@ -104,7 +105,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present \textbf{UniLatent}, a frozen spatiotemporal latent foundation backbone enabling $O(N)$ interoperability across thirteen 2D and 3D VAEs without pairwise source--target data. Grounding all modalities in one canonical space $\mathcal{U}$, unseen tokenizers onboard from single-VAE anchor tuples via analytic phase cores, symmetric grafting, and mergeable LoRA with zero merged runtime overhead. Across ninety-four evaluated routes out of $156$ composable pairs, UniLatent surpasses pairwise bridges by up to $+5.98\text{\,dB}$ on unseen video and $+7.59\text{\,dB}$ on editing. It accelerates video bridges up to $4.12\times$ and enables native cross-model compositing.
+Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present \textbf{UniLatent}, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across $13$ 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59\text{\,dB}$. It speeds video up to $4.12\times$ on NPU (and across all 3D routes on A800) with native compositing.
 \end{abstract}
 
 \section{Introduction}
@@ -113,49 +114,49 @@ Visual generative models rely on incompatible VAEs, trapping decoders, super-res
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_method.pdf}
-  \caption{\textbf{UniLatent architecture and anchor-only $O(N)$ onboarding.} Solid arrows: inference; slate dashed: optional graft; brick dashed: training-only. Each VAE attaches to one frozen $53.98\text{M}$ backbone $\mathcal{B}_\Theta$ via phase basis cores ($R{=}4$), optional symmetric grafting, and folded DW-LoRA ($W_k = W_0 + \frac{\alpha}{r} B_k A_k$; $0.0\text{\,ms}$ merged inference, $8.0\text{\,ms}$/half hot-swap) for zero-shot two-hop routing and native $\mathcal{U}$-compositing.}
+  \caption{\textbf{UniLatent architecture and anchor-only $O(N)$ onboarding.} Solid: inference; slate dashed: optional graft; brick dashed: training-only. Each VAE attaches to one frozen $53.98\text{M}$ substrate $\mathcal{B}_\Theta$ via phase cores ($R{=}4$), symmetric grafting, and folded DW-LoRA ($W_k = W_0 + \frac{\alpha}{r} B_k A_k$; $0.0\text{\,ms}$ merged; $8.0$/$1.86\text{\,ms}$ 910B3/A800 hot-swap) for zero-shot routing and $\mathcal{U}$-compositing.}
   \label{fig:method}
 \end{figure*}
 
-Latent diffusion and flow models scale visual synthesis inside learned VAEs~\cite{kingma2014vae,rombach2022ldm,peebles2023dit}, yet every model family defines an incompatible latent geometry. Image tokenizers span $4$-ch $8\times$ KL encoders~\cite{rombach2022ldm,podell2024sdxl}, $16$-ch flow VAEs~\cite{bfl2024flux}, and $32\times$ compressors~\cite{chen2025dcae}; video codecs diverge across causal $4\text{f}$/$8\text{f}$ CNNs~\cite{wan2025wan,yang2025cogvideox,kong2024hunyuanvideo,hacohen2025ltxvideo,hacohen2026ltx2}, $6\text{f}$ models~\cite{genmo2024mochi1}, and $2.6\text{B}$-param $17\text{f}$ ViTs (MiniMax-H3). Distinct channels, strides, and temporal lattices trap every $23\,\text{MB}$ edge decoder, $1\text{K}$ super-resolver, editor~\cite{meng2022sdedit}, and $5\text{B}$ video transformer inside one VAE, forcing slow pixel round-trips ($D_{\text{src}}$ then $E_{\text{tgt}}$).
+Latent diffusion and flow models scale synthesis inside learned VAEs~\cite{kingma2014vae,rombach2022ldm,peebles2023dit}, yet every family defines an incompatible latent geometry. Image tokenizers span $4$-ch $8\times$ KL encoders~\cite{rombach2022ldm,podell2024sdxl}, $16$-ch flow VAEs~\cite{bfl2024flux}, and $32\times$ codecs~\cite{chen2025dcae}; video codecs diverge across causal $4\text{f}$/$8\text{f}$ CNNs~\cite{wan2025wan,yang2025cogvideox,kong2024hunyuanvideo,hacohen2025ltxvideo,hacohen2026ltx2,lightricks2026ltx23}, $6\text{f}$ models~\cite{genmo2024mochi1}, and $2.6\text{B}$ $17\text{f}$ ViTs~\cite{minimax2026h3}. Distinct grids trap every $23\,\text{MB}$ edge decoder~\cite{zhu2026flashvaed}, $1\text{K}$ super-resolver~\cite{huang2026ultraflash}, editor~\cite{meng2022sdedit}, and $5\text{B}$ DiT in one VAE, forcing slow pixel round-trips ($E_{\text{tgt}}\!\circ\!D_{\text{src}}$).
 
-Direct cross-VAE transcoding avoids pixel decoding but faces two scaling barriers. Pairwise bridges scale quadratically ($O(N^2)$): thirteen VAEs demand $156$ bespoke networks and paired caches. Conversely, prior $O(N)$ hubs such as analytical 2D-DCT pivots~\cite{ahmed1974dct} or static bottlenecks suffer multi-decibel blur and severe ghosting under coprime temporal strides ($17\text{f}$ vs.\ $4\text{f}$) or asymmetric spatial ratios ($32\times$ vs.\ $8\times$).
+Direct cross-VAE transcoding avoids pixel decoding but faces two barriers. Pairwise bridges scale quadratically ($O(N^2)$): thirteen VAEs need $156$ bespoke networks and paired caches. Prior $O(N)$ hubs such as 2D-DCT pivots~\cite{ahmed1974dct} or static bottlenecks blur textures and ghost under coprime temporal ($17\text{f}$ vs.\ $4\text{f}$) or asymmetric spatial ratios ($32\times$ vs.\ $8\times$).
 
-We resolve both barriers with a \textbf{frozen spatiotemporal latent foundation backbone} (Figure~\ref{fig:teaser}). Heterogeneous 2D and 3D VAEs share an underlying high-frequency visual manifold that one pretrained backbone $\mathcal{B}_\Theta$ captures once, provided each codec adapts cleanly at the boundary without altering shared weights. Anchoring $\mathcal{B}_\Theta$ in a standardized $8\times$ canonical space $\mathcal{U}$ (grounded by Wan~2.1) avoids low-bandwidth collapse while treating stills as $T{=}1$ clips. Once frozen, onboarding any unseen VAE uses \emph{anchor-only $O(N)$ supervision}---aligning solely to single-VAE anchor tuples $(z_k, u^*(x))$ with zero pairwise non-anchor source--target data---via closed-form phase basis warm-starts, symmetric mid-hierarchy grafting, and mergeable high-rank LoRA~\cite{hu2022lora}. Throughout, we strictly distinguish single-hop anchor edges (trained directly against $\mathcal{U}$) from zero-shot two-hop non-anchor compositions and strictly unseen-to-unseen routes.
+We resolve both barriers with a \textbf{canonical-space $O(N)$ latent hub} combining a geometric alignment triad with a frozen shared backbone (Figure~\ref{fig:teaser}). Thirteen open-weight VAEs ($12$ bidirectional $+$ enc-only Mochi-1; $144$ composable routes) route through one $8\times$ canonical space $\mathcal{U}$ (Wan~2.1 anchor), treating stills as $T{=}1$ clips. Unseen codecs onboard via \emph{anchor-only $O(N)$ supervision}---using solely tuples $(z_k, u^*(x))$ without non-anchor pairs---via phase cores, symmetric grafting, offline spectral pullback, and mergeable LoRA~\cite{hu2022lora} ($0.0\text{\,ms}$ merged cost), separating direct anchor edges from zero-shot two-hop routes.
 
 Our contributions are fourfold:
 \begin{itemize}
-  \item \textbf{Frozen $O(N)$ Backbone.} One $53.98\text{M}$ unified 2D/3D backbone pretrained once on six known VAEs and permanently frozen onboards seven unseen VAEs via anchor-only supervision ($0.0\text{\,ms}$ merged DW-LoRA; $8.0\text{\,ms}$/half hot-swap), composing $156$ routes ($94$ evaluated).
-  \item \textbf{Phase Alignment \& Symmetric Grafting.} Analytic continuous-phase cores, center-aligned temporal windows, and symmetric $2\times$/$4\times$ trunk grafting eliminate coprime-stride ghosting and $32\times\!\leftrightarrow\!8\times$ aliasing with a clean Pure-IO vs.\ Full Graft Pareto trade-off.
-  \item \textbf{Manifold-Faithful Supervision.} Offline 2D/3D-FFT pullback, source-consistent 2D targets, latent-perturbation self-cycles, and generator-sampled training close two-hop drift and off-manifold shift on $28$-step diffusion latents.
-  \item \textbf{Ecosystem Reuse \& Native Compositing.} Across $64$ video routes, $137\text{f}$ multi-cycle extrapolation, $30$ 2D routes, and six frozen stacks, UniLatent wins $22/31$ matched benchmarks ($20/24$ on 3D+Ecosystem; $27/31$ LPIPS) and outperforms target-space blending.
+  \item \textbf{Canonical-Space $O(N)$ Hub.} Thirteen 2D/3D VAEs ($6$ known, $7$ unseen; $12$ bidirectional $+$ enc-only Mochi-1) onboard via anchor tuples without non-anchor pairs ($144$ composable; $116$ evaluated, $80.6\%$).
+  \item \textbf{Geometric \& Spectral Triad (with Theory).} Phase cores ($+10.36\text{\,dB}$), symmetric grafting ($+6.04\text{\,dB}$), and offline 2D/3D-FFT pullback ($+1.89\text{\,dB}$) resolve coprime strides and $545.6\times$ anisotropy, backed by unbiasedness, probe-convergence, and two-hop error bounds (Propositions~\ref{prop:pullback}--\ref{prop:twohop}).
+  \item \textbf{Mergeable LoRA Compression.} Folding DW-LoRA ($11.76\text{M}$ at $r{=}48$; $4.28\text{M}$ at $r{=}16$) into one frozen $53.98\text{M}$ backbone cuts backbone storage $3.14\times$ ($1.68\times$ incl.\ I/O; $0.0\text{\,ms}$ merged), paired with self-cycle, DiT-norm, and generator alignment.
+  \item \textbf{Ecosystem Reuse \& $\mathcal{U}$-Compositing.} Across $64$ video, $30$ 2D, and $40$ cross-modal routes, $137\text{f}$ extrapolation, $46$ clips, and six frozen stacks, UniLatent wins $22/31$ matched checks ($26/31$ LPIPS) and speeds all 3D video on NPU/A800.
 \end{itemize}
 
 \section{Related Work}
 \label{sec:related}
 
 \paragraph{Representation Alignment and Latent Hubs.}
-Linear stitching~\cite{lenc2015understanding,bansal2021stitching}, CKA~\cite{kornblith2019cka}, and relative representations~\cite{moschella2023relative} align low-dimensional classifier features rather than dense spatiotemporal generative latents with disparate strides, causal groupings, and decoder Jacobians~\cite{arvanitidis2018latent,blau2018perception}.
+Linear stitching~\cite{lenc2015understanding,bansal2021stitching}, CKA~\cite{kornblith2019cka}, and relative representations~\cite{moschella2023relative} align low-dimensional classifier embeddings rather than dense generative latents. Visual decoders exhibit disparate strides and strongly anisotropic Jacobians~\cite{arvanitidis2018latent,blau2018perception}, causing isotropic regression to blur textures and break temporal phase alignment.
 
 \paragraph{Heterogeneous Visual Tokenizers.}
-Modern generative transformers~\cite{peebles2023dit,liu2023rectified,lipman2023flow} rely on incompatible image VAEs~\cite{rombach2022ldm,podell2024sdxl,bfl2024flux,chen2025dcae} and video VAEs~\cite{esser2021taming,yu2024magvit2,wan2025wan,yang2025cogvideox,kong2024hunyuanvideo,hacohen2025ltxvideo,hacohen2026ltx2,genmo2024mochi1}. Single-model tokenizer regularizers~\cite{kouzelis2025eqvae,leng2025repae} do not provide cross-VAE compatibility, while cross-space distillation~\cite{nguyen2026crossspace} and cycle translation~\cite{zhu2017cyclegan} require paired teachers. UniLatent bridges arbitrary unseen 2D and 3D VAEs zero-shot through one frozen $O(N)$ backbone.
+Modern generative transformers~\cite{peebles2023dit,liu2023rectified,lipman2023flow} rely on incompatible image~\cite{rombach2022ldm,podell2024sdxl,bfl2024flux,chen2025dcae} and video VAEs~\cite{esser2021taming,yu2024magvit2,wan2025wan,yang2025cogvideox,kong2024hunyuanvideo,hacohen2025ltxvideo,hacohen2026ltx2,lightricks2026ltx23,genmo2024mochi1,minimax2026h3}. Single-codec regularizers~\cite{kouzelis2025eqvae,leng2025repae} do not bridge distinct VAEs; cross-space distillation~\cite{nguyen2026crossspace} grafts a unidirectional prefix with paired teachers, while unpaired cycle translation~\cite{zhu2017cyclegan} scales $O(N^2)$ without exact fidelity. UniLatent unifies symmetric grafting, coprime phase alignment, and $O(N)$ anchor onboarding.
 
 \paragraph{Parameter-Efficient Adaptation.}
-LoRA~\cite{hu2022lora} folds low-rank updates into frozen weights at zero runtime cost. We extend it to multi-scale 2D/3D conv and attention backbones, preventing cross-codec interference across $13$ VAEs with $0.0\text{\,ms}$ merged weights.
+LoRA~\cite{hu2022lora} folds low-rank updates into frozen weights at zero runtime cost. Extending it to 2D/3D conv and attention backbones prevents cross-codec interference across $13$ VAEs at $0.0\text{\,ms}$ merged cost.
 
 \section{Method}
 \label{sec:method}
 
-Let $\{\mathcal{V}_k\}_{k=1}^{N}$ denote $N$ heterogeneous visual VAEs, where $\mathcal{V}_k = (E_k, D_k)$ maps an image ($T{=}1$) or clip $x \in [-1,1]^{3 \times T \times H \times W}$ to $z_k \in \mathbb{R}^{C_k \times T_k \times H_k \times W_k}$ with channel count $C_k$, spatial stride $s_k$, and temporal stride $p_k$ (Table~\ref{tab:vae_inventory}). We seek zero-decode maps $T_{i \to j}: z_i \mapsto \hat{z}_j$ for all $N(N{-}1)$ directed pairs at strictly $O(N)$ onboarding cost using only single-VAE anchor tuples $(z_k, u^*(x))$---never training on pairwise non-anchor source--target routes $(z_i, z_j)$.
+Let $\{\mathcal{V}_k\}_{k=1}^{N}$ denote $N$ heterogeneous visual VAEs, where $\mathcal{V}_k = (E_k, D_k)$ maps an image ($T{=}1$) or clip $x \in [-1,1]^{3 \times T \times H \times W}$ to $z_k \in \mathbb{R}^{C_k \times T_k \times H_k \times W_k}$ with channel count $C_k$, spatial stride $s_k$, and temporal stride $p_k$ (Table~\ref{tab:vae_inventory}). We seek pixel-free maps $T_{i \to j}: z_i \mapsto \hat{z}_j$ (bypassing pixel-space reconstruction and re-encoding) for all $N(N{-}1)$ directed pairs at strictly $O(N)$ onboarding cost using only single-VAE anchor tuples $(z_k, u^*(x))$---never training on pairwise non-anchor source--target routes $(z_i, z_j)$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_sc_temporal.pdf}
-  \caption{\textbf{Multi-frame $480\text{p}$ temporal consistency ($t{=}0,16,32$ vs.\ target oracle).} Phase-aligned continuous-basis cores preserve smooth motion without early-frame flicker or coprime ghosting across unseen-to-unseen$^*$ and $32\times$ causal-lag routes.}
+  \caption{\textbf{Multi-frame $480\text{p}$ temporal consistency ($t{=}0,16,32$ vs.\ target oracle).} Phase-aligned continuous-basis cores preserve smooth motion without early-frame flicker or coprime ghosting across unseen-to-unseen$^*$, zero-shot $2$-hop$^\dagger$, and $32\times$ causal-lag routes.}
   \label{fig:sc_temporal}
 \end{figure}
 
-\subsection{Canonical Invariant Space and Frozen Backbone}
+\subsection{Canonical Invariant Space and Frozen Shared Substrate}
 \label{sec:method_backbone}
 
 \paragraph{High-Bandwidth Canonical Anchor.}
@@ -166,17 +167,17 @@ Naive symmetric hubs collapse toward the lowest-bandwidth codec ($4$-ch SD~2.1 o
 \end{equation}
 where $\mu_{\text{anchor}}, \sigma_{\text{anchor}} \in \mathbb{R}^{16}$ are fixed anchor statistics and stills enter as $T{=}T_u{=}1$ clips for unified 2D/3D sharing.
 
-\paragraph{Dual-Half Spatiotemporal Foundation Backbone.}
-As shown in Figure~\ref{fig:method}, we pretrain one $53.98\text{M}$-parameter foundation backbone $\mathcal{B}_\Theta = (f_{\text{enc}}, f_{\text{dec}})$ once on six known VAEs (three 3D, three 2D; Table~\ref{tab:vae_inventory}) and freeze its base weights $W_0$ permanently thereafter. Each $26.99\text{M}$ half operates at native $8\times$ canonical resolution ($d_{\text{base}}{=}256$) across three coordinated tiers (architectural table in Appendix~\ref{app:details}):
+\paragraph{Dual-Half Spatiotemporal Shared Substrate.}
+We pretrain one $53.98\text{M}$ substrate $\mathcal{B}_\Theta = (f_{\text{enc}}, f_{\text{dec}})$ on six known VAEs (Table~\ref{tab:vae_inventory}) and freeze $W_0$ (Figure~\ref{fig:method}). Raw fidelity stems from our triad (Section~\ref{sec:exp_ablations}), while frozen $\mathcal{B}_\Theta$ acts as a wide sharing scaffold: $r{=}48/64$ cuts backbone storage $3.14\times$ ($1.68\times$ incl.\ I/O), and $r{=}16$ ($4.28\text{M}$/VAE; $105.3\text{M}$ total) stays $1.85\times$ smaller than $16.19\text{M}$ small scratch ($194.3\text{M}$) while matching or beating it (Table~\ref{tab:app_w1_compact}). Each $26.99\text{M}$ half runs at $8\times$ ($d_{\text{base}}{=}256$) across three tiers (Appendix~\ref{app:details}):
 \begin{enumerate}
-  \item \textbf{Pre-Norm STBlocks \& Shifted 2D-RoPE:} Multi-scale reflect-padded convolutions ($3{\times}3$, DW $5{\times}5$, dilated $3{\times}3$) pair with zero-init $3{\times}3{\times}3$ temporal blocks (bypassed at $T{=}1$) and $8{\times}8$ shifted 2D-RoPE~\cite{su2024roformer} (fp32 QK-RMSNorm).
-  \item \textbf{Anti-Aliased $16\times$ Temporal Context:} BlurPool~\cite{zhang2019blurpool} ($d_{\text{mid}}{=}384$) feeds bounded sliding temporal attention ($w_t{=}4$) for $O(T)$ long-video extrapolation without fixed tables.
+  \item \textbf{Pre-Norm STBlocks \& 2D-RoPE:} Reflect-padded convolutions ($3{\times}3$, DW $5{\times}5$, dilated $3{\times}3$) pair with zero-init $3{\times}3{\times}3$ temporal blocks (bypassed at $T{=}1$) and $8{\times}8$ shifted 2D-RoPE~\cite{su2024roformer}.
+  \item \textbf{Anti-Aliased $16\times$ Context:} BlurPool~\cite{zhang2019blurpool} ($d_{\text{mid}}{=}384$) feeds bounded sliding temporal attention ($w_t{=}4$) for $O(T)$ long-video extrapolation.
   \item \textbf{Virtual-$4\times$ Sub-Pixel Synthesis:} Resize-conv upsampling to $4\times$ ($d_{\text{sub}}{=}112$) applies three refinement blocks with a training-only $4\times$-RGB head removed at test time.
 \end{enumerate}
 
 \begin{table}[t]
   \centering
-  \caption{Heterogeneous 2D/3D VAE ecosystem bridged by one frozen UniLatent backbone ($6$ known $+$ $7$ unseen $= 156$ composable directed routes; $94$ empirically benchmarked across $64$ video and $30$ image routes).}
+  \caption{Heterogeneous 2D/3D open-weight VAE ecosystem bridged by one frozen substrate ($6$ known $+$ $7$ unseen; $12$ bidirectional $+$ enc-only Mochi-1$^\ddagger$ $= 144$ composable; $116/144$ [$80.6\%$] unique evaluated: $64{+}30{+}40{-}2{-}16$ removing Wan overlaps).}
   \label{tab:vae_inventory}
   \footnotesize
   \setlength{\tabcolsep}{3.2pt}
@@ -198,7 +199,7 @@ As shown in Figure~\ref{fig:method}, we pretrain one $53.98\text{M}$-parameter f
     LTX-2.3 & 3D & 128 & $32\times$, $8\text{f}$ & \textbf{Unseen} \\
     LTX-2 & 3D & 128 & $32\times$, $8\text{f}$ & \textbf{Unseen} \\
     LTX-Video & 3D & 128 & $32\times$, $8\text{f}$ & \textbf{Unseen} \\
-    Mochi-1 & 3D & 12 & $8\times$, $6\text{f}$ & \textbf{Unseen} \\
+    Mochi-1$^\ddagger$ & 3D & 12 & $8\times$, $6\text{f}$ & \textbf{Unseen} \\
     \botbottomrule
   \end{tabular*}
 \end{table}
@@ -206,24 +207,22 @@ As shown in Figure~\ref{fig:method}, we pretrain one $53.98\text{M}$-parameter f
 \subsection{Anchor-Only $O(N)$ Onboarding via Mergeable High-Rank LoRA}
 \label{sec:method_lora}
 
-Sharing static weights across diverse VAEs induces spectral gradient conflict between $32\times$ video and $8\times$ image codecs, while fine-tuning full copies breaks efficiency and overfits small budgets.
-
-Onboarding $\mathcal{V}_k$ freezes $W_0$ and attaches $(I_k, O_k, \Delta\Theta_k)$ with high-rank LoRA ($r{=}48$ standard; $r{=}64$ on extreme-stride MiniMax-H3, LTX-2.3, and DC-AE~$32\times$; $11.5$--$15.5\text{M}$ params) across every linear/conv layer of $f_{\text{enc}}, f_{\text{dec}}$ via zero-init $\Delta W_k = \frac{\alpha}{r} B_k A_k$. Folding $\Delta W_k$ into $W_0$,
+Sharing static weights across VAEs causes spectral conflict, while full fine-tuning forfeits sharing. Onboarding $\mathcal{V}_k$ freezes $W_0$ and attaches $(I_k, O_k, \Delta\Theta_k)$ with high-rank LoRA ($r{=}48$ standard; $r{=}64$ on H3, LTX-2.3, DC-AE~$32\times$; $11.5$--$15.5\text{M}$) across all $91$ layers via zero-init $\Delta W_k = \frac{\alpha}{r} B_k A_k$. Folding $\Delta W_k$ into $W_0$,
 \begin{equation}
   W_k = W_0 + \frac{\alpha}{r} B_k A_k,
   \label{eq:lora_merge}
 \end{equation}
-yields dense layers with \textbf{$0.0\text{\,ms}$ merged overhead} (max bf16 diff $5.43{\times}10^{-4}$). Multi-VAE serving stores one $53.98\text{M}$ ($108\text{\,MB}$) base plus compact deltas: hot-swapping all $91$ layers takes \textbf{$8.0\text{\,ms}$/half} ($16.0\text{\,ms}$ both) on Ascend~910B3 ($<0.6\%$ of a $480\text{p}$ bridge; Appendix~\ref{app:details}). Each VAE trains solely on single-VAE anchor tuples $(z_k, u^*(x))$ at $O(N)$ cost, and any non-anchor pair $(i, j)$ executes zero-shot via $\mathcal{U}$:
+yields dense kernels at \textbf{$0.0\text{\,ms}$ merged cost} (max bf16 diff $5.43{\times}10^{-4}$). Serving stores one $53.98\text{M}$ ($108\text{\,MB}$) base plus compact deltas, hot-swapping all $91$ layers in \textbf{$8.0\text{\,ms}$/half} on 910B3 and \textbf{$1.86$--$2.08\text{\,ms}$/half} on A800 (Appendix~\ref{app:details}). Each VAE trains solely on anchor tuples $(z_k, u^*(x))$ at $O(N)$ cost, routing any pair $(i, j)$ zero-shot via $\mathcal{U}$:
 \begin{equation}
   \hat{z}_j = T_{i \to j}(z_i) = g_j \big( f_i(z_i) \big),
   \label{eq:routing}
 \end{equation}
-with $f_i: z_i\!\to\!u$ and $g_j: u\!\to\!\hat{z}_j$, strictly separating direct anchor edges $(k\!\leftrightarrow\!\text{anchor})$ from unseen two-hop compositions $(i\!\to\!j)$.
+with $f_i: z_i\!\to\!u$ and $g_j: u\!\to\!\hat{z}_j$, separating direct anchor edges from zero-shot two-hop routes.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_sc_2d_domains.pdf}
-  \caption{\textbf{Multi-domain native $1024^2$ 2D anchor-onboarded routes} (GT PSNR in dB). One frozen backbone preserves wave spray, macro petals, and textile embroidery across cross-modal and $32\times\!\leftrightarrow\!8\times$ bridges.}
+  \caption{\textbf{Multi-domain native $1024^2$ 2D anchor-onboarded routes} (GT PSNR in dB). One frozen substrate preserves wave spray, macro petals, and embroidery across cross-modal and $32\times\!\leftrightarrow\!8\times$ routes.}
   \label{fig:sc_2d}
 \end{figure}
 
@@ -238,13 +237,21 @@ with $f_i: z_i\!\to\!u$ and $g_j: u\!\to\!\hat{z}_j$, strictly separating direct
 \label{sec:method_align}
 
 \paragraph{Analytic $R{=}4$ Continuous-Phase Basis Cores.}
-Heterogeneous video VAEs mismatch at clip boundaries ($t{=}0$ still, causal warm-up $t{=}1$, interior, and end) and across coprime strides such as MiniMax-H3 ($17\text{f}$) vs.\ Wan~2.1 ($4\text{f}$), whose beat cycle spans $\operatorname{lcm}(17,4){=}68$ frames. Naive clamping shifts active tokens and causes early-frame flicker. Instead, each target slot $m$ extracts a center-aligned $K_t{=}5$ source window with relative-phase descriptor $\phi_m$, clusters $\{\phi_m\}$ into $R{=}4$ prototypes, and solves closed-form fp64 $3{\times}3$ Ridge regression in $<4\text{\,s}$/VAE. RBF-weighted cores provide a phase-exact prior $u_{\text{lin}}$ before gradient training, leaving $f_{\text{enc}}, f_{\text{dec}}$ to learn clean residuals ($\hat{u} = u_{\text{lin}} + \Delta u$; Figure~\ref{fig:sc_temporal}).
+Heterogeneous video VAEs mismatch at boundaries ($t{=}0$, causal $t{=}1$, interior, end) and coprime strides such as MiniMax-H3 ($17\text{f}$) vs.\ Wan~2.1 ($4\text{f}$, beat cycle $\operatorname{lcm}(17,4){=}68\text{f}$). Each target slot $m$ extracts a center-aligned $K_t{=}5$ window $\mathcal{N}(m)$ with standardized phase descriptor $\tilde{\phi}_m$ (overlap widths, entropy, and offsets), clusters $\{\tilde{\phi}_m\}$ into $R{=}4$ prototypes $\{c_r\}$ (five phase-locked SVD highways on grafted H3; Appendix~\ref{app:details}), and solves closed-form fp64 Ridge cores $\{W_r\}$ in $<4\text{\,s}$/VAE:
+\begin{equation}
+\begin{aligned}
+  u_{\text{lin},m} &= \textstyle\sum_{r=1}^{R}\alpha_{m,r}\,W_r z_{\mathcal{N}(m)}, \\[-1pt]
+  \alpha_{m,r} &= \operatorname{softmax}_r\!\big({-}\|\tilde{\phi}_m{-}c_r\|_2^2/\tau + \text{MLP}(\phi_m)_r\big),
+\end{aligned}
+  \label{eq:phase_core}
+\end{equation}
+giving a phase-exact prior $u_{\text{lin}}$ so $f_{\text{enc}}, f_{\text{dec}}$ learn clean residuals ($\hat{u} = u_{\text{lin}} + \Delta u$; Figure~\ref{fig:sc_temporal}).
 
 \paragraph{Symmetric Mid-Hierarchy Trunk Grafting vs.\ Pure-IO.}
 Under sharp spatial stride mismatches ($32\times \leftrightarrow 8\times$), UniLatent supports two regimes on the same frozen backbone:
 \begin{itemize}
-  \item \textbf{Pure-IO (Decoder-Free):} Runs only $(I_k, O_k)$ on raw latents for peak speed (up to $32.8\times$ on H3$\to$W21 video; $1.16\times$--$3.68\times$ on 2D stills) and low memory ($2.3$--$3.6\text{\,GB}$).
-  \item \textbf{Symmetric Grafting (Full):} Truncates the frozen source decoder at an intermediate trunk ($4\times$/$2\times$ CNN or layer $18$ of H3 ViT) into $I_k$, and bridges $O_k$ into the frozen target encoder tail, bypassing pixel synthesis while removing checkerboard aliasing (Figure~\ref{fig:sc_2d}). Widened projections eliminate rank bottlenecks on LTX-2.3 and FLUX.1.
+  \item \textbf{Pure-IO (Decoder-Free):} Runs only $(I_k, O_k)$ on raw latents for peak speed (up to $32.8\times$ on H3$\to$W21 video; $1.16\times$--$3.68\times$ on 2D stills; $2.3$--$3.6\text{\,GB}$ HBM).
+  \item \textbf{Symmetric Grafting (Full):} Truncates the frozen source decoder at an intermediate trunk ($4\times$/$2\times$ CNN or H3 ViT layer~$18$) into $I_k$, and bridges $O_k$ into the frozen target encoder tail, bypassing pixel synthesis while removing aliasing (Figure~\ref{fig:sc_2d}); widened projections lift LTX-2.3 and FLUX.1.
 \end{itemize}
 
 \subsection{Manifold-Faithful Supervision}
@@ -253,14 +260,14 @@ Under sharp spatial stride mismatches ($32\times \leftrightarrow 8\times$), UniL
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_matrix_heatmap.pdf}
-  \caption{\textbf{Cross-VAE transfer matrices (GT PSNR dB$\uparrow$; $94$ of $156$ composable routes benchmarked).} \textbf{(a)}~$64$ directed $480\text{p}$ 3D routes across $9$ VAEs: $8$-VAE ($56$-route) mean $30.63\text{\,dB}$ ($14$ anchor $1$-hop: $32.75$; $42$ zero-shot $2$-hop: $29.92$; $20$ unseen-to-unseen: $28.94\text{\,dB}$); $9$-VAE ($64$-route, incl.\ Pure-IO Mochi-1$^\dagger$) mean $29.63\text{\,dB}$. \textbf{(b)}~$30$ directed $1024^2$ 2D routes ($36.15\text{\,dB}$ all $30$; $35.13\text{\,dB}$ $20$ zero-shot $2$-hop). Dashed lines separate known and unseen VAEs ($^*$ anchor).}
+  \caption{\textbf{Cross-VAE transfer matrices (GT PSNR dB$\uparrow$; $94$ intra-modal shown; $116/144$ [$80.6\%$] unique pairs incl.\ Table~\ref{tab:app_crossmodal}).} \textbf{(a)}~$64$ $480\text{p}$ 3D routes ($8$-VAE mean $30.63\text{\,dB}$; $42$ zero-shot $2$-hop $29.92$; $20$ unseen-to-unseen $28.94$; $9$-VAE incl.\ Pure-IO Mochi-1$^\dagger$ $29.63\text{\,dB}$). \textbf{(b)}~$30$ $1024^2$ 2D routes ($36.15\text{\,dB}$ all; $35.13\text{\,dB}$ $2$-hop). Dashed lines split known/unseen ($^*$ anchor).}
   \label{fig:matrices}
 \end{figure*}
 
 \begin{table*}[t]
   \centering
   \renewcommand{\arraystretch}{0.96}
-  \caption{\textbf{3D video interoperability benchmark} across $12$-clip $480\text{p}$ OOD-HR, $65\text{f}$ OOD-Long, and bright-daylight InsAVE-4 (GT PSNR$\uparrow$ / tPSNR$\uparrow$ / Alex LPIPS$\downarrow$; Oracle PSNR in parentheses). Abbreviations: H3 (MiniMax-H3), W21/W22 (Wan~2.1/2.2), HY (HunyuanVideo), Cog (CogVideoX). \textbf{Bold}: best; \second{underline}: second-best ($\ge 3$ methods).}
+  \caption{\textbf{3D video interoperability benchmark} across $12$-clip $480\text{p}$ OOD-HR, $65\text{f}$ OOD-Long, and bright-daylight InsAVE-4 (GT PSNR$\uparrow$ / tP: temporal PSNR$\uparrow$ / LP: Alex LPIPS$\downarrow$; Oracle PSNR in parentheses). Models: H3 (MiniMax-H3), W21/W22 (Wan~2.1/2.2), HY (HunyuanVideo), Cog (CogVideoX), PW-G4x (PW Graft-$4\times$). \textbf{Bold}: best; \second{underline}: second-best ($\ge 3$ methods).}
   \label{tab:video_main}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
@@ -277,7 +284,7 @@ Under sharp spatial stride mismatches ($32\times \leftrightarrow 8\times$), UniL
     LTX-2.3 $\to$ W21 & Anchor Hub ($O(N)$) & 28.13 / --- / .1640 & --- & --- & --- \\
     LTX-2.3 $\to$ W21 & PW Graft-$4\times$ ($O(N^2)$) & \second{31.72} / \textbf{41.95} / .1322\tref{$^\text{v}$} & 26.60 / --- & 28.10 / --- & --- \\
     \rowcolor{OursBg}
-    LTX-2.3 $\to$ W21 & \textbf{UniLatent ($O(N)$)} & \textbf{33.06} \tref{(33.43)} / \second{41.43} / \textbf{.055}\tref{(.116$^\text{v}$)} & \textbf{29.04} / \textbf{.1067} & \textbf{29.19} \tref{(30.02)} / \textbf{.1144} & 627 (1.98$\times$) \\
+    LTX-2.3 $\to$ W21 & \textbf{UniLatent ($O(N)$)} & \textbf{33.06} \tref{(33.43)} / \second{41.43} / \textbf{.116}\tref{$^\text{v}$(.055)} & \textbf{29.04} / \textbf{.1067} & \textbf{29.19} \tref{(30.02)} / \textbf{.1144} & 627 (1.98$\times$) \\
     \softmid
     Cog $\to$ W21 & PW Direct ($O(N^2)$) & 33.84 / --- / .0378 & --- & --- & --- \\
     \rowcolor{OursBg}
@@ -291,41 +298,50 @@ Under sharp spatial stride mismatches ($32\times \leftrightarrow 8\times$), UniL
     W21 $\to$ LTX-2.3 & PW Graft-$4\times$ Cmp. & 29.41 / --- / --- & --- & 27.10 / --- & --- \\
     W21 $\to$ LTX-2.3 & PW + 2-Step Flow & \textbf{32.57} / \textbf{41.28} / \textbf{.1068}\tref{$^\text{v}$} & --- & \textbf{29.60} / --- & --- \\
     \rowcolor{OursBg}
-    W21 $\to$ LTX-2.3 & \textbf{UniLatent (1-pass)} & \second{31.56} \tref{(32.26)} / \second{40.72} / .076\tref{(.194$^\text{v}$)} & \textbf{27.82} / \textbf{.1419} & \second{28.65} \tref{(30.07)} / .1135 & 858 (2.31$\times$) \\
+    W21 $\to$ LTX-2.3 & \textbf{UniLatent (1-pass)} & \second{31.56} \tref{(32.26)} / \second{40.72} / .194\tref{$^\text{v}$(.076)} & \textbf{27.82} / \textbf{.1419} & \second{28.65} \tref{(30.07)} / .1135 & 858 (2.31$\times$) \\
     \softmid
-    H3 $\to$ W22\tref{$^\dagger$} & Hub Cal. / PW & 27.61 / .119 \enspace|\enspace 27.90 / .142 & --- & --- & --- \\
+    H3 $\to$ W22\tref{$^\dagger$} & Prior Hub / PW & 27.61 / .119 \enspace|\enspace 27.90 / .142 & --- & --- & --- \\
+    H3 $\to$ W22\tref{$^\dagger$} & Matched PW ($O(N^2)$) & \second{33.57} / \second{41.37} / \textbf{.0431} & \second{27.67} / \textbf{.0810} & --- & --- \\
     \rowcolor{OursBg}
-    H3 $\to$ W22\tref{$^\dagger$} & \textbf{UniLatent (0-shot)} & \textbf{33.88} \tref{(34.18)} / \textbf{41.71} / \textbf{.0442} & \textbf{29.21} / \textbf{.0868} & \textbf{28.73} \tref{(29.23)} / \textbf{.0921} & 1865 (2.97$\times$) \\
+    H3 $\to$ W22\tref{$^\dagger$} & \textbf{UniLatent (0-shot)} & \textbf{33.88} \tref{(34.18)} / \textbf{41.71} / \second{.0442} & \textbf{29.21} / \second{.0868} & \textbf{28.73} \tref{(29.23)} / \textbf{.0921} & 1865 (2.97$\times$) \\
     \rowcolor{OursBg}
-    H3 $\to$ HY\tref{$^\dagger$} & \textbf{UniLatent (0-shot)} & \textbf{33.40} \tref{(33.70)} / \textbf{41.26} / \textbf{.0500} & \textbf{28.83} / \textbf{.1023} & \textbf{28.60} \tref{(29.18)} / \textbf{.1143} & 2000 (3.27$\times$) \\
+    H3 $\to$ HY\tref{$^*$} & \textbf{UniLatent (0-shot)} & \textbf{33.40} \tref{(33.70)} / \textbf{41.26} / \textbf{.0500} & \textbf{28.83} / \textbf{.1023} & \textbf{28.60} \tref{(29.18)} / \textbf{.1143} & 2000 (3.27$\times$) \\
     \rowcolor{OursBg}
-    H3 $\to$ LTX-2.3\tref{$^\dagger$} & \textbf{UniLatent (0-shot)} & \textbf{31.15} \tref{(31.62)} / \textbf{40.03} / \textbf{.0803} & --- & --- & 2337 (---) \\
+    H3 $\to$ LTX-2.3\tref{$^*$} & \textbf{UniLatent (0-shot)} & \textbf{31.15} \tref{(31.62)} / \textbf{40.03} / \textbf{.0803} & --- & --- & 2337 (---) \\
     \botbottomrule
   \end{tabular*}
   \vspace{-2pt}
-  {\footnotesize $^\text{v}$\,Same-backbone VGG-LPIPS shown directly alongside Alex-LPIPS wherever the matched pairwise baseline uses VGG ($0.1164$ vs.\ $0.1322$ on LTX-2.3$\to$W21; $0.1940$ vs.\ $0.1068$ on W21$\to$LTX-2.3). $^\dagger$\,Strictly zero-shot two-hop non-anchor routes.}
+  {\footnotesize $^\text{v}$\,Same-backbone VGG-LPIPS shown first wherever the baseline uses VGG (Alex-LPIPS in gray parentheses). $^\dagger$\,Zero-shot $2$-hop (unseen-to-known); $^*$\,strictly unseen-to-unseen $2$-hop.}
 \end{table*}
 
 Each per-VAE adapter $(I_k, O_k, \Delta\Theta_k)$ trains in two stages using only single-VAE anchor tuples $(z_k, u^*(x))$:
 
 \paragraph{Stage 1: Offline Spectral Pullback and Structural Fidelity.}
-Isotropic latent MSE treats all channels and frequencies equally, wasting gradient capacity on decoder nullspace directions. This mismatch is acute on high-anisotropy codecs such as MiniMax-H3, whose diagonal perceptual decoder gain spans $545.6\times$ ($135.0\times$ pixel-only; vs.\ $1.6\times$ on Wan~2.1). Rather than backpropagating through memory-heavy 3D decoders online, we precompute a one-shot offline 2D/3D-FFT frequency-preconditioned pullback metric $\bar{G}_k(\omega)$ from Hutchinson--Rademacher VJP probes of $D_k$ (exact estimator, $C{\times}C$ bin covariances, and directional assignment in Appendix~\ref{app:details}) and minimize:
+Isotropic latent MSE wastes gradient capacity on decoder nullspaces---acute on MiniMax-H3, whose perceptual decoder gain spans $545.6\times$ ($135.0\times$ pixel-only; vs.\ $1.6\times$ on Wan~2.1). Avoiding memory-heavy online 3D decoder backprop, we precompute resolution-invariant 2D/3D-FFT bin covariances $M_b$ from $K{=}8$ Hutchinson--Rademacher VJP probes $\hat{g} = \mathcal{F}(J_{\Psi\circ D_k}(z)^\top v)$ (Appendix~\ref{app:details}) and minimize $\bar{G}_k(\omega) = w_{\text{pre}}(r(\omega))\,M_{b(\omega)}$:
 \begin{equation}
-  \mathcal{L}_{\text{S1}} = \mathbb{E}\big[\delta^\top \bar{G}_k \delta\big] + \lambda_{\text{grad}} \mathcal{L}_{\text{grad}} + \lambda_{\text{aux}} \mathcal{L}_{\text{aux4x}},
+\begin{aligned}
+  M_b &= \tfrac{1}{|b|}\textstyle\sum_{\omega\in b}\!\big(\operatorname{Re}\hat{g}\operatorname{Re}\hat{g}^\top + \operatorname{Im}\hat{g}\operatorname{Im}\hat{g}^\top\big) + \varepsilon I_{C_k}, \\[-1pt]
+  \mathcal{L}_{\text{S1}} &= \mathbb{E}\big[\delta^{\!\top}\!\bar{G}_k \delta\big] + \lambda_{\text{grad}} \mathcal{L}_{\text{grad}} + \lambda_{\text{aux}} \mathcal{L}_{\text{aux4x}},
+\end{aligned}
   \label{eq:s1_loss}
 \end{equation}
-where $\delta$ is the latent residual, $\mathcal{L}_{\text{grad}}$ matches spatial and temporal first-order differences, and $\mathcal{L}_{\text{aux4x}}$ supervises the training-only Virtual-$4\times$ RGB head.
+where $\delta$ is the residual ($\delta^{\!\top}$ its transpose), $\mathcal{L}_{\text{grad}}$ matches spatial/temporal differences, and $\mathcal{L}_{\text{aux4x}}$ supervises the $4\times$ RGB head.
+
+\begin{proposition}[Pullback Unbiasedness, Anisotropy \& Probe Rate]
+\label{prop:pullback}
+Let $H_k(z) = J_{\Psi\circ D_k}(z)^\top J_{\Psi\circ D_k}(z) \succeq 0$ with condition number $\kappa(H_k) = \lambda_{\max}/\lambda_{\min}$. For stationary, reflection-symmetric radial bins $b$ and $K$ i.i.d.\ Rademacher probes: (i)~$M_b|_{\varepsilon=0}$ in Eq.~\eqref{eq:s1_loss} is unbiased for $\mathbb{E}[\|J_{\Psi\circ D_k}\delta\|_2^2]$; (ii)~unit-norm errors suffer up to $\kappa(H_k)\times$ distortion under MSE ($545.6\times$ on H3) vs.\ $O(1)$ under $H_k{+}\varepsilon I$; and (iii)~each $C_k{\times}C_k$ mode block $S_k$ (and $H_k$) obeys $\mathbb{E}[\|\widehat{S}_K{-}S_k\|_F^2]/\|S_k\|_F^2 \le (r_{\text{eff}}{+}1)/K$, $r_{\text{eff}}{=}(\operatorname{tr} S_k)^2/\|S_k\|_F^2 \le C_k$ (Appendix~\ref{app:proofs}).
+\end{proposition}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_qualitative.pdf}
-  \caption{\textbf{Expanded 2D $1024^2$ and 3D $480\text{p}$ qualitative fidelity audit (8 exclusive scenes, anchor-only onboarding).} \textbf{(a)}~$1{:}1$ pixel crops verify crisp menu numerals and neon kanji across $32\times\!\to\!8\times$ and cross-modal bridges. \textbf{(b)}~Bright-daylight InsAVE-4 clips match target oracles cleanly. \textbf{(c)}~Unseen-to-unseen$^*$ and $32\times$ causal-lag $480\text{p}$ transfers eliminate ghosting and seams (extended galleries in Appendix~\ref{app:visual_gallery}).}
+  \caption{\textbf{Expanded 2D $1024^2$ and 3D $480\text{p}$ qualitative fidelity audit (8 exclusive scenes, anchor-only onboarding).} \textbf{(a)}~$1{:}1$ crops verify crisp menu numerals and neon kanji across $32\times\!\to\!8\times$ and cross-modal bridges. \textbf{(b)}~Bright-daylight InsAVE-4 clips match oracles. \textbf{(c)}~Zero-shot $2$-hop$^\dagger$ and $32\times$ causal-lag $480\text{p}$ transfers remove ghosting and seams (galleries in Appendix~\ref{app:visual_gallery}).}
   \label{fig:qualitative}
 \end{figure*}
 
 \begin{table*}[t]
   \centering
-  \caption{\textbf{2D $1024^2$ OOD-HR cross-VAE benchmark} (GT PSNR$\uparrow$ / Alex LPIPS$\downarrow$; Oracle PSNR in parentheses). UniLatent uses one frozen 2D/3D backbone with anchor-only onboarding (zero pairwise non-anchor data), achieving a $30$-route mean of $36.15\text{\,dB}$ ($36.81\text{\,dB}$ Oracle, $0.0361$ LPIPS).}
+  \caption{\textbf{2D $1024^2$ OOD-HR cross-VAE benchmark} ($24$ held-out images; GT PSNR$\uparrow$ / LP: Alex LPIPS$\downarrow$; Oracle PSNR in parentheses; ``cal.'' denotes post-hoc affine channel calibration on 2D-DCT48). UniLatent uses one frozen 2D/3D substrate with anchor-only onboarding (zero pairwise non-anchor data), achieving a $30$-route mean of $36.15\text{\,dB}$ ($36.81\text{\,dB}$ Oracle, $0.0361$ LPIPS).}
   \label{tab:2d_main}
   \footnotesize
   \setlength{\tabcolsep}{3.4pt}
@@ -350,20 +366,25 @@ where $\delta$ is the latent residual, $\mathcal{L}_{\text{grad}}$ matches spati
   \end{tabular*}
 \end{table*}
 
-Three refinements eliminate residual artifacts: (i)~\emph{self-cycle noise} ($u{+}\epsilon$, $\sigma{=}0.35$) inoculates $f_{\text{dec}}$ against upstream two-hop residuals; (ii)~\emph{source-consistent 2D targets} ($0.8\,z_{\text{rt}} + 0.2\,z_{\text{in}}$) suppress nullspace color jitter; and (iii)~\emph{anti-grid and channel-balanced losses} remove $4\text{px}$ seams on LTX-2.3.
+Three refinements eliminate residual artifacts: (i)~\emph{self-cycle noise} ($u{+}\epsilon$, applied with probability $p{=}0.35$ and $\sigma{=}0.045$; Table~\ref{tab:app_training}) inoculates $f_{\text{dec}}$ against upstream two-hop residuals; (ii)~\emph{source-consistent 2D targets} ($0.8\,z_{\text{rt}} + 0.2\,z_{\text{in}}$) suppress nullspace color jitter; and (iii)~\emph{anti-grid and channel-balanced losses} remove $4\text{px}$ seams on LTX-2.3.
 
 \paragraph{Stage 2: Perceptual Polish, DiT-Norm Guard, and Generator Alignment.}
-A short Stage-2 pass adds target-decoder perceptual losses (LPIPS~\cite{zhang2018lpips}, DISTS~\cite{ding2022dists}, R3GAN~\cite{huang2024r3gan}) optimized with CMuon~\cite{chen2026cmuon}. Two safeguards protect downstream DiTs: on Wan~2.2, replacing adversarial loss with an outlier-penalizing DiT-norm loss ($0.08\sigma$) stabilizes $5\text{B}$ rollouts; on MiniMax-H3, mixing $28\%$ strictly disjoint $28$-step generator latents ($z_{\text{gen}}$ paired with $u^*(D_k(z_{\text{gen}}))$) closes off-manifold diffusion shift.
+Stage~2 adds target-decoder perceptual losses (LPIPS~\cite{zhang2018lpips}, DISTS~\cite{ding2022dists}, R3GAN~\cite{huang2024r3gan}) with CMuon~\cite{chen2026cmuon}. Two safeguards protect DiTs: replacing adversarial loss with $0.08\sigma$ DiT-norm on Wan~2.2 stabilizes $5\text{B}$ rollouts, while mixing $28\%$ disjoint $28$-step generator latents ($z_{\text{gen}}$) on MiniMax-H3 closes diffusion shift.
+
+\begin{proposition}[Two-Hop Error Bound \& Self-Cycle Penalty]
+\label{prop:twohop}
+Let $g_j$ be locally $L_{g_j}$-Lipschitz in $\|\cdot\|_{G_j}$ near $u^*$, with $\varepsilon_{\text{enc},i} = \|f_i(z_i){-}u^*\|_{G_{\text{anc}}}$ and $\varepsilon_{\text{dec},j} = \|g_j(u^*){-}z_j^*\|_{G_j}$. Then: (i)~any zero-shot route $T_{i\to j} = g_j\circ f_i$ obeys $\|T_{i\to j}(z_i){-}z_j^*\|_{G_j} \le \varepsilon_{\text{dec},j} + L_{g_j}\lambda_{\min}(G_{\text{anc}})^{-1/2}\varepsilon_{\text{enc},i}$, bounding amplification tightly for smooth anchors ($\kappa{=}1.6$); and (ii)~self-cycle noise $\epsilon \sim \mathcal{N}(0,\sigma^2 I)$ adds an explicit sensitivity penalty $\sigma^2\|G_j^{1/2}J_{g_j}(u^*)\|_F^2 + O(\sigma^2\varepsilon_{\text{dec},j}{+}\sigma^4)$, contracting $L_{g_j}$ without pairs (Appendix~\ref{app:proofs}).
+\end{proposition}
 
 \subsection{Native Cross-Model Compositing in $\mathcal{U}$}
 \label{sec:method_comp}
 
-Because all 2D and 3D VAEs share the identical spatiotemporal grid $\mathcal{U}$, latents $z_A \in \mathcal{V}_A$ and $z_B \in \mathcal{V}_B$, including a 2D still ($T{=}1$, broadcast in time) and a 3D video ($T{=}33$), composite directly under mask $M \in [0,1]^{1 \times T_u \times H_8 \times W_8}$ before decoding once to any target $\mathcal{V}_C$ (Figure~\ref{fig:sc_ucomp}):
+Because all 2D/3D VAEs share $\mathcal{U}$, latents $z_A \in \mathcal{V}_A$ and $z_B \in \mathcal{V}_B$ (including 2D stills at $T{=}1$ and 3D clips at $T{=}33$) blend under mask $M \in [0,1]^{1 \times T_u \times H_8 \times W_8}$ before one decode to $\mathcal{V}_C$ (Figure~\ref{fig:sc_ucomp}):
 \begin{equation}
   \hat{z}_C = g_C \!\Big( M \odot f_A(z_A) + (1 - M) \odot f_B(z_B) \Big).
   \label{eq:compositing}
 \end{equation}
-While pairwise transcoders can approximate single-target fusion by mapping both sources to $C$ before blending ($\tilde{z}_C = M_C \odot T_{A\to C}(z_A) + (1{-}M_C)\odot T_{B\to C}(z_B)$), blending on coarse $32\times,8\text{f}$ target grids quantizes boundaries and incurs $O(MK)$ bridges across $M$ sources and $K$ targets; native $\mathcal{U}$-compositing blends once at fine $8\times,4\text{f}$ resolution ($O(M{+}K)$), improving $32\times$ LTX-2.3 fidelity by $+0.98$--$+1.16\text{\,dB}$ ($-21\%$ LPIPS) and accelerating $K{=}3$ broadcast by $2.61\times$ (Table~\ref{tab:app_ucomp}).
+Target-space blending ($\tilde{z}_C = M_C \odot T_{A\to C}(z_A) + (1{-}M_C)\odot T_{B\to C}(z_B)$) quantizes seams on coarse $32\times,8\text{f}$ grids and costs $O(M{+}MK)$ decodes; $\mathcal{U}$-compositing blends at $8\times,4\text{f}$ ($O(M{+}K)$), lifting LTX-2.3 $+0.98$--$+1.16\text{\,dB}$ ($-21\%$ LP) and speeding $K{=}3$ broadcast $1.47\times$/$2.79\times$ vs.\ cached/pairwise (Table~\ref{tab:app_ucomp}).
 
 \section{Experiments}
 \label{sec:exp}
@@ -371,14 +392,14 @@ While pairwise transcoders can approximate single-target fusion by mapping both 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_pareto_ablation.pdf}
-  \caption{\textbf{Same-configuration Pareto frontier and exhaustive full-paper benchmark gains.} \textbf{(a)}~Ascend~910B3 latency (log scale), GT PSNR, and peak HBM (bubble area), separating 3D Full Graft, 2D Pure-IO ($3.7\times$), 2D $1$-hop Graft ($1.69\times$), and 2D $2$-hop Graft ($257\text{\,ms}$). \textbf{(b)}~Exhaustive $\Delta\text{PSNR}$ across all $31$ matched comparisons in Tables~\ref{tab:video_main}--\ref{tab:downstream} (zero omitted losses; $22/31$ PSNR wins, median $+1.23\text{\,dB}$; $20/24$ in 3D+Ecosystem; $27/31$ LPIPS wins; $^\dagger$\,lower LPIPS by $21\%$--$65\%$).}
+  \caption{\textbf{Same-configuration Pareto frontier and exhaustive matched gains.} \textbf{(a)}~910B3 latency (log scale), GT PSNR, and peak HBM (area), separating 3D Graft, 2D Pure-IO ($3.7\times$), 2D $1$-hop ($1.69\times$), and $2$-hop Graft ($257\text{\,ms}$). \textbf{(b)}~All $31$ matched checks in Tables~\ref{tab:video_main}--\ref{tab:downstream} vs.\ strongest matched baseline (incl.\ full-budget matched-recipe direct $O(N^2)$ H3$\to$W22; $22/31$ PSNR, med.\ $+1.22\text{\,dB}$; $26/31$ LPIPS; $^\dagger$\,$-21\%$--$65\%$ LPIPS).}
   \label{fig:pareto}
 \end{figure*}
 
 \begin{table*}[t]
   \centering
   \renewcommand{\arraystretch}{0.96}
-  \caption{\textbf{Zero-decode downstream ecosystem deployment} across six frozen stacks driven by one frozen UniLatent backbone (App~6 outperforms target-space blending on coarse $32\times$ grids and accelerates $K{=}3$ multi-target broadcast by $2.61\times$).}
+  \caption{\textbf{Pixel-free downstream ecosystem deployment} across six frozen open-weight stacks on one UniLatent substrate (App~1 uses cloud--edge split serving, $0\text{\,MB}$ host trunk on edge; App~6 speeds $K{=}3$ broadcast $1.47\times$ vs.\ cached / $2.79\times$ vs.\ pairwise).}
   \label{tab:downstream}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
@@ -387,21 +408,21 @@ While pairwise transcoders can approximate single-target fusion by mapping both 
     \rowcolor{HeaderBg}
     \shdr\textbf{Application (Frozen Stack)} & \textbf{Route / Protocol} & \textbf{Matched Baseline} & \textbf{UniLatent ($O(N)$)} \\
     \headmidrule
-    \textbf{App 1}: 23\,MB FlashDecoder & H3/HY/LTX $\to$ Flash & 31.44/33.01/31.18\,dB & \textbf{33.36/34.47/32.44\,dB} ($414\times$) \\
+    \textbf{App 1}: 23\,MB FlashDecoder & H3/HY/LTX $\to$ Flash & 31.44/33.01/31.18\,dB & \textbf{33.36/34.47/32.44} ($414\times$; $2.66\times$ e2e) \\
     \textbf{App 2}: 1K Video SR \textbf{[Enc]} & H3/HY/Cog/LTX & 35.57/34.18/---/32.39 & 35.30/\textbf{36.82/35.63/32.97\,dB} \\
     \rowcolor{OursBg}
     \textbf{App 2}: 1K Video SR \textbf{[Gen]} & 28-step H3-DiT ($6$ clips) & --- & \textbf{30.23\,dB} / SS .934 / tP 39.4 / LP .062 \\
     \softmid
-    \textbf{App 3A}: 5B Wan~2.2 I2V & FLUX $\to$ W22 ($24$ runs) & \textbf{22.43\,dB} / .146 (0 fail) & 20.17\,dB / .790 (f0 38.0; 2 fail) \\
+    \textbf{App 3A}: 5B Wan~2.2 I2V & FLUX $\to$ W22 (OOD-8, $24$) & \textbf{22.43\,dB} / LP .146 (0 div.) & 20.17\,dB / .247 (2 div.; Cur.\,22.71) \\
     \textbf{App 3B}: 5B Wan~2.2 V2V \textbf{[Enc]} & H3 $\to$ W22 ($18$ runs) & 29.83\,dB / LP .150 & \textbf{32.50\,dB} / SS .914 / tP 41.1 / \textbf{LP .074} \\
     \rowcolor{OursBg}
-    \textbf{App 3B}: 5B Wan~2.2 V2V \textbf{[Gen]} & 28-step H3-DiT ($16$ runs) & 19.88\,dB ($R^2{=}.539$) & \textbf{26.30\,dB} / \textbf{$R^2{=}.918$} / \textbf{LP .091} \\
+    \textbf{App 3B}: 5B Wan~2.2 V2V \textbf{[Gen]} & 28-step H3-DiT ($16$ runs) & 19.88\,dB \tref{(0-[Gen] self-abl.)} & \textbf{26.30\,dB} / \textbf{$R^2{=}.918$} / \textbf{LP .091} \\
     \softmid
     \textbf{App 4A/B}: SDXL $1024^2$ Edit & FLUX/DC-AE $\to$ SDXL & 24.23\,dB Edit & \textbf{31.82/32.03} Edit; 24.81/23.93 Inp. \\
     \textbf{App 4C}: 3D$\to$2D V2V (SD 2.1) & H3/HY/Cog $\to$ SD~2.1 & --- & SS \textbf{.884/.884/.892}, LP .149/.152/.144 \\
     \textbf{App 5}: Latent Compression & $8\times$ 2D / $4\times$ 3D cycle & 31.28 / 27.79\,dB \tref{(BiCyc)} & \textbf{33.08\,dB} ($8\times$ 2D) / \textbf{30.86\,dB} ($4\times$ 3D) \\
     \rowcolor{OursBg}
-    \textbf{App 6}: Native $\mathcal{U}$ Comp. & $32\times$ LTX / $8\times$ W21 / 2D+3D & Tgt-Blend: 27.68/26.71 & \textbf{28.66/27.87} (\textbf{2.61$\times$}); 29.98; SS \textbf{.922} \\
+    \textbf{App 6}: Native $\mathcal{U}$ Comp. & $32\times$ LTX / $8\times$ W21 / 2D+3D & Tgt-Blend: 27.68/26.71 & \textbf{28.66/27.87} (\textbf{1.47/2.79$\times$}); 29.98; .922 \\
     \botbottomrule
   \end{tabular*}
 \end{table*}
@@ -410,43 +431,43 @@ While pairwise transcoders can approximate single-target fusion by mapping both 
 \label{sec:exp_setup}
 
 \paragraph{Splits, Metrics, and Baselines.}
-All splits are source-video disjoint and fixed by sorted ID prior to training: $64$ $480\text{p}$ video routes, $65\text{f}$/$137\text{f}$ extrapolation, bright-daylight InsAVE-4, $30$ $1024^2$ 2D routes, native $1024^2$ curated stills, and six frozen stacks including $28$-step H3 \textbf{[Gen]} clips. We report PSNR, SSIM, tPSNR, and Alex/VGG LPIPS vs.\ ground truth (\textbf{GT}) and target-VAE reconstructions (\textbf{Oracle}), plus 910B3 latency and HBM, against $O(N)$ hubs (\emph{Anchor}, \emph{2D-DCT48}), \emph{BiCyc}, and $O(N^2)$ bridges (\emph{Spectral}, \emph{Direct}, \emph{Graft-$4\times$}, \emph{2-Step Flow}, \emph{DiT-Norm}).
+Splits are source-video disjoint and fixed by ID before training (sizes in Appendix~\ref{app:details}). We report PSNR, SSIM, tPSNR, Alex/VGG LPIPS vs.\ ground truth (\textbf{GT}) and target-VAE (\textbf{Oracle}), latency, and memory against our controlled suite (Table~\ref{tab:app_baselines}): $O(N)$ hubs (\emph{Anchor Hub}, \emph{2D-DCT48}), \emph{BiCyc}, and $O(N^2)$ bridges (\emph{PW Spectral/Direct}, \emph{PW Graft-$4\times$}/Pro/Base, \emph{PW+2-Step Flow}, \emph{PW DiT-Norm}, and \emph{Matched-Recipe PW}).
 
 \subsection{3D Video Interoperability and Long-Horizon Extrapolation}
 \label{sec:exp_3d}
 
-\paragraph{Single Frozen $O(N)$ Backbone Surpasses Pairwise $O(N^2)$ Bridges.}
-Across the eight main video VAEs at $480\text{p}$, UniLatent averages $30.63\text{\,dB}$ GT PSNR ($0.0866$ LPIPS; Figure~\ref{fig:matrices}a) and outperforms dedicated $O(N^2)$ bridges on nearly every route (Table~\ref{tab:video_main}). On MiniMax-H3$\to$Wan~2.1, UniLatent beats Anchor Hub by $+6.85\text{\,dB}$ and Pairwise Spectral by $+1.22\text{\,dB}$ at $4.12\times$ speedup over PixelRT. Phase-exact alignment yields comparable gains on LTX-2.3$\to$Wan~2.1 ($+1.34\text{\,dB}$, removing odd-even flicker), CogVideoX$\to$Wan~2.1, and Wan~2.1$\to$H3. On causal-lag Wan~2.1$\to$LTX-2.3, single-pass UniLatent beats Compact Graft-$4\times$ by $+2.15\text{\,dB}$ ($32.13\text{\,dB}$ on fast motion), trailing iterative $2$-step flow by only $1.01\text{\,dB}$ without denoising steps; Mochi-1 stays cleanly in Pure-IO ($23.02\text{\,dB}$).
+\paragraph{Single Frozen $O(N)$ Hub Surpasses Pairwise $O(N^2)$ Bridges.}
+Across eight video VAEs at $480\text{p}$, UniLatent averages $30.63\text{\,dB}$ GT PSNR (Figure~\ref{fig:matrices}a) and outperforms dedicated $O(N^2)$ bridges on nearly every route (Table~\ref{tab:video_main}). Gains hold within matched regimes: Pure-IO beats Anchor Hub on H3$\to$W21 ($+0.81\text{\,dB}$), while grafted UniLatent beats PW Graft-$4\times$ on LTX-2.3$\to$W21 ($+1.34\text{\,dB}$; VGG-LP $.116$ vs.\ $.132$) and PW Spectral on H3$\to$W21 ($+1.22\text{\,dB}$) at $4.12\times$ NPU ($2.47\times$ A800) speedup. Single-pass W21$\to$LTX-2.3 beats Compact Graft-$4\times$ ($+2.15\text{\,dB}$), trailing $2$-step flow by $1.01\text{\,dB}$. Decoding into H3 ($28.11\text{\,dB}$ vs.\ $34.97\text{\,dB}$ encoding) reflects the ill-conditioned $17\text{f}$ ViT inverse problem ($545.6\times$ anisotropy); Mochi-1 stays Pure-IO.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ecosystem.pdf}
-  \caption{\textbf{Expanded zero-decode generative and editing ecosystem reuse (7 exclusive scenes).} \textbf{(a)}~Genuine $28$-step H3-DiT \textbf{[Gen]} $1\text{K}$ SR (App~2) and frozen $5\text{B}$ Wan~2.2 I2V/V2V on encoded and \textbf{[Gen]} latents (App~3A/3B). \textbf{(b)}~Frozen SDXL $1024^2$ Ghibli/oil-painting SDEdit and masked yacht inpainting (App~4A/4B) closely match PixelRT without decoding.}
+  \caption{\textbf{Expanded pixel-free generative and editing ecosystem reuse (7 exclusive scenes).} \textbf{(a)}~$28$-step H3-DiT \textbf{[Gen]} $1\text{K}$ SR (App~2) and $5\text{B}$ Wan~2.2 I2V/V2V (App~3A/3B). \textbf{(b)}~SDXL $1024^2$ Ghibli/oil SDEdit and yacht inpainting (App~4A/4B) match PixelRT.}
   \label{fig:ecosystem}
 \end{figure*}
 
-\paragraph{Zero-Shot Unseen-to-Unseen Routing and Extrapolation.}
-Per-VAE LoRA prevents interference in $\mathcal{U}$ on unseen-to-unseen routes (Figures~\ref{fig:sc_temporal}, \ref{fig:qualitative}c): MiniMax-H3$\to$Wan~2.2 gains $+5.98\text{\,dB}$ over pairwise and $+6.27\text{\,dB}$ over Anchor Hub, while H3$\to$HunyuanVideo and LTX-2.3 avoid ghosting. Sliding temporal attention extrapolates to $65\text{f}$ clips, InsAVE-4 (Figure~\ref{fig:qualitative}b), and $137\text{f}$ ($2.01\times$ the $68\text{f}$ beat cycle) with $\le 0.21\text{\,dB}$ Cycle~1-to-2 drift (Figure~\ref{fig:app_multicycle}), widening H3$\to$Wan~2.1 gains to $+2.86\text{\,dB}$ and $+1.47\text{\,dB}$ (Appendix~\ref{app:extended}).
+\paragraph{Zero-Shot Two-Hop Routing, Full-Budget $O(N^2)$ Control, and Extrapolation.}
+Per-VAE LoRA prevents interference in $\mathcal{U}$ on zero-shot two-hop routes (Figures~\ref{fig:sc_temporal}, \ref{fig:qualitative}c). On H3$\to$W22, upgrading a direct $O(N^2)$ bridge with our exact ViT-18 graft, five-phase Ridge, and $2{,}800$-step budget lifts it from $27.90$ to $33.57\text{\,dB}$ (peak at step~$2{,}000$; Stage-2 pixel backprop destabilizes even with DiT-norm), isolating our triad's impact. Without paired (H3, W22) data, zero-shot UniLatent matches and edges this specialist ($+0.32\text{\,dB}$ at $480\text{p}$, $7/12$ clips; $+1.54\text{\,dB}$ at $65\text{f}$; Appendix~\ref{app:details}). Unseen routes stay ghost-free across $46$ clips (Table~\ref{tab:app_perclip}), extrapolating past two $68\text{f}$ beat cycles ($137\text{f}$) with $\le 0.21\text{\,dB}$ drift (Figure~\ref{fig:app_multicycle}).
 
-\subsection{High-Resolution 2D Interoperability ($1024^2$)}
+\subsection{High-Resolution 2D and Cross-Modal Interoperability}
 \label{sec:exp_2d}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_sc_apps_125.pdf}
-  \caption{\textbf{Zero-decode edge decoding and $1\text{K}$ video SR (3 exclusive scenes).} App~1 $23\,\text{MB}$ FlashDecoder (top) and App~2 UltraFlash $1\text{K}$ SR (middle/bottom; up to $38.0\text{\,dB}$) match target oracles cleanly across three codecs.}
+  \caption{\textbf{Pixel-free edge decoding and $1\text{K}$ video SR (3 exclusive scenes).} App~1 $23\,\text{MB}$ FlashDecoder (top; edge holds only $23\,\text{MB}$) and App~2 UltraFlash $1\text{K}$ SR (middle/bottom; up to $38.0\text{\,dB}$) match target oracles cleanly across three codecs.}
   \label{fig:sc_apps}
 \end{figure}
 
-Across all $30$ directed $1024^2$ routes, the exact same frozen backbone averages $36.15\text{\,dB}$ GT PSNR ($0.0361$ LPIPS; $35.13\text{\,dB}$ on $20$ zero-shot $2$-hop routes; Figure~\ref{fig:matrices}b). FLUX.1$\to$Wan~2.1 reaches $40.54\text{\,dB}$ on OOD-HR $1024^2$ and stays within $0.70\text{\,dB}$ of PixelRT ($29.25$ vs.\ $29.95\text{\,dB}$) on dense Curated-$16$ stills (Table~\ref{tab:app_curated2d}). FLUX.1$\to$DC-AE~$32\times$ beats BiCyc by $+4.55\text{\,dB}$ ($-76\%$ LPIPS; Table~\ref{tab:2d_main}), while symmetric grafting cuts LPIPS by $13\%$--$65\%$ on OOD-HR and $49\%$--$60\%$ on Curated-$16$ vs.\ 2D-DCT48 across every route (Figures~\ref{fig:sc_2d}, \ref{fig:qualitative}a). Dedicated Pairwise Pro into FLUX.1 trades strict $O(N)$ modularity for peak PSNR on paired $1024^2$ data, whereas UniLatent needs no pairwise data and beats DCT48 in sharpness.
+Across thirty $1024^2$ routes, the frozen backbone averages $36.15\text{\,dB}$ GT PSNR (Figure~\ref{fig:matrices}b). Across all forty cross-modal $2\text{D}\!\leftrightarrow\!3\text{D}$ routes on causal $t{=}0$ frames ($116$ unique pairs; Table~\ref{tab:app_crossmodal}), non-anchor routes average $32.09\text{\,dB}$ ($3\text{D}\!\to\!2\text{D}$) and $30.02\text{\,dB}$ ($2\text{D}\!\to\!3\text{D}$). FLUX.1$\to$W21 hits $40.54\text{\,dB}$ on OOD-HR (within $0.70\text{\,dB}$ of PixelRT on Curated-$16$; Table~\ref{tab:app_curated2d}), FLUX.1$\to$DC-AE~$32\times$ beats BiCyc by $+4.55\text{\,dB}$ (Table~\ref{tab:2d_main}), and grafting cuts LPIPS on every route vs.\ 2D-DCT48 (Figures~\ref{fig:sc_2d}, \ref{fig:qualitative}a); PW Pro into FLUX.1 trades $O(N)$ modularity for paired PSNR.
 
-\subsection{Zero-Decode Downstream Ecosystem Deployment}
+\subsection{Pixel-Free Downstream Ecosystem Deployment}
 \label{sec:exp_apps}
 
 \begin{table}[t]
   \centering
-  \renewcommand{\arraystretch}{0.96}
-  \caption{\textbf{Controlled mechanism ablations} (full $11$-run breakdown in Table~\ref{tab:app_w3}) isolating phase prior, $3$D-FFT pullback, shared frozen backbone+LoRA, self-cycle noise, and graft Pareto.}
+  \renewcommand{\arraystretch}{0.92}
+  \caption{\textbf{Controlled mechanism ablations} (Table~\ref{tab:app_w3}) isolating phase prior, pullback, frozen+LoRA vs.\ scratch, and Pareto ($f_{0\text{--}8}$: early PSNR; tP: temporal PSNR; HY: $\text{flow}_{\text{mag}}\downarrow$).}
   \label{tab:ablations}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
@@ -467,14 +488,15 @@ Across all $30$ directed $1024^2$ routes, the exact same frozen backbone average
     \rowcolor{OursBg}
     \textbf{Full 3D-FFT (Ours)} & \textbf{24.66 / .196} & \textbf{24.1 / tP 33.3} \\
     \softmid
-    \multicolumn{3}{@{}l}{\textit{3. Backbone Attribution (Graft S1 / Few-Shot)}} \\
-    Cold-Start (27M) & 31.79 / .934 & HY flow .189 / copy \\
-    Pretrained Full-FT & 31.75 / .932 & mutates $W_0$ \\
+    \multicolumn{3}{@{}l}{\textit{3. Backbone Attribution (Graft / 65f / Few-Shot)}} \\
+    Cold-Start (27.3M) & 31.79 / .934 & 65f 28.25 / HY .189 \\
+    Small Scratch (8.2M) & 31.70 / .932 & 65f 28.05 / copy \\
+    Rand.\ Frozen+LoRA & \textbf{31.86} / .932 & Dec 24.56 / shared \\
     \rowcolor{OursBg}
-    \textbf{Frozen+LoRA (7.8M)} & \textbf{31.75 / .937} & \textbf{HY .134 / shared $W_0$} \\
+    \textbf{Pre.\ Frozen+LoRA} & 31.75 / \textbf{.937} & \textbf{65f 28.22 / HY .134} \\
     \softmid
     \multicolumn{3}{@{}l}{\textit{4. Self-Cycle ($\to$SDXL) \& Graft Pareto (2D / 480p H3)}} \\
-    Noise $\sigma{=}0/.35$ & F: 31.81/\textbf{33.33} & D: 31.08/\textbf{32.04} \\
+    Self-Cycle ($p{=}0/.35$) & F: 31.81/\textbf{33.33} & D: 31.08/\textbf{32.04} \\
     Pure-IO (Dec.-Free) & 31.88 / .105 & 28.93 (\textbf{184ms, 32.8$\times$}) \\
     \rowcolor{OursBg}
     \textbf{Full Graft (Ours)} & \textbf{36.15 / .036} & \textbf{34.97} (1469ms, 4.1$\times$) \\
@@ -483,21 +505,21 @@ Across all $30$ directed $1024^2$ routes, the exact same frozen backbone average
 \end{table}
 
 \paragraph{Frozen Ecosystem Reuse Across Six Applications.}
-Table~\ref{tab:downstream} evaluates UniLatent inside six unmodified downstream stacks. First, one frozen backbone routes five codecs into FlashDecoder (App~1) and UltraFlash $1\text{K}$ SR (App~2; Figure~\ref{fig:sc_apps}), beating pairwise bridges by up to $+1.92\text{\,dB}$ on edge decoding and $+2.64\text{\,dB}$ on HunyuanVideo SR. Second, generator alignment proves critical on held-out diffusion-generated \textbf{[Gen]} latents: encoder-only routing degrades sharply inside frozen $5\text{B}$ Wan~2.2 V2V, whereas UniLatent restores $+6.42\text{\,dB}$ and matches PixelRT on both SR and V2V (Figure~\ref{fig:ecosystem}a). On I2V conditioning (App~3A), first-frame accuracy remains sharp, though multi-step CFG amplifies minor two-hop residuals on two of twenty-four rollouts (Appendices~\ref{app:limitations}--\ref{app:details}). Third, zero-shot $\mathcal{U}$-chaining outperforms BiCyc compression (App~5; Figure~\ref{fig:sc_ucomp}), leads pairwise SDXL editing (App~4A) by $+7.59\text{\,dB}$ (Figure~\ref{fig:ecosystem}b), drives SD~2.1 V2V from video latents (App~4C), and beats target-space blending in App~6 on coarse LTX-2.3 grids by over $+1\text{\,dB}$ while accelerating multi-target broadcast by $2.61\times$ (Table~\ref{tab:app_ucomp}).
+Table~\ref{tab:downstream} evaluates six unmodified stacks. Under cloud--edge split serving (server maps $f_i$ into $\mathcal{U}$; edge holds $23\,\text{MB}$ with zero host trunk), FlashDecoder~\cite{zhu2026flashvaed} (App~1) and UltraFlash $1\text{K}$ SR~\cite{huang2026ultraflash} (App~2; Figure~\ref{fig:sc_apps}) beat pairwise bridges by up to $+1.92$ and $+2.64\text{\,dB}$. Cross-generator \textbf{[Gen]} audits (Table~\ref{tab:app_genshift}) show shift scales with anisotropy: encoder-only adapters incur negligible shift on $8\times$ SDXL ($-0.13$/$-0.31\text{\,dB}$) and $16\times$ $5\text{B}$ Wan~2.2 ($-0.63$/$-0.33\text{\,dB}$, $<1.8\%$ DC bias, matched FFT spectra), while $72$ \textbf{[Gen]} clips restore $+6.42\text{\,dB}$ on $545.6\times$-anisotropic H3 in $5\text{B}$ V2V (Figure~\ref{fig:ecosystem}a). On I2V (App~3A), Table~\ref{tab:downstream} reports OOD-HR-$8$ ($2/24$ shifts), while Curated-$8$ OpenCLIP (zero shifts; Table~\ref{tab:app_clip}) confirms matched prompt adherence and higher temporal coherence. Finally, $\mathcal{U}$-chaining beats BiCyc (App~5; Figure~\ref{fig:sc_ucomp}), leads SDXL editing (App~4A) by $+7.59\text{\,dB}$ with higher CLIP-T than Oracle (Figure~\ref{fig:ecosystem}b), drives SD~2.1 V2V, and lifts $32\times$ LTX-2.3 compositing (Table~\ref{tab:app_ucomp}).
 
-\subsection{Diagnostic Ablations and Resource Pareto}
+\subsection{Diagnostic Ablations and Pareto}
 \label{sec:exp_ablations}
 
 \paragraph{Controlled Mechanism Attribution.}
-Tables~\ref{tab:ablations} and~\ref{tab:app_w3} isolate each design factor under matched Stage-1 budgets on coprime MiniMax-H3. Removing the analytic phase prior collapses $480\text{p}$ fidelity by over $10\text{\,dB}$, while a phase-agnostic pooled Ridge still exhibits boundary flicker; multi-phase initialization recovers $+2.90\text{\,dB}$ PSNR, $+4.76\text{\,dB}$ tPSNR, and halves LPIPS across both single-hop and unseen two-hop targets. On H3's strongly anisotropic decoder, channel-diagonal pullback beats isotropic MSE and full 3D-FFT covariance adds a further $+0.47\text{\,dB}$ ($+1.89\text{\,dB}$ total; lowest LPIPS). Fixing graft and losses isolates backbone consolidation: frozen-base LoRA matches full pretrained fine-tuning within $0.05\text{\,dB}$ under both Full Graft (achieving the highest SSIM on every route) and Pure-IO, cuts scarce-data HunyuanVideo flow drift by $29\%$, and avoids mutating shared weights or storing dedicated scratch copies per codec.
+Tables~\ref{tab:ablations}, \ref{tab:app_w3}, and~\ref{tab:app_w1_compact} isolate every factor across $28$ runs. Phase cores ($+10.36\text{\,dB}$) and 3D-FFT pullback ($+1.89\text{\,dB}$, Proposition~\ref{prop:pullback}) drive fidelity. Across three unseen Pure-IO suites (Table~\ref{tab:app_w1_compact}), compact $r{=}16$ LoRA ($4.28\text{M}$/VAE; $105.3\text{M}$ total vs.\ $194.3\text{M}$ small scratch, $1.85\times$ smaller) beats small scratch on every decoding suite ($3/3$ best LPIPS/$R^2$, $+0.61\text{\,dB}$ vs.\ $W_{\text{rand}}$ on W21$\to$FLUX, $-15.1\%$ HY drift), while $W_{\text{rand}}$ edges $W_0$ on encoding---confirming $\mathcal{B}_\Theta$ acts as a wide sharing scaffold with decoding/warp regularization from $W_0$. Strict three-rule defaults across three regimes beat $O(N^2)$ PW Graft-$4\times$ on LTX-2.3$\to$W21 ($31.94$ vs.\ $31.72\text{\,dB}$), stay within $0.40$--$0.70\text{\,dB}$ on Curated-$16$ FLUX$\leftrightarrow$W21 (LP $.059$ vs.\ $.074$), and reach $28.25\text{\,dB}$ on $32\times$ W21$\to$LTX-2.3 decoding (polish $+3.31\text{\,dB}$).
 
 \paragraph{Self-Cycles, Pareto Frontier, and Full Tally.}
-Self-cycle noise lifts two-hop SDXL routing by up to $+1.52\text{\,dB}$ against upstream residuals. Varying grafting exposes a clean Pareto frontier (Figure~\ref{fig:pareto}a; Table~\ref{tab:app_sameconfig}): decoder-free Pure-IO accelerates video bridges up to $32.8\times$ and all 2D bridges over PixelRT, while full grafting adds $+6.04\text{\,dB}$ on H3 video and $+4.27\text{\,dB}$ across thirty 2D routes ($-66\%$ LPIPS). Across all thirty-one matched checks in Tables~\ref{tab:video_main}--\ref{tab:downstream}, UniLatent leads on twenty-two by PSNR (median $+1.23\text{\,dB}$; twenty of twenty-four in 3D+Ecosystem) and twenty-seven by LPIPS (Figure~\ref{fig:pareto}b).
+Self-cycle noise lifts two-hop SDXL routing $+1.52\text{\,dB}$ (confirming Proposition~\ref{prop:twohop}). Grafting spans a clean Pareto frontier on 910B3 and A800 (Figure~\ref{fig:pareto}a; Table~\ref{tab:app_sameconfig}): Pure-IO speeds video up to $32.8\times$ ($18.97\times$ A800) and all 2D routes without host trunks, while Full Graft speeds all 3D routes ($1.98$--$4.12\times$ NPU; $1.69$--$2.47\times$ A800, $-7.3\text{\,GB}$ VRAM) and 2D $1$-hop $1.69\times$ ($2.17\times$ A800), adding $+6.04\text{\,dB}$ on H3 and $+4.27\text{\,dB}$ across 2D. Across $31$ matched checks (Tables~\ref{tab:video_main}--\ref{tab:downstream}), UniLatent wins $22$ by PSNR (med.\ $+1.22\text{\,dB}$; $20/24$ 3D+Eco) and $26$ by LPIPS (Figure~\ref{fig:pareto}b).
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented \textbf{UniLatent}, a frozen spatiotemporal latent foundation backbone unifying thirteen 2D and 3D VAEs inside one canonical space via $O(N)$ anchor-only onboarding without pairwise non-anchor data. Pairing analytic phase cores, symmetric grafting, offline 3D-FFT pullback, and mergeable LoRA composes $156$ directed routes ($94$ evaluated) that surpass dedicated $O(N^2)$ bridges across most video, multi-cycle extrapolation, $1024^2$ editing, compression, and diffusion-generated SR tasks while accelerating native $\mathcal{U}$-compositing. Decoupling downstream stacks from tokenizer silos establishes a modular interoperability layer extensible to audio-visual and 3D-geometry tokenizers.
+We presented \textbf{UniLatent}, a canonical-space $O(N)$ hub unifying thirteen 2D/3D VAEs via anchor-only onboarding without non-anchor pairs. Phase cores, symmetric grafting, offline 3D-FFT pullback, and mergeable LoRA ($3.14\times$ backbone / $1.68\times$ total; $1.85\times$ below small standalone scratch at compact rank) compose $144$ routes ($116$ evaluated), matching $O(N^2)$ bridges while speeding video and $\mathcal{U}$-compositing on NPU/A800. Our analysis (Propositions~\ref{prop:pullback}--\ref{prop:twohop}) further establishes unbiased pullback probe convergence and two-hop error contraction under self-cycle regularization (limitations in Appendix~\ref{app:limitations}).
 
 \section*{Impact Statement}
 This work advances interoperability across open visual generative models, lowering compute and memory costs for reusing compact decoders, super-resolvers, and editors across model families. Standard watermarking, provenance tracking, and safety filtering from host generative ecosystems remain directly applicable to translated latents.
@@ -515,19 +537,87 @@ This work advances interoperability across open visual generative models, loweri
 \section{Limitations and Boundary Conditions}
 \label{app:limitations}
 
-We document four concrete boundary conditions observed across our thirteen-VAE evaluation:
+We document five concrete boundary conditions observed across our thirteen-VAE evaluation:
 \begin{enumerate}
   \item \textbf{Single-Pass $O(N)$ vs.\ Iterative Diffusion Refinement on $32\times$ Causal-Lag Video Targets.} On Wan~2.1$\to$LTX-2.3 ($8\times,4\text{f} \to 32\times,8\text{f}$), single-pass UniLatent achieves $31.56\text{\,dB}$ GT ($32.26\text{\,dB}$ Oracle) and $32.13\text{\,dB}$ on fast-motion Clip~05, narrowing the gap to a pairwise Graft-$4\times$ bridge augmented with $2$-step rectified-flow refinement ($32.57\text{\,dB}$) to $1.01\text{\,dB}$ without iterative denoising overhead. Adding an optional lightweight flow head in $\mathcal{U}$ could recover this final decibel when extra latency is acceptable.
   \item \textbf{Two-Hop Anchor Ceiling vs.\ Direct $1024^2$ Pairwise Bridges.} Routing extreme $32\times$ or $4$-channel 2D codecs (DC-AE~$32\times$, SD~2.1) into FLUX.1 via the Wan~2.1 anchor yields superior perceptual LPIPS relative to analytical $O(N)$ hubs, yet trails dedicated Pairwise Direct Pro models ($36.50$/$36.73\text{\,dB}$) that bypass the intermediate anchor and train directly on paired $1024^2$ images.
-  \item \textbf{Multi-Step Diffusion Sensitivity on Two-Hop 5B I2V Conditioning.} On frozen $5\text{B}$ Wan~2.2 TI2V-5B image-to-video (App~3A; $24$ denoising steps, $\text{CFG}{=}5.0$, identical prompt and initial noise across $8$ scenes $\times$ $3$ seeds), two-hop FLUX.1$\to$Wan~2.2 conditioning achieves high first-frame pixel accuracy ($38.01\text{\,dB}$, $0.0156$ LPIPS), yet $24$-step CFG still amplifies tiny off-manifold residuals on $2/24$ rollouts (defined quantitatively as $\text{PSNR}_{\text{vs.\ PixelRT}} < 14.0\text{\,dB}$ or non-finite output; overall $20.17\text{\,dB}$ vs.\ $22.43\text{\,dB}$ for a pairwise DiT-norm specialist). Direct DiT-trajectory alignment for 2D$\to$3D conditioning remains valuable future work.
-  \item \textbf{Pure-Latent Outlier Codec (Mochi-1) and 2D Graft Latency.} To avoid decoder-side artifacts in Mochi-1, we keep Mochi-1 in Pure-IO mode ($23.02\text{\,dB}$ to Wan~2.1), leaving it below grafted video codecs. Additionally, while Pure-IO accelerates all 2D $1024^2$ bridges ($1.16\times$--$3.68\times$ over PixelRT) and Full Symmetric Graft accelerates all 3D 480p bridges ($1.98\times$--$4.12\times$), executing two-hop mid-hierarchy trunks on 2D $1024^2$ images adds trunk compute ($257$--$340\text{\,ms}$ vs.\ $145$--$163\text{\,ms}$ PixelRT), making Pure-IO preferable when strict 2D latency budgets dominate.
+  \item \textbf{Multi-Step Diffusion Trajectory Sensitivity on Two-Hop 5B I2V Conditioning.} On frozen $5\text{B}$ Wan~2.2 TI2V-5B image-to-video (App~3A; $24$ denoising steps, $\text{CFG}{=}5.0$, identical prompt and initial noise across $8$ scenes $\times$ $3$ seeds), two-hop FLUX.1$\to$Wan~2.2 conditioning achieves high first-frame fidelity ($38.01\text{\,dB}$, $0.0156$ Alex-LPIPS, zero NaN/norm explosion) on the primary OOD-HR-$8$ split (Table~\ref{tab:downstream}: $20.17\text{\,dB}$ PSNR, $0.790$ SSIM, $29.72\text{\,dB}$ tPSNR, $0.247$ Alex-LPIPS vs.\ $22.43\text{\,dB}$ / $0.146$ for a pairwise DiT-norm specialist), and $22.71\text{\,dB}$ / $0.088$ LPIPS ($0/24$ $<14\text{\,dB}$) on the independent Curated-$8$ OpenCLIP audit split (Table~\ref{tab:app_clip}). Here, the $2/24$ flagged OOD-HR-$8$ rollouts ($\text{PSNR}_{\text{vs.\ PixelRT}} < 14.0\text{\,dB}$ under fixed seed/prompt) reflect \emph{reference-trajectory divergence} amplified by $24$-step CFG on subtle initial-latent differences (rather than non-finite activation collapse or broken conditioning); distinguishing trajectory consistency from visual validity highlights direct DiT-trajectory alignment for 2D$\to$3D conditioning as valuable future work.
+  \item \textbf{Pure-Latent Outlier Codec (Mochi-1) and 2D Graft Latency.} To avoid decoder-side artifacts in Mochi-1, we keep Mochi-1 in Pure-IO mode ($23.02\text{\,dB}$ to Wan~2.1), leaving it below grafted video codecs. Additionally, while Pure-IO accelerates all 2D $1024^2$ bridges ($1.16\times$--$3.68\times$ on 910B3; $2.81\times$--$6.69\times$ on A800) and Full Symmetric Graft accelerates all 3D $480\text{p}$ bridges ($1.98\times$--$4.12\times$), executing two-hop mid-hierarchy trunks on 2D $1024^2$ images adds trunk compute ($257$--$340\text{\,ms}$ vs.\ $145$--$163\text{\,ms}$ PixelRT on 910B3; $214$ vs.\ $161\text{\,ms}$ on A800), making Pure-IO preferable when strict 2D latency budgets dominate.
+  \item \textbf{Anchor Selection Sensitivity and Onboarding Automation.} All thirteen codecs route through a fixed Wan~2.1 anchor ($16$-ch, $8\times,4\text{f}$); evaluating alternative anchors (e.g., a higher-bandwidth 2D-first or $16\times$ video hub) and automating graft-layer discovery via neural architecture search when onboarding unseen future codecs remain important directions for future work.
 \end{enumerate}
+
+\section{Proofs of Theoretical Propositions}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pullback}]
+Let $F_k = \Psi \circ D_k : \mathbb{R}^{d_k} \to \mathbb{R}^m$ be $C^2$-smooth around $z \in \mathbb{R}^{d_k}$, with Jacobian $J_k(z) = \partial F_k(z)/\partial z \in \mathbb{R}^{m \times d_k}$ and pullback Gram matrix $H_k(z) = J_k(z)^\top J_k(z) \succeq 0$. For a small latent perturbation $\delta \in \mathbb{R}^{d_k}$, first-order Taylor expansion gives the induced perceptual distortion $\|F_k(z{+}\delta) - F_k(z)\|_2^2 = \|J_k(z)\delta\|_2^2 + O(\|\delta\|_2^3) = \delta^\top H_k(z)\,\delta + O(\|\delta\|_2^3)$.
+
+\textbf{(i) Unbiasedness and Frequency-Domain Reality.}
+For i.i.d.\ Rademacher probes $v_j \sim \operatorname{Unif}(\{\pm 1\}^m)$, we have $\mathbb{E}[v_j v_j^\top] = I_m$. Setting $g_j = J_k(z)^\top v_j$, the empirical Gram estimator $\widehat{H}_K(z) = \frac{1}{K}\sum_{j=1}^K g_j g_j^\top$ satisfies
+\begin{equation}
+  \mathbb{E}_{v}\!\big[\widehat{H}_K(z)\big] = J_k(z)^\top \mathbb{E}_v[v_1 v_1^\top] J_k(z) = J_k(z)^\top J_k(z) = H_k(z).
+\end{equation}
+Let $\mathcal{F}$ denote the unitary 2D/3D DFT applied per latent channel ($\mathcal{F}^*\mathcal{F} = I$), with $\hat{\delta} = (\mathcal{F}\otimes I_{C_k})\delta$ and $\hat{g}_j = (\mathcal{F}\otimes I_{C_k})g_j$. By Parseval's theorem, $\mathbb{E}_{z,v}[\|J_k(z)\delta\|_2^2] = \hat{\delta}^*\,\mathbb{E}_{z,v}[\hat{g}\hat{g}^*]\,\hat{\delta}$. Under convolutional shift-invariance (so distinct spatial-temporal frequencies $\omega \neq \omega'$ decouple in expectation: $\mathbb{E}_{z,v}[\hat{g}(\omega)\hat{g}(\omega')^*] = 0$), the expected pullback operator block-diagonalizes across frequencies into $C_k \times C_k$ Hermitian PSD matrices $S_k(\omega) = \mathbb{E}_{z,v}[\hat{g}(\omega)\hat{g}(\omega)^*]$. Decomposing $\hat{g}(\omega) = a(\omega) + i b(\omega)$ gives
+\begin{equation}
+  S_k(\omega) = \mathbb{E}\big[a(\omega)a(\omega)^\top + b(\omega)b(\omega)^\top\big] + i\,\mathbb{E}\big[b(\omega)a(\omega)^\top - a(\omega)b(\omega)^\top\big].
+\end{equation}
+Because each radial frequency bin $b$ is closed under spatial-temporal reflection ($\omega \mapsto -\omega$, under which real-signal conjugates obey $a(-\omega)=a(\omega)$ and $b(-\omega)=-b(\omega)$), reflection-equivariance of the population distribution within bin $b$ implies that the skew-symmetric imaginary part cancels upon bin averaging: $\frac{1}{|b|}\sum_{\omega\in b}\mathbb{E}[b(\omega)a(\omega)^\top - a(\omega)b(\omega)^\top] = 0$. Consequently, the bin-averaged covariance is purely real symmetric and PSD:
+\begin{equation}
+  S_b = \frac{1}{|b|}\sum_{\omega\in b} S_k(\omega) = \frac{1}{|b|}\sum_{\omega\in b}\mathbb{E}\big[\operatorname{Re}\hat{g}(\omega)\operatorname{Re}\hat{g}(\omega)^\top + \operatorname{Im}\hat{g}(\omega)\operatorname{Im}\hat{g}(\omega)^\top\big] = \mathbb{E}\big[M_b|_{\varepsilon=0}\big] \succeq 0.
+\end{equation}
+Hence for any real residual $\hat{\delta}(\omega) = x(\omega) + i y(\omega)$, $\hat{\delta}(\omega)^* S_b\,\hat{\delta}(\omega) = x(\omega)^\top S_b x(\omega) + y(\omega)^\top S_b y(\omega)$, proving that $M_b|_{\varepsilon=0}$ in Eq.~\eqref{eq:s1_loss} is an unbiased estimator of the stationary bin-averaged perceptual pullback metric.
+
+\textbf{(ii) Anisotropic Distortion Spread vs.\ Pullback Control.}
+Let $0 < \lambda_{\min} \le \cdots \le \lambda_{\max}$ be the eigenvalues of $H_k \succ 0$ with condition number $\kappa(H_k) = \lambda_{\max}/\lambda_{\min}$. By the Rayleigh--Ritz theorem,
+\begin{equation}
+  \max_{\|\delta\|_2 = 1}\delta^\top H_k \delta = \lambda_{\max}, \qquad \min_{\|\delta\|_2 = 1}\delta^\top H_k \delta = \lambda_{\min},
+\end{equation}
+so two residuals with identical isotropic latent MSE ($\|\delta\|_2^2 = 1$) can differ in induced perceptual squared distortion by a factor of $\lambda_{\max}/\lambda_{\min} = \kappa(H_k)$ (exceeding $545.6\times$ on MiniMax-H3 vs.\ $1.6\times$ on Wan~2.1). Conversely, for the regularized pullback metric $H_{k,\varepsilon} = H_k + \varepsilon I$ ($\varepsilon > 0$), any residual achieving pullback loss $\delta^\top H_{k,\varepsilon}\delta \le \eta$ satisfies the condition-number-free distortion bound $\delta^\top H_k \delta \le \delta^\top H_{k,\varepsilon}\delta \le \eta$, with strictly bounded relative regularization bias $0 \le \delta^\top(H_{k,\varepsilon}{-}H_k)\delta / (\delta^\top H_k \delta) \le \varepsilon/\lambda_{\min}$.
+
+\textbf{(iii) Exact Fourth-Moment Hutchinson--Rademacher Probe Convergence.}
+Let $G = J_k(z)J_k(z)^\top \in \mathbb{R}^{m\times m}$; since $G$ and $H_k = J_k(z)^\top J_k(z)$ share all nonzero eigenvalues, $\operatorname{tr}(G) = \operatorname{tr}(H_k)$ and $\|G\|_F = \|H_k\|_F$. For a single Rademacher probe $u = J_k^\top v$, $\|uu^\top\|_F^2 = (u^\top u)^2 = (v^\top G v)^2$. Expanding $(v^\top G v)^2 = \sum_{a,b,c,d} G_{ab}G_{cd} v_a v_b v_c v_d$ and using $\mathbb{E}[v_a v_b v_c v_d] = 1$ iff indices pair ($a{=}b, c{=}d$; $a{=}c \neq b{=}d$; or $a{=}d \neq b{=}c$) and $0$ otherwise yields
+\begin{equation}
+  \mathbb{E}\big[\|uu^\top\|_F^2\big] = (\operatorname{tr} G)^2 + 2\sum_{a\neq b} G_{ab}^2 = (\operatorname{tr} H_k)^2 + 2\|H_k\|_F^2 - 2\sum_{a=1}^m G_{aa}^2.
+\end{equation}
+By independence of the $K$ probes and unbiasedness $\mathbb{E}[uu^\top] = H_k$,
+\begin{equation}
+  \mathbb{E}\!\left[\|\widehat{H}_K - H_k\|_F^2\right] = \frac{1}{K}\Big(\mathbb{E}\big[\|uu^\top\|_F^2\big] - \|H_k\|_F^2\Big) = \frac{(\operatorname{tr} H_k)^2 + \|H_k\|_F^2 - 2\sum_{a=1}^m G_{aa}^2}{K} \le \frac{(\operatorname{tr} H_k)^2 + \|H_k\|_F^2}{K}.
+\end{equation}
+Dividing by $\|H_k\|_F^2$ yields $\mathbb{E}[\|\widehat{H}_K{-}H_k\|_F^2]/\|H_k\|_F^2 \le (r_{\text{eff}}(H_k){+}1)/K$ where $r_{\text{eff}}(H_k) = (\operatorname{tr} H_k)^2/\|H_k\|_F^2 \le \operatorname{rank}(H_k) \le d_k$ by Cauchy--Schwarz. The exact same bound holds for every $C_k \times C_k$ real frequency-mode estimator $\widehat{S}_K(\omega) = \frac{1}{K}\sum_{j=1}^K (A^\top v_j v_j^\top A + B^\top v_j v_j^\top B)$ targeting $S_k(\omega) = A^\top A + B^\top B \in \mathbb{R}^{C_k\times C_k}$ (where $A = \operatorname{Re} J_{k,\omega}$, $B = \operatorname{Im} J_{k,\omega} \in \mathbb{R}^{m\times C_k}$): for $K{=}1$, $\|\widehat{S}_1\|_F^2 = (v^\top G_A v)^2 + (v^\top G_B v)^2 + 2(v^\top G_{\text{sym}} v)^2$ with $G_A{=}AA^\top$, $G_B{=}BB^\top$, $G_{\text{sym}}{=}\frac{1}{2}(AB^\top{+}BA^\top)$. Applying the fourth-moment inequality to each quadratic form and using $(\operatorname{tr} G_{\text{sym}})^2 = \langle A, B\rangle_F^2 \le (\operatorname{tr} G_A)(\operatorname{tr} G_B)$ and $4\|G_{\text{sym}}\|_F^2 \le 4\|AB^\top\|_F^2$ gives $\mathbb{E}[\|\widehat{S}_1\|_F^2] \le (\operatorname{tr} S_k)^2 + 2\|S_k\|_F^2$, whence $\mathbb{E}[\|\widehat{S}_K{-}S_k\|_F^2]/\|S_k\|_F^2 \le (r_{\text{eff}}(S_k){+}1)/K$ with $r_{\text{eff}}(S_k) \le \operatorname{rank}(S_k) \le C_k$. Averaging across $N_c$ independent clip probes gives an additional $N_c^{-1}$ factor (further reduced by bin averaging over $|b|$ modes), explaining why $K{=}8$ probes already converge to $8.67\%$ relative Frobenius error and Spearman $\rho{=}0.9983$ on strongly anisotropic MiniMax-H3 (where small $r_{\text{eff}} \ll C_k$ tightens the bound).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:twohop}]
+Let $u^* = u^*(x) \in \mathcal{U}$, $z_j^* = E_j(x)$, $e_i = f_i(z_i) - u^*$, and $e_j = g_j(u^*) - z_j^*$.
+
+\textbf{(i) Zero-Shot Two-Hop Composition Error Bound.}
+Adding and subtracting $g_j(u^*)$ and applying the triangle inequality in the target pullback norm $\|\cdot\|_{G_j}$ ($\|v\|_{G_j} := \|G_j^{1/2} v\|_2$) gives
+\begin{align}
+  \|T_{i\to j}(z_i) - z_j^*\|_{G_j} &= \|g_j(u^* + e_i) - g_j(u^*) + g_j(u^*) - z_j^*\|_{G_j} \nonumber \\
+  &\le \|g_j(u^*) - z_j^*\|_{G_j} + \|g_j(u^* + e_i) - g_j(u^*)\|_{G_j} \le \varepsilon_{\text{dec},j} + L_{g_j}\,\|e_i\|_2.
+\end{align}
+Because the anchor metric $G_{\text{anc}} \succ 0$ satisfies $\|e_i\|_{G_{\text{anc}}}^2 = e_i^\top G_{\text{anc}} e_i \ge \lambda_{\min}(G_{\text{anc}})\,\|e_i\|_2^2$, we have $\|e_i\|_2 \le \lambda_{\min}(G_{\text{anc}})^{-1/2}\,\varepsilon_{\text{enc},i}$, yielding
+\begin{equation}
+  \|T_{i\to j}(z_i) - z_j^*\|_{G_j} \le \varepsilon_{\text{dec},j} + L_{g_j}\,\lambda_{\min}(G_{\text{anc}})^{-1/2}\,\varepsilon_{\text{enc},i}.
+\end{equation}
+For trace-normalized anchors, $\lambda_{\min}(G_{\text{anc}})^{-1/2} = O(\sqrt{\kappa(G_{\text{anc}})})$, so selecting a well-conditioned anchor (Wan~2.1, $\kappa{=}1.6$) keeps the error-conversion constant close to $1$ and decouples source temporal/spatial alignment from high target anisotropy.
+
+\textbf{(ii) Self-Cycle Noise as Pullback-Weighted Jacobian Regularization.}
+Assume $g_j$ is $C^3$-smooth in a neighborhood of $u^*$ and let $r(u) := G_j^{1/2}(g_j(u) - z_j^*)$, $A := G_j^{1/2} J_{g_j}(u^*)$, and $\Delta g_j(u^*)$ denote the componentwise Laplacian $(\Delta g_j)_c = \operatorname{tr}(\nabla^2 (g_j)_c(u^*))$. Expanding $r(u^*+\epsilon) = r(u^*) + A\epsilon + \frac{1}{2} q(\epsilon) + O(\|\epsilon\|_2^3)$ where $q_c(\epsilon) = \epsilon^\top \nabla^2 r_c(u^*) \epsilon$, and taking expectation over isotropic Gaussian noise $\epsilon \sim \mathcal{N}(0, \sigma^2 I_{d_u})$ (so $\mathbb{E}[\epsilon]=0$, $\mathbb{E}[\epsilon\epsilon^\top]=\sigma^2 I$, $\mathbb{E}[q(\epsilon)] = \sigma^2 G_j^{1/2}\Delta g_j(u^*)$, and all odd-order terms vanish by symmetry), we obtain
+\begin{equation}
+  \mathbb{E}_{\epsilon}\!\left[\|g_j(u^* + \epsilon) - z_j^*\|_{G_j}^2\right]
+  = \|e_j\|_{G_j}^2 + \sigma^2 \big\|G_j^{1/2} J_{g_j}(u^*)\big\|_F^2 + \sigma^2 \big\langle G_j e_j,\; \Delta g_j(u^*)\big\rangle + O(\sigma^4).
+\end{equation}
+By Cauchy--Schwarz, the curvature cross term satisfies $|\sigma^2\langle G_j e_j, \Delta g_j(u^*)\rangle| \le \sigma^2\,\varepsilon_{\text{dec},j}\,\|\Delta g_j(u^*)\|_{G_j} = O(\sigma^2 \varepsilon_{\text{dec},j})$, vanishing as the anchor reconstruction error $\varepsilon_{\text{dec},j} \to 0$ (likewise, the pure self-cycle variance $\mathbb{E}_\epsilon[\|g_j(u^*{+}\epsilon) - g_j(u^*)\|_{G_j}^2] = \sigma^2\|G_j^{1/2} J_{g_j}(u^*)\|_F^2 + O(\sigma^4)$ has zero residual cross term). Because the Frobenius norm upper-bounds the operator norm, $\|G_j^{1/2} J_{g_j}(u^*)\|_{2\to 2}^2 \le \|G_j^{1/2} J_{g_j}(u^*)\|_F^2$, training $g_j$ with self-cycle noise $(u^*{+}\epsilon, z_j^*)$ directly contracts the local Lipschitz constant $L_{g_j}$ governing upstream error amplification in part~(i), without requiring any paired non-anchor training tuples $(z_i, z_j)$.
+\end{proof}
 
 \section{Architecture Specifications, Exact Mathematical Definitions, Baseline Controls, and Deployment Accounting}
 \label{app:details}
 
-\paragraph{Foundation Backbone, Mergeable DW-LoRA, and Hot-Swap Serving.}
-$\mathcal{B}_\Theta$ consists of two symmetric halves $f_{\text{enc}}$ (input $256{+}16$ channels from $[h_{\text{in}}, u_{\text{lin}}]$) and $f_{\text{dec}}$ (input $16$ channels from $u$), totaling $53.98\text{M}$ frozen parameters ($108.0\text{\,MB}$ in bf16; base width $256$, bottleneck width $384$, sub-pixel branch width $112$, $8$ attention heads, $8{\times}8$ shifted 2D-RoPE windows with shifts $\{0,4\}$, and $w_t{=}4$ bounded sliding temporal attention at $16\times$). Per-VAE LoRA adapts all $91$ 2D/3D convolutional and linear layers per half using rank $r{=}48$ ($11.76\text{M}$ total; $5.95\text{M}$ enc $+$ $5.82\text{M}$ dec) on standard codecs and $r{=}64$ ($15.51\text{M}$ total; $7.84\text{M}$ enc $+$ $7.67\text{M}$ dec) on extreme-stride codecs (MiniMax-H3, LTX-2.3, DC-AE~$32\times$), with zero-init $B_k$. Folding $W_k = W_0 + \frac{\alpha}{r} B_k A_k$ produces dense kernels with $0.0\text{\,ms}$ per-layer runtime overhead (verified on MiniMax-H3 $r{=}64$: $\max|\Delta y_{\text{enc}}| = 5.43{\times}10^{-4}$, $\max|\Delta y_{\text{dec}}| = 4.38{\times}10^{-4}$ in bf16). Crucially, multi-VAE serving does \emph{not} require storing $N$ copies of $W_0$ in HBM: maintaining one shared $53.98\text{M}$ base $W_0$ and dynamically folding $(A_k, B_k)$ into $W_k$ on-device takes just \textbf{$8.13\text{\,ms}$/half} ($16.19\text{\,ms}$ both) for $r{=}48$ and \textbf{$8.01\text{\,ms}$/half} ($15.94\text{\,ms}$ both) for $r{=}64$ on Ascend~910B3 ($<0.6\%$ of a $1{,}469\text{\,ms}$ 3D bridge).
+\paragraph{Open-Weight Provenance and Reproducibility Plan.}
+All thirteen VAEs and all six frozen downstream stacks evaluated in this paper are publicly released open-weight models: Wan~2.1/2.2~\cite{wan2025wan}, CogVideoX~\cite{yang2025cogvideox}, HunyuanVideo~\cite{kong2024hunyuanvideo}, LTX-Video/LTX-2/LTX-2.3~\cite{hacohen2025ltxvideo,hacohen2026ltx2,lightricks2026ltx23}, Mochi-1~\cite{genmo2024mochi1}, MiniMax-H3~\cite{minimax2026h3}, SD~2.1~\cite{rombach2022ldm}, SDXL~\cite{podell2024sdxl}, FLUX.1~\cite{bfl2024flux}, DC-AE~$32\times$~\cite{chen2025dcae}, Flash-VAED ($23\text{\,MB}$ FlashDecoder)~\cite{zhu2026flashvaed}, and UltraFlash $1\text{K}$ Video SR~\cite{huang2026ultraflash}. Upon acceptance, we will publicly release full training and onboarding code, the frozen $53.98\text{M}$ substrate, all per-VAE LoRA and interface checkpoints, offline spectral pullback banks, and exact evaluation split manifests.
+
+\paragraph{Shared Substrate, Mergeable DW-LoRA, and Cross-Hardware Hot-Swap Serving.}
+$\mathcal{B}_\Theta$ consists of two symmetric halves $f_{\text{enc}}$ (input $256{+}16$ channels from $[h_{\text{in}}, u_{\text{lin}}]$) and $f_{\text{dec}}$ (input $16$ channels from $u$), totaling $53.98\text{M}$ frozen parameters ($108.0\text{\,MB}$ in bf16; base width $256$, bottleneck width $384$, sub-pixel branch width $112$, $8$ attention heads, $8{\times}8$ shifted 2D-RoPE windows with shifts $\{0,4\}$, and $w_t{=}4$ bounded sliding temporal attention at $16\times$). Per-VAE LoRA adapts all $91$ 2D/3D convolutional and linear layers per half using rank $r{=}48$ ($11.76\text{M}$ total; $5.95\text{M}$ enc $+$ $5.82\text{M}$ dec) on standard codecs and $r{=}64$ ($15.51\text{M}$ total; $7.84\text{M}$ enc $+$ $7.67\text{M}$ dec) on extreme-stride codecs (MiniMax-H3, LTX-2.3, DC-AE~$32\times$), with zero-init $B_k$. Folding $W_k = W_0 + \frac{\alpha}{r} B_k A_k$ produces dense kernels with $0.0\text{\,ms}$ per-layer runtime overhead (verified on MiniMax-H3 $r{=}64$: $\max|\Delta y_{\text{enc}}| = 5.43{\times}10^{-4}$, $\max|\Delta y_{\text{dec}}| = 4.38{\times}10^{-4}$ in bf16). Crucially, multi-VAE serving does \emph{not} require storing $N$ copies of $W_0$ in memory: maintaining one shared $53.98\text{M}$ base $W_0$ and dynamically folding $(A_k, B_k)$ into $W_k$ on-device takes just \textbf{$8.13\text{\,ms}$/half} ($16.19\text{\,ms}$ both) for $r{=}48$ and \textbf{$8.01\text{\,ms}$/half} ($15.94\text{\,ms}$ both) for $r{=}64$ on Ascend~910B3, and only \textbf{$1.86\text{\,ms}$/half} ($3.73\text{\,ms}$ both) for $r{=}48$ and \textbf{$2.08\text{\,ms}$/half} ($4.17\text{\,ms}$ both) for $r{=}64$ on NVIDIA~A800-80GB ($<0.2\%$ of a $480\text{p}$ bridge).
 
 \paragraph{Executable Definition of Continuous-Phase Basis Initialization.}
 Given empirical temporal support matrices $S_{\text{src}} \in \mathbb{R}^{T_{\text{src}} \times T_{\text{pix}}}$ and $S_{\text{tgt}} \in \mathbb{R}^{T_{\text{tgt}} \times T_{\text{pix}}}$, we form the normalized overlap matrix $O = \operatorname{row\text{-}norm}\!\big(S_{\text{tgt}}\,\operatorname{col\text{-}norm}(S_{\text{src}})^\top\big)$. For each target slot $m \in \{0,\dots,T_{\text{tgt}}{-}1\}$, we extract a center-aligned $K_t{=}5$ source window $\mathcal{N}(m)$ with boundary replication and construct the $19$-dimensional relative-phase vector $\phi_m$ (zero-padded to $d_\phi{=}24$):
@@ -549,13 +639,50 @@ globally trace-normalized alongside per-channel diagonal sensitivities $c_i$ (wh
 \begin{equation}
   \mathcal{L}_{\text{spec}} = \frac{\sum_\omega p(\omega)\,w_{\text{pre}}(r(\omega))\big(\operatorname{Re}\hat{\delta}(\omega)^\top M_{b(\omega)}\operatorname{Re}\hat{\delta}(\omega) + \operatorname{Im}\hat{\delta}(\omega)^\top M_{b(\omega)}\operatorname{Im}\hat{\delta}(\omega)\big)}{B\,C_k \sum_\omega p(\omega)\,w_{\text{pre}}(r(\omega))},
 \end{equation}
-summed with complex FFT L1 ($0.45$, $\sqrt{c_i}(0.3 + 2.8(r/0.5)^{1.5})|\hat{\delta}|$), diagonal Charbonnier ($0.25$), log-amplitude spectrum ($0.20$), and temporal-difference consistency ($0.35$). Directionally, encoding ($z_k\!\to\!u$) supervises against the anchor metric $\bar{G}_{\text{wan21}}$, while decoding ($u\!\to\!z_k$) uses the target codec metric $\bar{G}_k$ (falling back to channel-weighted 3D-DWT+FFT on HunyuanVideo where no offline bank is cached).
+summed with complex FFT L1 ($0.45$, $\sqrt{c_i}(0.3 + 2.8(r/0.5)^{1.5})|\hat{\delta}|$), diagonal Charbonnier ($0.25$), log-amplitude spectrum ($0.20$), and temporal-difference consistency ($0.35$). Directionally, encoding ($z_k\!\to\!u$) supervises against the anchor metric $\bar{G}_{\text{wan21}}$, while decoding ($u\!\to\!z_k$) uses the target codec metric $\bar{G}_k$ (falling back to online channel-weighted 3D-DWT+FFT on HunyuanVideo, whose $8\times,4\text{f}$ decoder mirrors Wan~2.1's low anisotropy and avoids caching a bank). One-shot offline bank collection for $K{=}8$ takes $<25\text{\,s}$ (and $\sim 14\text{\,GB}$ peak HBM) once per 3D VAE even on $2.6\text{B}$ MiniMax-H3. Empirical probe convergence on MiniMax-H3 across $K \in \{1,2,4,8,16,32\}$ confirms that $K{=}8$ converges to relative Frobenius error $8.67\%$ vs.\ $K{=}32$ with Spearman rank correlation $\rho{=}0.9983$ ($K{=}1/2/4/16$: rel.\ Frob.\ $39.0/24.7/14.9/5.2\%$, $\rho{=}0.9922/0.9974/0.9974/0.9983$); frequency bin granularity $(2{\times}4, 4{\times}8, 6{\times}12)$ preserves $\rho \in [0.9948, 0.9991]$ and measured channel anisotropy $536.6\times$--$600.0\times$.
 
 \paragraph{Dataset Provenance, Splits, and Generation/Editing Protocols.}
-All evaluations use strictly source-video-disjoint splits fixed by sorted identifier prior to training: $12$-clip $480{\times}832$ OOD-HR ($33\text{f}$), $12$-clip $256^2$ OOD-Long ($65\text{f}$), $4$ external bright-daylight InsAVE-4 clips (\texttt{00024/00052/00208/00256}, $480{\times}832$), $6$ $180$-frame curated clips for multi-cycle ($33/65/81/137\text{f}$) tests, $16$ Unsplash native $1024^2$ high-frequency stills, and $8$ strictly held-out $28$-step MiniMax-H3 \textbf{[Gen]} clips (disjoint from the $72$ training generator clips). Across all generative and editing benchmarks (Apps~3--4), UniLatent, PixelRT, and Oracle receive the \emph{exact same} positive/negative prompts, random noise seeds, samplers, and CFG scales: App~3A runs Wan~2.2 TI2V-5B I2V ($24$ steps, $\text{CFG}{=}5.0$, $8$ scenes $\times$ $3$ seeds $\{2027,3027,4027\}$; failure defined quantitatively as $\text{PSNR}_{\text{vs.\ PixelRT}} < 14.0\text{\,dB}$ or non-finite output); App~3B runs Wan~2.2 V2V ($20$ steps, strength $0.45$, $\text{CFG}{=}5.0$, $6{\times}3{=}18$ \textbf{[Enc]} and $8{\times}2{=}16$ \textbf{[Gen]} rollouts); App~4A/B run SDXL~1.0 Base with EulerDiscrete ($30$ steps, strength $0.45$, $\text{CFG}{=}7.5$ SDEdit / $8.0$ inpainting, seeds $2027{+}17i$).
+All evaluations use strictly source-video-disjoint splits fixed by sorted identifier prior to training: $12$-clip $480{\times}832$ OOD-HR ($33\text{f}$), $12$-clip $256^2$ OOD-Long ($65\text{f}$), $4$ external bright-daylight InsAVE-4 clips (\texttt{00024/00052/00208/00256}, $480{\times}832$), $6$ $180$-frame curated clips for multi-cycle ($33/65/81/137\text{f}$) tests, $24$ held-out $1024^2$ 2D OOD-HR images (Table~\ref{tab:2d_main}), $16$ Unsplash native $1024^2$ high-frequency stills, and $8$ strictly held-out $28$-step MiniMax-H3 \textbf{[Gen]} clips (disjoint from the $72$ training generator clips). Across all generative and editing benchmarks (Apps~3--4), UniLatent, PixelRT, and Oracle receive the \emph{exact same} positive/negative prompts, random noise seeds, samplers, and CFG scales: App~3A runs Wan~2.2 TI2V-5B I2V ($24$ steps, $\text{CFG}{=}5.0$, $8$ scenes $\times$ $3$ seeds $\{2027,3027,4027\}$ on two distinct splits: primary OOD-HR-$8$ in Table~\ref{tab:downstream} and independent Curated-$8$ with OpenCLIP ViT-H-14 scoring in Table~\ref{tab:app_clip}; reference-trajectory divergence defined as $\text{PSNR}_{\text{vs.\ PixelRT}} < 14.0\text{\,dB}$ or non-finite output, distinct from visual validity); App~3B runs Wan~2.2 V2V ($20$ steps, strength $0.45$, $\text{CFG}{=}5.0$, $6{\times}3{=}18$ \textbf{[Enc]} and $8{\times}2{=}16$ \textbf{[Gen]} rollouts); App~4A/B run SDXL~1.0 Base with EulerDiscrete ($30$ steps, strength $0.45$, $\text{CFG}{=}7.5$ SDEdit / $8.0$ inpainting, seeds $2027{+}17i$). In App~1 (cloud--edge split serving), the source generator node executes $f_i$ into compact $16$-ch canonical $\mathcal{U}$ latents, while the edge receiver stores \emph{only} the $23\text{\,MB}$ FlashDecoder ($5.86\text{M}$ params, $413.6\times$ fewer than MiniMax-H3's $2{,}423.5\text{M}$ native decoder; zero host trunk on edge), running $1.8\times$ faster than Wan~2.1's native decoder standalone and yielding end-to-end speedups of $2.66\times$ on H3 ($1{,}894$ vs.\ $5{,}040\text{\,ms}$), $2.35\times$ on HunyuanVideo, and $1.62\times$ on Wan~2.2.
+
+\paragraph{Complete Substrate Pretraining, Deterministic Onboarding Rules, and Protocol.}
+Table~\ref{tab:app_training} specifies the full training protocol for reproducibility. Rather than ad-hoc per-model tuning, per-VAE onboarding configurations follow three deterministic architecture-driven rules: (i)~\emph{LoRA rank}: set $r{=}64$ whenever spatial stride $s_k \ge 16\times$ with extreme compression ($32\times$ or ViT) and $r{=}48$ otherwise; (ii)~\emph{Graft depth}: tap the coarsest intermediate feature block $\le 4\times$ resolution (layer $18$ on ViT-only MiniMax-H3; fall back to Pure-IO when a codec's decoder introduces artifacts, as on Mochi-1); and (iii)~\emph{Objective guard}: apply cached offline FFT pullback (3D-DWT+FFT fallback when uncached), add anti-grid loss when $s_k{=}32\times$, and replace adversarial loss with $0.08\sigma$ DiT-Norm when targeting a frozen downstream video DiT (Wan~2.2). As verified in Table~\ref{tab:app_w3} (Block~F), applying strictly these three uniform rules with zero codec-specific tweaks (uniform $\text{lr}{=}2{\times}10^{-4}$, $1.8\text{k}{+}0.8\text{k}$ steps, self-cycle $p{=}0.30/\sigma{=}0.04$, no wide projection, no anti-grid/source-consistent boost, and no VGG-LPIPS) across three distinct unseen regimes: (1)~on $32\times$ LTX-2.3$\to$W21 encoding achieves $31.94\text{\,dB}$ ($480\text{p}$), $28.16\text{\,dB}$ ($65\text{f}$), and $28.09\text{\,dB}$ (InsAVE-4)---surpassing $O(N)$ Anchor Hub by $+3.81\text{\,dB}$ and dedicated $O(N^2)$ PW Graft-$4\times$ by $+0.22\text{\,dB}$ ($480\text{p}$) and $+1.56\text{\,dB}$ ($65\text{f}$); (2)~on unseen bidirectional 2D FLUX.1$\leftrightarrow$W21 (trained on just $1{,}024$ $512^2$ images) reaches $28.55/25.17\text{\,dB}$ on native $1024^2$ Curated-$16$ (within $0.40$--$0.70\text{\,dB}$ of the full $14\text{k}$-image recipe, with sharper F$\to$W LPIPS $.0592$ vs.\ $.0736$) and $36.08/31.33\text{\,dB}$ on OOD-HR-$12$; and (3)~on extreme $32\times,8\text{f}$ $128$-ch decoding W21$\to$LTX-2.3 converges cleanly to $28.25\text{\,dB}$ ($480\text{p}$), $25.41\text{\,dB}$ ($65\text{f}$), and $26.83\text{\,dB}$ (InsAVE-4, within $0.27\text{\,dB}$ of $O(N^2)$ PW Graft-$4\times$ Cmp.), transparently showing where optional Wide/Anti-Grid/VGG-LP polish yields its largest gain ($+3.31\text{\,dB}$ on $32\times$ decoding vs.\ $+0.40$--$1.12\text{\,dB}$ on encoding/2D). The $53.98\text{M}$ shared substrate $\mathcal{B}_\Theta$ is pretrained once on the six Known VAEs over $14{,}048$ 2D images ($512^2$ and $480{\times}832$, with $128^2$ $4\times$ RGB targets) and $4{,}224$ 3D video clips ($256^2$ and $384{\times}640$, $33\text{f}$), sampling $52\%$ 2D Known-5 pairs ($\text{bs}{=}2$) and $48\%$ 3D Known-3 pairs ($\text{bs}{=}1$, grad-accum $2$) with $15\%$ linear-prior dropout in Stage~1. Optimization uses AdamW ($\beta{=}(0.9,0.98)$, EMA $0.996$, cosine decay with linear warmup) for $4{,}500$ Stage-1 pullback steps ($\text{lr}=2.2{\times}10^{-4}\!\to\!3.3{\times}10^{-5}$) plus $1{,}200$ Stage-2 perceptual/projected-D steps ($\text{lr}=7.7{\times}10^{-5}\!\to\!1.5{\times}10^{-5}$, frozen decoders for Wan~2.1/2.2/SDXL/SD~2.1, projected-D $\text{lr}=6{\times}10^{-5}$). Thereafter $\mathcal{B}_\Theta$ is permanently frozen, and each non-anchor VAE onboards solely on single-VAE anchor tuples $(z_k, u^*(x))$ using HybridCMuonAdamW (Muon on conv/linear matrices, AdamW on norms/basis, cosine LR, EMA $0.996$, effective batch $4$ for 2D and $2$ for 3D).
+
+\begin{table}[t]
+  \centering
+  \caption{Complete foundation pretraining and per-VAE anchor-only onboarding hyperparameters (all $12$ non-anchor codecs use frozen $\mathcal{B}_\Theta$ and HybridCMuonAdamW with EMA $0.996$ and cosine decay).}
+  \label{tab:app_training}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toptoprule
+    \rowcolor{HeaderBg}
+    \shdr\textbf{Stage / Codec} & \textbf{LoRA $r$} & \thdr{Stage-1 / Stage-2}{Steps (Enc / Dec)} & \thdr{Peak LR}{($\times 10^{-4}$)} & \textbf{Graft (Enc / Dec)} & \thdr{Self-Cycle}{$p / \sigma$} & \textbf{Special Supervision} \\
+    \headmidrule
+    \textbf{Pretrain (Known-6)} & Full & 4,500 / 1,200 (joint) & 2.20 & Pure-IO (base) & --- & 14k 2D + 4.2k 3D; 52/48\% \\
+    \softmid
+    MiniMax-H3 (Unseen) & 64 & 2.2k+1.6k / 4.5k+0\tref{$^\ast$} & 1.1--2.2 & ViT-18 / $4\times$-t2 & .30 / .040 & 65f beat; 28\% [Gen] ($72$ clips) \\
+    LTX-2.3 (Unseen) & 64 & 2.6k+1.2k / 2.4k+1.6k & 2.0--2.2 & $4\times$-t2 / $4\times$ Wide & .15 / .025 & Anti-grid; VGG-LPIPS \\
+    LTX-2 / LTX-Vid & 48 & 1.8k+0.8k / 1.8k+0.8k & 2.00 & $4\times$-t2 / $4\times$ & .25 / .040 & Sequential Enc$\to$Dec \\
+    HunyuanVideo & 48 & 2.2k+1.4k (Dec pol.) & 1.40 & $2\times$-t2 / $4\times$ & .35 / .045 & $f_{0\text{--}1}$ lock; 3D-DWT+FFT \\
+    Wan 2.2 (Known) & 48 & 1.8k+0.9k (Dec pol.) & 1.40 & $4\times$-t2 / $8\times$ & .35 / .045 & $0.08\sigma$ DiT-Norm; GAN-free \\
+    CogVideoX (Known) & 48 & 1.4k+0.7k / 2.8k+1.2k & 1.50 & $2\times$-t2 / $4\times$ & .30 / .040 & $256^2$+$384{\times}640$ clips \\
+    Mochi-1 (Unseen) & 48 & 3.0k+1.0k (Enc only) & 2.20 & Pure-IO / --- & --- & Skips artifact-prone dec \\
+    \softmid
+    FLUX.1 (Unseen) & 48 & 2.2k+1.4k (Dec Wide) & 2.20 & $4\times$ / $2\times$ Wide & .25 / .030 & Src-consistent 2D; VGG-LP \\
+    SD 2.1 (Known) & 48 & 0.8k+0.5k / 1.6k+1.0k & 1.4--2.2 & $4\times$ / $2\times$ Wide & .25 / .030 & Src-consistent 2D; VGG-LP \\
+    SDXL (Known) & 48 & 2.4k+1.1k (Dec $2\times$) & 2.00 & $4\times$ / $2\times$ & .35 / .045 & 2D-FFT PB + Vision-D \\
+    DC-AE $32\times$ (Known) & 64 & 2.6k+1.3k (Sym.) & 1.80 & $2\times$ / $4\times$ & .30 / .040 & MultiGrid-FFT + anti-grid \\
+    \botbottomrule
+  \end{tabular*}
+  \vspace{-2pt}
+  {\footnotesize $^\ast$\,MiniMax-H3 also receives a $1.2\text{k}/0.7\text{k}$ Enc polish with $28\%$ held-out-safe [Gen] latents and a $2.4\text{k}$ Dec continuation polish.}
+\end{table}
 
 \paragraph{Baseline Control Matrix and Complete Deployment Cost Accounting.}
-Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, capacity, paired data, graft depth, losses, and generator-latent usage) across all compared baselines under identical test splits. Table~\ref{tab:app_params} provides complete parameter and storage accounting separating the single shared frozen backbone ($53.98\text{M}$), per-VAE stored disk delta ($I_k, O_k, \Delta\Theta_k$), and reused frozen host graft trunks ($0\text{\,MB}$ extra disk since host VAEs already reside in the serving stack). Table~\ref{tab:app_sameconfig} pairs fidelity, bridge latency, and peak HBM strictly within identical runtime configurations (Pure-IO vs.\ Full Graft vs.\ PixelRT).
+Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, capacity, paired data, graft depth, losses, and generator-latent usage) across all compared baselines under identical test splits; note that PW Graft-$4\times$ implements a strong unidirectional host-decoder-grafted pairwise baseline following~\cite{nguyen2026crossspace}, whereas low-dimensional classifier alignment methods such as relative representations~\cite{moschella2023relative} produce 1D cosine similarity vectors that cannot reconstruct dense 4D spatiotemporal latents for pixel-free VAE decoding. Meanwhile, \textbf{Matched-Recipe PW} ($47.87\text{M}$ trainable $+$ frozen H3 ViT-18 $1{,}208.6\text{M}$ active $+$ frozen Wan~2.2 tail, direct $5$-phase SVD Ridge $R^2{=}0.923\text{--}0.944$, $1{,}200$ paired (H3, W22) clips, zero Wan~2.1 anchor, full $2{,}000$-step S1 $+$ $800$-step gentle $0.08\sigma$ DiT-Norm S2) establishes a strict direct $O(N^2)$ benchmark ($29.76\text{\,dB}$ at step~$0$, $33.23$ at step~$1{,}200$, peaking at $33.57\text{\,dB}$ / LP $.0431$ at step~$2{,}000$ before Stage-2 pixel backprop degrades to $30.65$/$29.28\text{\,dB}$ at steps~$2{,}400$/$2{,}800$; zero-shot $2$-hop UniLatent still matches and edges this full-budget direct specialist by $+0.32\text{\,dB}$ at $480\text{p}$ [$7/12$ clips, paired $95\%$ CI $[-0.39,+1.13]$], $+1.54\text{\,dB}$ on $65\text{f}$ extrapolation, and $+0.07\text{\,dB}$ on Mixkit-$16$ [$34.24$ vs.\ $34.17\text{\,dB}$]). Structurally, direct H3$\to$W22 Stage-2 couples coprime $17\text{f}\!\to\!4\text{f}$ temporal resampling and $16\times$ $48$-ch perceptual backprop through a single end-to-end gradient chain, whereas UniLatent decouples them across the well-conditioned Wan~2.1 anchor ($1.6\times$ Jacobian anisotropy): H3$\to\mathcal{U}$ resolves $17\text{f}\!\to\!4\text{f}$ resampling cleanly via Wan~2.1's smooth decoder, and $\mathcal{U}\to\text{W22}$ fits same-stride $4\text{f}\!\to\!4\text{f}$ $48$-ch latents without coprime beat gradients. UniLatent outperforms matched baselines within both Pure-IO (H3$\to$W21 $28.93$ vs.\ $28.12\text{\,dB}$) and Grafted (LTX-2.3$\to$W21 $33.06$ vs.\ $31.72\text{\,dB}$) regimes. Table~\ref{tab:app_params} provides complete parameter, truncated-weight storage, and exact executed-FLOPs accounting (via the PyTorch FLOP counter) separating the single shared frozen substrate ($53.98\text{M}$), per-VAE stored disk delta ($I_k, O_k, \Delta\Theta_k$), and exact executed portions of frozen host graft trunks ($11.5\%$--$44.2\%$ of full VAE FLOPs on CNN/ViT codecs, skipping $55.8\%$--$88.5\%$ of full pixel-VAE compute). Table~\ref{tab:app_sameconfig} pairs fidelity, bridge latency, and peak memory strictly within identical runtime configurations across both Ascend~910B3 NPU and NVIDIA~A800-80GB GPU.
+
+\paragraph{Original Scarce-Data Few-Shot Protocol (Table~\ref{tab:ablations}).}
+The scarce-data few-shot comparison reported in Table~\ref{tab:ablations} (HY $.189\!\to\!.134$) uses Pure-IO (zero host grafting), $1{,}000$ Stage-1 steps, CMuon ($\text{lr}{=}2.2{\times}10^{-4}$ 2D / $2.0{\times}10^{-4}$ 3D), and strict training caps $N \in \{50, 200\}$ on unseen FLUX.1 and HunyuanVideo, comparing Pretrained Frozen $W_0{+}$LoRA ($r{=}48$) against Cold-Start Full Scratch ($53.98\text{M}$) on held-out OOD-HR. On FLUX.1 ($N{=}50/200$), $W_0{+}$LoRA improves decoder $R^2$ from $0.9037/0.9183$ to $0.9083/0.9223$; on same-stride $4\text{f}\!\to\!4\text{f}$ HunyuanVideo ($12$-clip OOD-HR), it reduces the mean predicted motion-alignment warp magnitude $\text{flow}_{\text{mag}}$ (latent-grid pixels inside the interface deformable motion-alignment module; lower indicates less spurious spatial warping/overfitting) by $29.1\%/28.9\%$ ($0.189/0.194 \to 0.134/0.138$) at matched $R^2$ ($0.9744/0.9780$ vs.\ $0.9761/0.9782$).
 
 \begin{table}[t]
   \centering
@@ -572,9 +699,10 @@ Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, 
     2D-DCT48 Hub & $O(N)$ & $21.5$--$25.8\text{M}$/half & Analytic DCT48 & Pure-IO & Spec.\ Pullback & No \\
     BiCyc Hub & $O(N^2)$ & $\sim 45\text{M}$/pair & Direct $(z_A, z_B)$ & Pure-IO & Cycle+L1/Perc. & No \\
     PW Spec./Dir. & $O(N^2)$ & $22$--$48\text{M}$/route & Direct $(z_A, z_B)$ & IO / $4\times$ & Pullback+Perc. & No \\
-    PW Graft-$4\times$/Pro & $O(N^2)$ & $38.5$--$107.7\text{M}$ & Direct $1024^2$/$480\text{p}$ & $4\times$/$2\times$ & PB+DISTS+Grid & No \\
+    PW Graft-$4\times$/Pro~\cite{nguyen2026crossspace} & $O(N^2)$ & $38.5$--$107.7\text{M}$ & Direct $1024^2$/$480\text{p}$ & $4\times$/$2\times$ & PB+DISTS+Grid & No \\
     PW+2-Step Flow & $O(N^2)$ & Graft-$4\times$+Flow & Direct (W21,LTX) & $4\times$ & 2-Step Flow & No \\
     PW DiT-Norm & $O(N^2)$ & $20.4\text{M}$/route & Direct FLUX$\to$W22 & $2\times$ & DiT-Norm $0.08\sigma$ & No \\
+    Matched-Recipe PW & $O(N^2)$ & $47.9\text{M}$+ViT-18 & Direct $1.2\text{k}$ ($2.8\text{k}$s) & Full Sym. & $5$-Ph Ridge+PB+DiT & No \\
     \rowcolor{OursBg}
     \textbf{UniLatent (Ours)} & \textbf{$O(N)$} & \textbf{54M+30--64M} & \textbf{Anchor $(z_k, u^*)$} & \textbf{IO/Sym.} & \textbf{FFT-PB+Perc.+Cyc.} & \textbf{H3 ($72$)} \\
     \botbottomrule
@@ -583,44 +711,44 @@ Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, 
 
 \begin{table}[t]
   \centering
-  \caption{Complete per-VAE deployment cost accounting atop one shared frozen $53.98\text{M}$ ($108.0\text{\,MB}$ bf16) backbone. Dynamic LoRA hot-swap takes $8.01$--$8.13\text{\,ms}$/half on Ascend~910B3; frozen host graft trunks are reused from the host VAE stack ($0\text{\,MB}$ extra stored weights).}
+  \caption{Complete per-VAE deployment, truncated host-trunk, and exact executed-FLOPs accounting (measured via the PyTorch FLOP counter on A800-80GB at $480\text{p}, 33\text{f}$ 3D / $1024^2$ 2D) atop one shared frozen $53.98\text{M}$ ($108.0\text{\,MB}$ bf16) backbone. Across all $12$ non-anchor codecs, shared $W_0$ plus per-VAE LoRAs ($53.98 + 152.13 = 206.1\text{M}$) achieves a \textbf{$3.14\times$ backbone storage reduction} vs.\ $12$ duplicated $53.98\text{M}$ backbones ($647.8\text{M}$, saving $441.7\text{M}$ params), and a \textbf{$1.68\times$ total adapter storage reduction} when including all $12$ per-VAE I/O interfaces ($445.4\text{M}$ I/O: $651.6\text{M}$ vs.\ $1{,}093.2\text{M}$); compact $r{=}16$ LoRA ($4.28\text{M}$/VAE) totals only $105.3\text{M}$ ($1.85\times$ smaller than $194.3\text{M}$ Small Scratch, Table~\ref{tab:app_w1_compact}). Although mid-hierarchy grafting touches $46\%$--$89\%$ of CNN/ViT weights (deeper blocks carry more channels at low resolution), it executes only \textbf{$11.5\%$--$44.2\%$ of full pixel-VAE FLOPs} (skipping $55.8\%$--$88.5\%$ of pixel-side compute; e.g., Wan~2.1 executes $5.1\%$ decoder FLOPs [$61$ vs.\ $1{,}547\text{\,ms}$] and MiniMax-H3 executes $20.9\%$ total FLOPs [$1{,}208.6\text{M}$ active, $2.42\text{\,GB}$ truncated bf16 vs.\ $5.21\text{\,GB}$ full]). Patch-$4\times$ LTX-2.3 runs $100\%$ of its fast $193\text{\,ms}$ native trunk while bypassing $94.9\%$ of Wan~2.1's pixel decoder. Dynamic LoRA hot-swap takes $8.01$--$8.13\text{\,ms}$/half on 910B3 and $1.86$--$2.08\text{\,ms}$/half on A800.}
   \label{tab:app_params}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
     \toptoprule
     \rowcolor{HeaderBg}
-    \shdr\textbf{VAE Model} & \thdr{I/O}{(M)} & \textbf{$r$} & \thdr{LoRA}{(M)} & \thdr{Disk}{(MB)} & \textbf{Graft Mode} & \thdr{Reused Host}{Trunk (M)} & \textbf{Split} \\
+    \shdr\textbf{VAE Model} & \thdr{I/O}{(M)} & \textbf{$r$} & \thdr{LoRA}{(M)} & \thdr{Delta}{(MB)} & \textbf{Graft Mode} & \thdr{Trunc.\ Active Trunk}{Params (M) / bf16 MB} & \thdr{Exec.\ FLOPs}{Dec / Enc (Tot)} \\
     \headmidrule
-    Wan 2.1 (Anchor) & 0.00 & --- & 0.00 & 0.0 & Identity ($\mathcal{U}$) & 126.9 (full host) & Anchor \\
-    Wan 2.2 & 31.33 & 48 & 11.76 & 86.2 & 3D $4\times$/$8\times$ & 704.7 (full host) & Known \\
-    CogVideoX & 31.42 & 48 & 11.76 & 86.4 & 3D $2\times$/$4\times$ & 215.6 (full host) & Known \\
-    HunyuanVideo & 31.30 & 48 & 11.76 & 86.1 & 3D $2\times$/$4\times$ & 246.5 (full host) & Unseen \\
-    MiniMax-H3 & 48.16 & 64 & 15.51 & 127.3 & ViT-18/$4\times$ & 1389.0 (of 2603.9) & Unseen \\
-    LTX-2.3 & 37.87 & 64 & 15.51 & 106.8 & 3D $4\times$ Wide & 726.1 (full host) & Unseen \\
-    LTX-2 & 26.73 & 48 & 11.76 & 77.0 & 3D $4\times$ & 1222.5 (full host) & Unseen \\
-    LTX-Video & 26.73 & 48 & 11.76 & 77.0 & 3D $4\times$ & 1246.9 (full host) & Unseen \\
-    Mochi-1 & 18.39 & 48 & 11.52 & 59.8 & Pure-IO & 0.0 (of 459.8) & Unseen \\
+    Wan 2.1 (Anchor) & 0.00 & --- & 0.00 & 0.0 & Identity ($\mathcal{U}$) & 90.7 / 126.9 (181\,MB) & 5.1\% / 24.5\% (\textbf{12.3\%}) \\
+    Wan 2.2 (Known) & 31.33 & 48 & 11.76 & 86.2 & 3D $4\times$/$8\times$ & 625.6 / 704.7 (1.25\,GB) & 25.9\% / 23.9\% (\textbf{25.6\%}) \\
+    CogVideoX (Known) & 31.42 & 48 & 11.76 & 86.4 & 3D $2\times$/$4\times$ & 183.5 / 215.6 (367\,MB) & 11.9\% / 10.7\% (\textbf{11.5\%}) \\
+    HunyuanVideo (Un.) & 31.30 & 48 & 11.76 & 86.1 & 3D $2\times$/$4\times$ & 218.8 / 246.5 (438\,MB) & 18.9\% / 19.5\% (\textbf{19.1\%}) \\
+    MiniMax-H3 (Un.) & 48.16 & 64 & 15.51 & 127.3 & ViT-18/$4\times$ & 1208.6 / 2603.9 (2.42\,GB) & 49.9\% / 0.0\% (\textbf{20.9\%}) \\
+    LTX-2.3 (Un.) & 37.87 & 64 & 15.51 & 106.8 & 3D $4\times$ Wide & 726.1 / 726.1 (1.45\,GB) & 100\% / 100\% (patch-$4\times$) \\
+    LTX-2 / LTX-Vid (Un.) & 26.73 & 48 & 11.76 & 77.0 & 3D $4\times$ & 1222.5 / 1246.9 (patch-$4\times$) & 100\% / 100\% (patch-$4\times$) \\
+    Mochi-1 (Un.) & 18.39 & 48 & 11.52 & 59.8 & Pure-IO & 0.0 / 459.8 (0\,MB) & 0.0\% / 0.0\% (\textbf{0.0\%}) \\
     \softmid
-    FLUX.1 & 51.37 & 48 & 11.76 & 126.3 & 2D $2\times$/$4\times$ Wide & 83.8 (full host) & Unseen \\
-    SD 2.1 & 51.37 & 48 & 11.76 & 126.3 & 2D $2\times$/$4\times$ Wide & 83.7 (full host) & Known \\
-    SDXL & 41.25 & 48 & 11.76 & 106.0 & 2D $2\times$/$4\times$ & 83.7 (full host) & Known \\
-    DC-AE $32\times$ & 49.52 & 64 & 15.51 & 130.1 & 2D $2\times$/$4\times$ & 312.3 (full host) & Known \\
+    FLUX.1 (Un.) & 51.37 & 48 & 11.76 & 126.3 & 2D $2\times$/$4\times$ Wide & 60.6 / 83.8 (121\,MB) & 15.9\% / 72.9\% (\textbf{34.1\%}) \\
+    SD 2.1 (Known) & 51.37 & 48 & 11.76 & 126.3 & 2D $2\times$/$4\times$ Wide & 60.5 / 83.7 (121\,MB) & 15.9\% / 72.9\% (\textbf{34.0\%}) \\
+    SDXL (Known) & 41.25 & 48 & 11.76 & 106.0 & 2D $2\times$/$4\times$ & 60.5 / 83.7 (121\,MB) & 15.9\% / 72.9\% (\textbf{34.0\%}) \\
+    DC-AE $32\times$ (Known) & 49.52 & 64 & 15.51 & 130.1 & 2D $2\times$/$4\times$ & 306.6 / 312.3 (613\,MB) & 70.4\% / 23.1\% (\textbf{44.2\%}) \\
     \botbottomrule
   \end{tabular*}
 \end{table}
 
 \begin{table}[t]
   \centering
-  \caption{Strict same-configuration quality, bridge latency, and peak NPU HBM on Ascend~910B3. Pure-IO and Full Graft are reported separately without combining fidelity from one mode with speedup from another.}
+  \caption{Strict same-configuration quality, bridge latency, and peak memory across \textbf{Ascend~910B3 NPU} (top) and complete \textbf{NVIDIA~A800-SXM4-80GB GPU} verification (bottom; all $12$ matching 3D+2D routes, CUDA~13.2, PyTorch~2.15, bf16; LoRA $91$-layer hot-swap $1.86$/$2.08\text{\,ms}$ per half for $r{=}48/64$). Every tested 3D route accelerates on both NPU ($1.98\times$--$32.8\times$) and A800 ($1.69\times$--$18.97\times$, saving up to $7.3\text{\,GB}$ VRAM on H3$\to$HY). Pure-IO and Full Graft are reported separately without mixing fidelity from one mode with speedup from another.}
   \label{tab:app_sameconfig}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
     \toptoprule
     \rowcolor{HeaderBg}
-    \shdr\textbf{Route (Res.)} & \textbf{Mode} & \textbf{PSNR$\uparrow$} & \thdr{Alex}{LP$\downarrow$} & \thdr{Bridge}{(ms)} & \thdr{PixelRT}{(ms)} & \thdr{Speedup /}{Peak HBM} \\
+    \shdr\textbf{Route (Res., Hardware)} & \textbf{Mode} & \textbf{PSNR$\uparrow$} & \thdr{Alex}{LP$\downarrow$} & \thdr{Bridge}{(ms)} & \thdr{PixelRT}{(ms)} & \thdr{Speedup /}{Peak Mem.} \\
     \headmidrule
+    \multicolumn{7}{@{}l}{\textit{Ascend 910B3 NPU (bf16, dynamic LoRA hot-swap $8.01$--$8.13\text{\,ms}$/half)}} \\
     H3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Pure-IO & 28.93 & .110 & \textbf{184.4} & 6049 & \textbf{32.8$\times$} / 3.6\,GB \\
     \rowcolor{OursBg}
     H3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Full Graft (ViT-18) & \textbf{34.97} & \textbf{.037} & 1469 & 6049 & \textbf{4.12$\times$} / 10.8\,GB \\
@@ -628,7 +756,6 @@ Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, 
     H3 $\to$ HY ($480\text{p}, 33\text{f}$) & Full Graft (2-hop) & \textbf{33.40} & \textbf{.050} & 2000 & 6530 & \textbf{3.27$\times$} / 15.1\,GB \\
     LTX-2.3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Full Graft ($4\times$) & \textbf{33.06} & \textbf{.055} & 627 & 1242 & \textbf{1.98$\times$} / 9.2\,GB \\
     W21 $\to$ LTX-2.3 ($480\text{p}, 33\text{f}$) & Full Graft ($4\times$) & \textbf{31.56} & \textbf{.076} & 858 & 1980 & \textbf{2.31$\times$} / 14.1\,GB \\
-    \softmid
     FLUX $\to$ W21 ($1024^2$ 2D) & Pure-IO & 36.22 & .034 & \textbf{50.7} & 186.7 & \textbf{3.68$\times$} / 2.3\,GB \\
     \rowcolor{OursBg}
     FLUX $\to$ W21 ($1024^2$ 2D) & Full Graft (1-hop) & \textbf{40.54} & \textbf{.009} & 110.7 & 186.7 & \textbf{1.69$\times$} / 5.7\,GB \\
@@ -636,6 +763,22 @@ Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, 
     FLUX $\to$ SDXL ($1024^2$ 2D) & Full Graft (2-hop) & \textbf{33.33} & \textbf{.049} & 256.7 & 145.1 & 0.57$\times$ / 6.6\,GB \\
     DC-AE $32\times$ $\to$ FLUX ($1024^2$ 2D) & Pure-IO (2-hop) & 31.33 & .112 & \textbf{140.2} & 162.7 & \textbf{1.16$\times$} / 2.9\,GB \\
     DC-AE $32\times$ $\to$ FLUX ($1024^2$ 2D) & Full Graft (2-hop) & \textbf{33.74} & \textbf{.062} & 340.3 & 162.7 & 0.48$\times$ / 7.2\,GB \\
+    \softmid
+    \multicolumn{7}{@{}l}{\textit{Complete Cross-Hardware Verification: NVIDIA A800-SXM4-80GB GPU (bf16, LoRA hot-swap $1.86$/$2.08\text{\,ms}$/half)}} \\
+    H3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Pure-IO & 28.93 & .110 & \textbf{153.4} & 2910 & \textbf{18.97$\times$} / 4.2\,GB \\
+    \rowcolor{OursBg}
+    H3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Full Graft (ViT-18) & \textbf{34.97} & \textbf{.037} & 1176 & 2910 & \textbf{2.47$\times$} / 7.6\,GB \\
+    H3 $\to$ W22 ($480\text{p}, 33\text{f}$) & Full Graft (2-hop) & \textbf{33.88} & \textbf{.044} & 1488 & 2511 & \textbf{1.69$\times$} / 7.6\,GB \\
+    H3 $\to$ HY ($480\text{p}, 33\text{f}$) & Full Graft (2-hop) & \textbf{33.40} & \textbf{.050} & 1659 & 3449 & \textbf{2.08$\times$} / 11.6\,GB \\
+    LTX-2.3 $\to$ W21 ($480\text{p}, 33\text{f}$) & Full Graft ($4\times$) & \textbf{33.06} & \textbf{.055} & 567 & 1168 & \textbf{2.06$\times$} / 4.3\,GB \\
+    W21 $\to$ LTX-2.3 ($480\text{p}, 33\text{f}$) & Full Graft ($4\times$) & \textbf{31.56} & \textbf{.076} & 766 & 1786 & \textbf{2.33$\times$} / 8.6\,GB \\
+    FLUX $\to$ W21 ($1024^2$ 2D) & Pure-IO & 36.22 & .034 & \textbf{29.3} & 193.4 & \textbf{6.61$\times$} / 1.6\,GB \\
+    \rowcolor{OursBg}
+    FLUX $\to$ W21 ($1024^2$ 2D) & Full Graft (1-hop) & \textbf{40.54} & \textbf{.009} & 89.0 & 193.4 & \textbf{2.17$\times$} / 2.3\,GB \\
+    FLUX $\to$ SDXL ($1024^2$ 2D) & Pure-IO (2-hop) & 30.47 & .186 & \textbf{57.1} & 162.6 & \textbf{2.85$\times$} / 1.6\,GB \\
+    FLUX $\to$ SDXL ($1024^2$ 2D) & Full Graft (2-hop) & \textbf{33.33} & \textbf{.049} & 217.9 & 162.6 & 0.75$\times$ / 2.7\,GB \\
+    DC-AE $32\times$ $\to$ FLUX ($1024^2$ 2D) & Pure-IO (2-hop) & 31.33 & .112 & \textbf{59.4} & 196.7 & \textbf{3.31$\times$} / 1.6\,GB \\
+    DC-AE $32\times$ $\to$ FLUX ($1024^2$ 2D) & Full Graft (2-hop) & \textbf{33.74} & \textbf{.062} & 300.6 & 196.7 & 0.65$\times$ / 2.9\,GB \\
     \botbottomrule
   \end{tabular*}
 \end{table}
@@ -643,11 +786,11 @@ Table~\ref{tab:app_baselines} documents the exact training conditions (scaling, 
 \section{Extended Quantitative Matrices (Controlled Ablations, Multi-Cycle $137\text{f}$, App~6, Curated-$16$, and Uncertainty)}
 \label{app:extended}
 
-Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_perclip} provide complete extended benchmarks covering the full $11$-run controlled mechanism attribution (including grafted and graft-free Pure-IO backbone comparisons, phase-prior isolation, and $3$D-FFT pullback decomposition), multi-cycle temporal extrapolation across $2.01\times$ the $68$-frame beat cycle ($T{=}33,65,81,137\text{f}$), App~6 native $\mathcal{U}$-compositing versus target-space mapped blending and multi-target broadcast cost, Curated-$16$ native $1024^2$ stills against matched $O(N)$ 2D-DCT48 and PixelRT ceilings, full $65\text{f}$/InsAVE-$4$ routes, and $480\text{p}$ per-clip uncertainty estimates.
+Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_genshift} provide complete extended benchmarks covering the full $28$-run controlled mechanism attribution (including pretrained vs.\ random frozen substrate+LoRA and standalone small scratch backbones across high-rank coprime H3, compact $r{=}16$ unseen FLUX.1/HunyuanVideo in Table~\ref{tab:app_w1_compact}, phase-prior isolation, $3$D-FFT pullback decomposition, and $3$-regime strict zero-custom default onboarding), multi-cycle temporal extrapolation across $2.01\times$ the $68$-frame beat cycle ($T{=}33,65,81,137\text{f}$), App~6 native $\mathcal{U}$-compositing versus cached-source and pairwise target-space blending, Curated-$16$ native $1024^2$ stills against matched $O(N)$ 2D-DCT48 and PixelRT ceilings, full $65\text{f}$/InsAVE-$4$ routes, expanded $N{=}46$-clip $480\text{p}$ uncertainty audits, all $40$ cross-modal $2\text{D}\!\leftrightarrow\!3\text{D}$ routes, OpenCLIP ViT-H-14 semantic/temporal downstream audits, and cross-generator \textbf{[Gen]} off-manifold shift audits across SDXL~1.0, 5B Wan~2.2, and MiniMax-H3.
 
 \begin{table}[t]
   \centering
-  \caption{Complete $11$-run controlled mechanism attribution on coprime $17\text{f}\!\leftrightarrow\!4\text{f}$ MiniMax-H3 (identical split, seed, optimizer, and Stage-1 budget; $12$-clip $480\text{p}$ mean$\pm$std and $65\text{f}$ OOD-Long). On $65\text{f}$ Block~B, boundary $f_{0\text{--}8}$ PSNR and tPSNR improve monotonically ($19.66\!\to\!20.38\!\to\!21.00$; $27.30\!\to\!27.91\!\to\!28.10\text{\,dB}$).}
+  \caption{Controlled mechanism attribution on coprime $17\text{f}\!\leftrightarrow\!4\text{f}$ MiniMax-H3 (Blocks~A--E: $16$ runs, identical split, seed, optimizer, and Stage-1 budget; $12$-clip $480\text{p}$ mean$\pm$std and $65\text{f}$ OOD-Long) and strict $3$-rule zero-custom default onboarding across \textbf{three distinct unseen regimes} (Block~F: uniform $\text{lr}{=}2{\times}10^{-4}$, $1.8\text{k}{+}0.8\text{k}$ steps, $p{=}0.30/\sigma{=}0.04$, zero Wide/Anti-Grid/Src-Consistent/VGG-LP tweaks: $32\times$ LTX-2.3 enc, $32\times$ LTX-2.3 hard dec, and bidirectional 2D FLUX.1$\leftrightarrow$W21 on Curated-$16$ $1024^2$ and OOD-HR-$12$ $480{\times}832$). On $65\text{f}$ Block~B, pullback trades overall PSNR ($18.30\!\to\!17.83\text{\,dB}$) for sharper perceptual/boundary fidelity (LP $.312\!\to\!.296$, $f_{0\text{--}8}$ $19.66\!\to\!21.00$, tP $27.30\!\to\!28.10\text{\,dB}$). Pure-IO OOD $R^2$ curves (steps $100\dots600$): $W_{\text{rand}}{+}$LoRA $.769/.806/.841/.866/.886/.899$ vs.\ $W_0{+}$LoRA $.768/.800/.830/.855/.874/.887$.}
   \label{tab:app_w3}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
@@ -670,15 +813,67 @@ Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_percli
     \softmid
     \multicolumn{7}{@{}l}{\textit{Block C: Backbone Attribution under Full Graft (H3$\to$W21, 800 S1 steps, fixed graft + phase + pullback)}} \\
     Cold-Start Scratch (27.3M copy) & $31.79\pm2.70$ & 30.44 / 40.04 & .0499 / .1320 & 31.27 / 31.11 & 28.25 / .088 & .9340 \\
+    Small Independent Scratch (8.17M copy) & $31.70\pm2.72$ & 30.43 / 39.99 & .0500 / .1338 & 31.22 / 31.06 & 28.05 / .086 & .9315 \\
     Pretrained Full-FT (27.3M, mutates $W_0$) & $31.75\pm2.64$ & 30.43 / 40.02 & .0503 / .1331 & 31.18 / 31.00 & 28.19 / .087 & .9323 \\
+    Random Frozen $W_{\text{rand}}$ + LoRA (7.84M) & \textbf{31.86$\pm$2.61} & \textbf{30.59 / 40.05} & .0504 / \textbf{.1309} & \textbf{31.32 / 31.17} & 28.22 / \textbf{.087} & .9321 \\
     \rowcolor{OursBg}
-    \textbf{Frozen+LoRA (7.84M, shared $W_0$)} & \textbf{31.75$\pm$2.67} & 30.31 / 40.03 & \textbf{.0499} / .1335 & 31.22 / 31.07 & 28.22 / .088 & \textbf{.9367} \\
+    \textbf{Pretrained Frozen $W_0$ + LoRA (7.84M)} & $31.75\pm2.67$ & 30.31 / 40.03 & \textbf{.0499} / .1335 & 31.22 / 31.07 & 28.22 / .088 & \textbf{.9367} \\
     \softmid
-    \multicolumn{7}{@{}l}{\textit{Block D: Orthogonal Graft-Free Pure-IO Backbone Attribution (H3$\to$W21, 600 S1 steps, zero host graft)}} \\
-    Pure-IO Cold-Start Scratch (27.3M copy) & $25.45\pm3.34$ & 24.01 / 33.94 & .2280 / .3254 & 25.61 / 25.50 & 21.63 / .301 & .8265 \\
+    \multicolumn{7}{@{}l}{\textit{Block D: Graft-Free Pure-IO Backbone Attribution (H3$\to$W21, 600 S1 steps, zero host graft)}} \\
+    Pure-IO Cold-Start Scratch (27.3M copy) & \textbf{25.45$\pm$3.34} & \textbf{24.01 / 33.94} & \textbf{.2280 / .3254} & \textbf{25.61 / 25.50} & \textbf{21.63 / .301} & .8265 \\
+    Pure-IO Small Scratch (8.17M copy) & $25.18\pm3.36$ & 23.77 / 33.87 & .2352 / .3363 & 25.31 / 25.21 & 21.56 / .309 & \textbf{.8286} \\
     Pure-IO Pretrained Full-FT (27.3M) & $24.78\pm3.15$ & 23.40 / 33.79 & .2496 / .3535 & 24.88 / 24.76 & 21.39 / .326 & .8193 \\
+    Pure-IO Rand.\ Frozen $W_{\text{rand}}$ + LoRA (7.84M) & $25.03\pm3.23$ & 23.69 / 33.91 & .2401 / .3449 & 25.20 / 25.08 & 21.44 / .315 & .8256 \\
     \rowcolor{OursBg}
-    \textbf{Pure-IO Frozen+LoRA (7.84M)} & $24.73\pm3.19$ & 23.32 / 33.79 & .2512 / .3507 & 24.85 / 24.72 & 21.28 / .332 & .8163 \\
+    \textbf{Pure-IO Pre.\ Frozen $W_0$ + LoRA (7.84M)} & $24.73\pm3.19$ & 23.32 / 33.79 & .2512 / .3507 & 24.85 / 24.72 & 21.28 / .332 & .8163 \\
+    \softmid
+    \multicolumn{7}{@{}l}{\textit{Block E: Canonical-$\mathcal{U}$ Decoder Backbone Isolation (Grafted W21$\to$H3, 1000 S1 steps, LoRA 7.67M)}} \\
+    Random Frozen $W_{\text{rand}}$ + LoRA (7.67M) & $24.56\pm3.27$ & 24.06 / \textbf{33.38} & .1963 / \textbf{.3023} & --- & \textbf{18.07 / .296} & \textbf{.8080} \\
+    \rowcolor{OursBg}
+    \textbf{Pretrained Frozen $W_0$ + LoRA (7.67M)} & \textbf{24.66$\pm$3.26} & \textbf{24.14} / 33.30 & \textbf{.1960} / .3033 & --- & 17.83 / \textbf{.296} & .8073 \\
+    \softmid
+    \multicolumn{7}{@{}l}{\textit{Block F: Strict 3-Rule Zero-Custom Default vs.\ Full Recipe Across Three Unseen Regimes (3D Enc, Hard 3D Dec, 2D Bidir.)}} \\
+    LTX-2.3$\to$W21: 3-Rule Default & $31.94$ & --- / $40.52$ & $.0743$ / $.1591$ & InsAVE $28.09$ & $28.16$ / $.117$ & $.9170$ \\
+    \rowcolor{OursBg}
+    \textbf{LTX-2.3$\to$W21: Full Recipe} & \textbf{33.06} & --- / \textbf{41.43} & \textbf{.0551 / .1164} & \textbf{InsAVE 29.19} & \textbf{29.04 / .107} & \textbf{.9424} \\
+    W21$\to$LTX-2.3: 3-Rule Default & $28.25$ & --- / $38.20$ & $.1491$ / $.2783$ & InsAVE $26.83$ & $25.41$ / $.187$ & $.8718$ \\
+    \rowcolor{OursBg}
+    \textbf{W21$\to$LTX-2.3: Full Recipe} & \textbf{31.56} & --- / \textbf{40.72} & \textbf{.0764 / .1940} & \textbf{InsAVE 28.65} & \textbf{27.82 / .142} & \textbf{.9214} \\
+    FLUX$\leftrightarrow$W21: 3-Rule (Cur16) & $28.55$/$25.17$ & $36.1$/$31.3$ & \textbf{.059}/$.141$ & $31.3$/$25.6$ & \textbf{.098}/$.241$ & $.852$/$.776$ \\
+    \rowcolor{OursBg}
+    \textbf{FLUX$\leftrightarrow$W21: Full (Cur16)} & \textbf{29.25/25.57} & \textbf{38.8/33.4} & $.074$/\textbf{.114} & \textbf{32.3/26.2} & $.101$/\textbf{.200} & \textbf{.860/.799} \\
+    \botbottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Controlled $9$-run compact-$r{=}16$ LoRA attribution on unseen in-family 3D (HunyuanVideo, $12$-clip $480\text{p}$) and 2D (FLUX.1, Curated-$16$ $1024^2$ and OOD-HR-$12$ $480{\times}832$) codecs under Pure-IO (zero host graft, $800$ S1 steps, seed~$2027$). One frozen $53.98\text{M}$ substrate $+$ compact $r{=}16$ LoRA ($4.28\text{M}$/VAE) requires only \textbf{$105.3\text{M}$ total backbone parameters across $12$ non-anchor VAEs}---\textbf{$1.85\times$ smaller than $16.19\text{M}$ Small Independent Scratch ($194.3\text{M}$)} and $6.15\times$ smaller than $12$ full copies ($647.8\text{M}$). At $3.78\times$ fewer per-VAE backbone parameters, pretrained $W_0{+}$LoRA ($r{=}16$) beats Small Scratch on \textbf{all three decoding suites} ($3/3$ lowest Alex LPIPS and highest $\text{dec}\,R^2$, up to $+0.61\text{\,dB}$ over $W_{\text{rand}}$ on full OOD-12 W21$\to$FLUX) and cuts scarce-data Hunyuan warp drift ($\text{flow}_{\text{mag}}$) by $15.1\%$ vs.\ $W_{\text{rand}}$ ($0.1043$ vs.\ $0.1228$), whereas random frozen $W_{\text{rand}}{+}$LoRA already matches or beats Small Scratch on encoding---demonstrating that the frozen wide substrate primarily acts as a high-capacity parameter-sharing scaffold while Known-6 pretraining regularizes decoding perceptual quality and motion-warp drift.}
+  \label{tab:app_w1_compact}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toptoprule
+    \rowcolor{HeaderBg}
+    \shdr\textbf{Suite \& Variant (Pure-IO, 800 S1)} & \thdr{BB / VAE}{(12-VAE)} & \thdr{Enc (Src$\to$W21)}{PSNR$\uparrow$ / LP$\downarrow$} & \thdr{Dec (W21$\to$Src)}{PSNR$\uparrow$ / LP$\downarrow$} & \thdr{Alt.\ Metric}{(OOD-12 / Drift)} & \textbf{Enc $R^2$} & \textbf{Dec $R^2$} \\
+    \headmidrule
+    \multicolumn{7}{@{}l}{\textit{Unseen 3D HunyuanVideo ($N{=}50$ Scarce Clips, $12$-Clip $480\text{p}$ OOD-HR Real-Pixel Eval)}} \\
+    Small Independent Scratch & 16.2M (194M) & \textbf{28.97 / .1076} & 28.86 / .1096 & $\text{flow}$ \textbf{0.0979} & \textbf{.9528} & .9735 \\
+    Rand.\ Frozen $W_{\text{rand}}$+$r{=}16$ & \textbf{4.28M (105M)} & 28.88 / .1097 & 28.82 / .1149 & $\text{flow}$ 0.1228 & .9497 & .9737 \\
+    \rowcolor{OursBg}
+    \textbf{Pre.\ Frozen $W_0$+$r{=}16$} & \textbf{4.28M (105M)} & 28.62 / .1241 & \textbf{28.91 / .1071} & $\text{flow}$ \textbf{0.1043} ($-15\%$) & .9473 & \textbf{.9748} \\
+    \softmid
+    \multicolumn{7}{@{}l}{\textit{Unseen 2D FLUX.1 ($N{=}50$ Scarce Images, Curated-$16$ $1024^2$ Primary / OOD-HR-$12$ $480{\times}832$ Alt.)}} \\
+    Small Independent Scratch & 16.2M (194M) & 24.52 / \textbf{.1541} & 22.64 / .2458 & 31.05 / 27.52 (.132) & .9117 & .8238 \\
+    Rand.\ Frozen $W_{\text{rand}}$+$r{=}16$ & \textbf{4.28M (105M)} & \textbf{24.53} / .1547 & \textbf{22.71} / .2476 & \textbf{31.40 / 28.00} (.136) & \textbf{.9126} & .8270 \\
+    \rowcolor{OursBg}
+    \textbf{Pre.\ Frozen $W_0$+$r{=}16$} & \textbf{4.28M (105M)} & 24.34 / .1655 & 22.70 / \textbf{.2440} & 30.29 / 27.68 (\textbf{.128}) & .9068 & \textbf{.8285} \\
+    \softmid
+    \multicolumn{7}{@{}l}{\textit{Unseen 2D FLUX.1 (Full $1{,}024$ Images, Curated-$16$ $1024^2$ Primary / OOD-HR-$12$ $480{\times}832$ Alt.)}} \\
+    Small Independent Scratch & 16.2M (194M) & 24.69 / \textbf{.1564} & 23.00 / .2456 & \textbf{31.40} / 28.87 (.130) & \textbf{.9103} & .8315 \\
+    Rand.\ Frozen $W_{\text{rand}}$+$r{=}16$ & \textbf{4.28M (105M)} & \textbf{24.72} / .1566 & \textbf{23.01} / .2472 & 31.23 / 28.37 (.131) & .9095 & .8312 \\
+    \rowcolor{OursBg}
+    \textbf{Pre.\ Frozen $W_0$+$r{=}16$} & \textbf{4.28M (105M)} & 24.53 / .1642 & 23.00 / \textbf{.2402} & 30.71 / \textbf{28.98} (\textbf{.122}) & .9091 & \textbf{.8355} \\
     \botbottomrule
   \end{tabular*}
 \end{table}
@@ -686,13 +881,13 @@ Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_percli
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_app_multicycle.pdf}
-  \caption{\textbf{Multi-cycle temporal extrapolation across $2.01\times$ the full $68$-frame $\operatorname{lcm}(17,4)$ beat period ($T{=}137\text{f}$, $6$ curated $180\text{f}$ clips at $256^2$).} \textbf{(a)}~Per-frame GT PSNR stays flat across both the $t{=}68$ beat boundary and Cycle~2 ($t{=}68\dots135$) on single-hop and unseen-to-unseen two-hop routes. \textbf{(b)}~Cycle~1 vs.\ beat-seam ($f_{65\text{--}71}$) vs.\ Cycle~2 drift stays within $0.12$--$0.21\text{\,dB}$ across all coprime $17\text{f}\!\leftrightarrow\!4\text{f}$ routes.}
+  \caption{\textbf{Multi-cycle temporal extrapolation across $2.01\times$ the full $68$-frame $\operatorname{lcm}(17,4)$ beat period ($T{=}137\text{f}$, $6$ curated $180\text{f}$ clips at $256^2$).} \textbf{(a)}~Per-frame GT PSNR stays flat across both the $t{=}68$ beat boundary and Cycle~2 ($t{=}68\dots135$) on single-hop, unseen-to-known$^\dagger$, and unseen-to-unseen$^*$ two-hop routes. \textbf{(b)}~Cycle~1 vs.\ beat-seam ($f_{65\text{--}71}$) vs.\ Cycle~2 drift stays within $0.12$--$0.21\text{\,dB}$ across all coprime $17\text{f}\!\leftrightarrow\!4\text{f}$ routes.}
   \label{fig:app_multicycle}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{App~6 native $\mathcal{U}$-compositing vs.\ target-space mapped blending ($\tilde{z}_C = M_C \odot T_{A\to C}(z_A) + (1{-}M_C)\odot T_{B\to C}(z_B)$) and target-space Oracle blend on $6$ $480\text{p}$ clips ($33\text{f}$). Seam PSNR measures pixels within $\pm 32\text{\,px}$ of the mask transition. Bottom: $K{=}3$ multi-target broadcast latency (H3$+$HY $\to$ \{W2.1, W2.2, LTX-2.3\}).}
+  \caption{App~6 native $\mathcal{U}$-compositing vs.\ target-space mapped blending ($\tilde{z}_C = M_C \odot T_{A\to C}(z_A) + (1{-}M_C)\odot T_{B\to C}(z_B)$) and target-space Oracle blend on $6$ $480\text{p}$ clips ($33\text{f}$). Seam PSNR measures pixels within $\pm 32\text{\,px}$ of the mask transition. Bottom: same-session $M{=}2\!\to\!K{=}3$ broadcast decomposition separating source encodes (H3 $1{,}658$, HY $996\text{\,ms}$), target decodes (W2.1 $10$, W2.2 $768$, LTX-2.3 $1{,}163$, HY $904\text{\,ms}$), and LoRA hot-swap ($8.0\text{\,ms}$/half).}
   \label{tab:app_ucomp}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
@@ -707,7 +902,9 @@ Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_percli
     HY$+$LTX $\to$ W22 Box ($16\times$) & \textbf{28.54 / 26.61 / .1474} & 28.33 / 26.22 / .1507 & $-0.21$/$-0.39$ & $+2.2\%$ & 29.02 / 26.06 \\
     \softmid
     \rowcolor{OursBg}
-    \multicolumn{2}{@{}l}{\textbf{$K{=}3$ Broadcast (H3$+$HY $\to$ \{W2.1, W2.2, LTX-2.3\})}} & \textbf{3,672.6\,ms ($O(M{+}K)$)} & \multicolumn{2}{c}{vs.\ 9,583.8\,ms ($O(MK)$)} & \textbf{2.61$\times$ Speedup} \\
+    \multicolumn{2}{@{}l}{\textbf{$K{=}3$ \{W2.1, W2.2, LTX-2.3\}}} & \textbf{4,452\,ms ($O(M{+}K)$)} & \multicolumn{2}{c}{6,540\,ms Cached / 12,432\,ms PW} & \textbf{1.47$\times$ / 2.79$\times$} \\
+    \rowcolor{OursBg}
+    \multicolumn{2}{@{}l}{\textbf{$K{=}3$ \{W2.2, LTX-2.3, HY\}}} & \textbf{5,744\,ms ($O(M{+}K)$)} & \multicolumn{2}{c}{8,072\,ms Cached / 14,236\,ms PW} & \textbf{1.41$\times$ / 2.48$\times$} \\
     \botbottomrule
   \end{tabular*}
 \end{table}
@@ -746,45 +943,149 @@ Figure~\ref{fig:app_multicycle} and Tables~\ref{tab:app_w3}--\ref{tab:app_percli
 
 \begin{table}[t]
   \centering
-  \caption{Curated-$16$ dense high-frequency native $1024^2$ stills (mean$\pm$std vs.\ GT): direct head-to-head comparison against matched $O(N)$ 2D-DCT48 Hub and PixelRT ceiling, plus $512^2$ ID and $1024^2$ OOD-HR $30$-route means.}
+  \caption{Curated-$16$ dense high-frequency native $1024^2$ stills (mean$\pm$std vs.\ GT, plus paired $10{,}000$-resample $95\%$ bootstrap CIs on $\Delta\text{PSNR}_{\text{Uni}-\text{DCT48}}$): direct comparison against matched $O(N)$ 2D-DCT48 Hub and PixelRT ceiling, plus $512^2$ ID and $1024^2$ OOD-HR $30$-route means.}
   \label{tab:app_curated2d}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toptoprule
     \rowcolor{HeaderBg}
-    \shdr\textbf{2D Route (Curated-16)} & \thdr{PixelRT Ceiling}{(PSNR / LP)} & \thdr{2D-DCT48 Hub}{($O(N)$, PSNR / LP)} & \thdr{UniLatent (Ours)}{($O(N)$, PSNR / LP)} & \thdr{LPIPS vs.\ DCT48}{($\Delta$ PSNR)} \\
+    \shdr\textbf{2D Route (Curated-16)} & \thdr{PixelRT Ceiling}{(PSNR / LP)} & \thdr{2D-DCT48 Hub}{($O(N)$, PSNR / LP)} & \thdr{UniLatent (Ours)}{($O(N)$, PSNR / LP)} & \thdr{LPIPS vs.\ DCT48}{(Paired $\Delta$ 95\% CI)} \\
     \headmidrule
-    FLUX.1 $\to$ Wan 2.1 & $29.95\pm4.52$ / .0452 & --- & \textbf{29.25$\pm$4.33 / .0735} & $-0.70\text{\,dB}$ vs.\ RT \\
-    FLUX.1 $\to$ SD 2.1 & $26.70\pm4.50$ / .0691 & $25.47\pm4.20$ / .2626 & \textbf{25.80$\pm$3.73 / .1050} & \textbf{$-60.0\%$} ($+0.33$) \\
-    SDXL $\to$ FLUX.1 & $26.77\pm4.41$ / .0670 & $24.10\pm3.71$ / .3315 & \textbf{24.55$\pm$3.28 / .1631} & \textbf{$-50.8\%$} ($+0.45$) \\
-    SD 2.1 $\to$ FLUX.1 & $26.69\pm4.51$ / .0696 & $24.68\pm4.03$ / .3183 & $24.45\pm3.57$ / \textbf{.1615} & \textbf{$-49.3\%$} ($-0.23$) \\
-    FLUX.1 $\to$ SDXL & $26.80\pm4.44$ / .0666 & $23.58\pm3.45$ / .3544 & \textbf{24.19$\pm$3.35 / .1619} & \textbf{$-54.3\%$} ($+0.61$) \\
-    DC-AE $32\times$ $\to$ FLUX.1 & $25.17\pm4.71$ / .0850 & $23.01\pm3.53$ / .4157 & \textbf{24.02 / .1785} & \textbf{$-57.1\%$} ($+1.01$) \\
+    FLUX.1 $\to$ Wan 2.1 & $29.95\pm4.52$ / .0452 & --- & \textbf{29.25$\pm$4.33 / .0735} & $[-0.99,-0.44]$ vs.\ RT \\
+    FLUX.1 $\to$ SD 2.1 & $26.70\pm4.50$ / .0691 & $25.47\pm4.20$ / .2626 & \textbf{25.80$\pm$3.73 / .1050} & \textbf{$-60.0\%$} ($[-0.28,+0.92]$) \\
+    SDXL $\to$ FLUX.1 & $26.77\pm4.41$ / .0670 & $24.10\pm3.71$ / .3315 & \textbf{24.55$\pm$3.28 / .1631} & \textbf{$-50.8\%$} ($[-0.02,+1.10]$) \\
+    SD 2.1 $\to$ FLUX.1 & $26.69\pm4.51$ / .0696 & $24.68\pm4.03$ / .3183 & $24.45\pm3.57$ / \textbf{.1615} & \textbf{$-49.3\%$} ($[-0.64,+0.25]$) \\
+    FLUX.1 $\to$ SDXL & $26.80\pm4.44$ / .0666 & $23.58\pm3.45$ / .3544 & \textbf{24.19$\pm$3.35 / .1619} & \textbf{$-54.3\%$} ($[+0.18,+1.08]$) \\
+    DC-AE $32\times$ $\to$ FLUX.1 & $25.17\pm4.71$ / .0850 & $23.01\pm3.53$ / .4157 & $22.23\pm2.57$ / \textbf{.2808} & \textbf{$-32.5\%$} ($[-1.52,0.00]$) \\
+    DC-AE $32\times$ $\to$ SDXL & $25.37\pm4.70$ / .0998 & $22.48\pm3.30$ / .4603 & $21.84\pm2.56$ / \textbf{.2906} & \textbf{$-36.9\%$} ($[-1.32,+0.07]$) \\
     \softmid
     \rowcolor{OursBg}
     \textbf{30-Route Mean (ID / OOD)} & --- & --- & \textbf{31.55 (.061) / 36.15 (.036)} & Ora: 32.58 / 36.81 \\
     \botbottomrule
   \end{tabular*}
+  \vspace{-2pt}
+  {\footnotesize On dense native $1024^2$ stills, UniLatent cuts LPIPS by $32.5\%$--$60.0\%$ on every route vs.\ $O(N)$ 2D-DCT48 (while $32\times$ DC-AE two-hop trails DCT48 slightly in pixel PSNR by $0.64$--$0.78\text{\,dB}$).}
 \end{table}
 
 \begin{table}[t]
   \centering
-  \caption{Per-clip uncertainty estimates (mean$\pm$std and [min, max] across $12$ held-out $480\text{p}$ OOD-HR clips) including both AlexNet and VGG LPIPS.}
+  \caption{Cross-clip uncertainty and expanded $N{=}46$-clip $480\text{p}$ statistical power audit ($10{,}000$-resample $95\%$ bootstrap CIs): top shows $N{=}12$ OOD-HR (std reflects inter-clip scene difficulty) with Alex/VGG LPIPS; middle expands to $N{=}30$ GT-referenced clips ($12$ OOD-HR $+$ $14$ Curated $+$ $4$ InsAVE-4) including budget-matched paired Full Graft minus full-trained ($9.1\text{k}$-step) Pure-IO CI ($+5.40\text{\,dB}$, paired $95\%$ CI $[+4.76,+6.06]$, $30/30$ wins); bottom adds $N{=}16$ held-out Mixkit \texttt{val480} clips vs.\ target Oracle ($46$ independent $480\text{p}$ clips total).}
   \label{tab:app_perclip}
   \footnotesize
   \setlength{\tabcolsep}{3.0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
     \toptoprule
     \rowcolor{HeaderBg}
-    \shdr\textbf{480p 3D Route ($N{=}12$ Clips)} & \textbf{GT PSNR (dB$\uparrow$)} & \textbf{Clip Range [min, max]} & \textbf{tPSNR (dB$\uparrow$)} & \textbf{Alex LPIPS$\downarrow$} & \textbf{VGG LPIPS$\downarrow$} \\
+    \shdr\textbf{480p Route \& Evaluation Split} & \textbf{PSNR$\uparrow$} & \textbf{95\% CI / [min, max]} & \textbf{tPSNR$\uparrow$} & \textbf{Alex LP$\downarrow$} & \textbf{VGG LP / Note} \\
     \headmidrule
-    MiniMax-H3 $\to$ Wan 2.1 (1-hop) & $34.97 \pm 2.60$ & $[30.48,\; 38.80]$ & $42.27 \pm 4.46$ & $.0371 \pm .0176$ & $.1008$ \\
-    MiniMax-H3 $\to$ Wan 2.2 (2-hop 0-shot) & $33.88 \pm 2.76$ & $[29.57,\; 37.34]$ & $41.71 \pm 5.54$ & $.0442 \pm .0210$ & $.1081$ \\
-    MiniMax-H3 $\to$ Hunyuan (unseen 2-hop) & $33.40 \pm 2.85$ & $[29.55,\; 36.80]$ & $41.26 \pm 5.88$ & $.0500 \pm .0225$ & $.1159$ \\
-    LTX-2.3 $\to$ Wan 2.1 (1-hop) & $33.06 \pm 2.98$ & $[28.20,\; 36.61]$ & $41.43 \pm 5.17$ & $.0551 \pm .0238$ & $.1164$ \\
-    Wan 2.1 $\to$ LTX-2.3 (1-hop) & $31.56 \pm 3.07$ & $[26.17,\; 34.88]$ & $40.72 \pm 5.32$ & $.0764 \pm .0234$ & $.1940$ \\
-    Wan 2.1 $\to$ MiniMax-H3 (1-hop) & $28.11 \pm 2.97$ & $[23.40,\; 32.30]$ & $36.61 \pm 6.16$ & $.1435 \pm .0761$ & $.2575$ \\
+    \multicolumn{6}{@{}l}{\textit{Primary $N{=}12$ Held-Out $480\text{p}$ OOD-HR Clips (GT-Referenced)}} \\
+    H3 $\to$ W2.1 (1-hop) & $34.97 \pm 2.60$ & $[33.45,36.36]$ / $[30.48,38.80]$ & $42.27 \pm 4.46$ & $.0371 \pm .0176$ & $.1008$ \\
+    H3 $\to$ W2.2 (2-hop$^\dagger$) & $33.88 \pm 2.76$ & $[32.32,35.43]$ / $[29.57,37.34]$ & $41.71 \pm 5.54$ & $.0442 \pm .0210$ & $.1081$ \\
+    H3 $\to$ HY (unseen$^*$) & $33.40 \pm 2.85$ & $[31.80,34.99]$ / $[29.55,36.80]$ & $41.26 \pm 5.88$ & $.0500 \pm .0225$ & $.1159$ \\
+    LTX-2.3 $\to$ W2.1 (1-hop) & $33.06 \pm 2.98$ & $[31.37,34.69]$ / $[28.20,36.61]$ & $41.43 \pm 5.17$ & $.0551 \pm .0238$ & $.1164$ \\
+    W2.1 $\to$ LTX-2.3 (1-hop) & $31.56 \pm 3.07$ & $[29.79,33.20]$ / $[26.17,34.88]$ & $40.72 \pm 5.32$ & $.0764 \pm .0234$ & $.1940$ \\
+    W2.1 $\to$ H3 (1-hop) & $28.11 \pm 2.97$ & $[26.40,29.72]$ / $[23.40,32.30]$ & $36.61 \pm 6.16$ & $.1435 \pm .0761$ & $.2575$ \\
+    \softmid
+    \multicolumn{6}{@{}l}{\textit{Expanded $N{=}30$ GT-Referenced $480\text{p}$ Clips ($12$ OOD-HR $+$ $14$ Curated $+$ $4$ InsAVE-4)}} \\
+    H3 $\to$ W2.1 (Full Graft) & $32.16 \pm 3.97$ & $[30.73,33.57]$ & $39.32$ & $.0570$ & SSIM $.908$ \\
+    H3 $\to$ W2.1 (Pure-IO, Full $9.1\text{k}$s) & $26.76 \pm 3.90$ & $[25.40,28.17]$ & $34.52$ & $.1424$ & $\Delta{=}{+}5.40$ ($30/30$) \\
+    H3 $\to$ W2.2 (0-shot 2-hop$^\dagger$) & $31.15 \pm 3.96$ & $[29.73,32.55]$ & $38.74$ & $.0640$ & SSIM $.893$ \\
+    H3 $\to$ HY (unseen 2-hop$^*$) & $30.96 \pm 3.79$ & $[29.60,32.32]$ & $38.64$ & $.0780$ & SSIM $.896$ \\
+    LTX-2.3 $\to$ W2.1 (1-hop) & $31.01 \pm 3.69$ & $[29.70,32.32]$ & $38.63$ & $.0860$ & SSIM $.901$ \\
+    W2.1 $\to$ LTX-2.3 (1-hop) & $29.80 \pm 3.57$ & $[28.52,31.06]$ & $38.27$ & $.0980$ & SSIM $.881$ \\
+    \softmid
+    \multicolumn{6}{@{}l}{\textit{Additional $N{=}16$ Held-Out Mixkit \texttt{val480} Clips vs.\ Target Oracle (Total $N{=}46$ Clips)}} \\
+    H3 $\to$ W2.1 (Mixkit-16) & $35.66 \pm 3.35$ & $[33.97,37.27]$ & --- & $.0390$ & Oracle-ref \\
+    H3 $\to$ W2.2 (Mixkit-16) & $34.24 \pm 3.35$ & $[32.55,35.87]$ & --- & $.0460$ & vs.\ MPW $34.17$ \\
+    H3 $\to$ HY (Mixkit-16) & $34.61 \pm 3.35$ & $[32.93,36.23]$ & --- & $.0550$ & Oracle-ref \\
+    \botbottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{True cross-modal $2\text{D}\!\leftrightarrow\!3\text{D}$ interoperability across all $40$ directed pairs ($4$ 2D $\times$ $5$ 3D VAEs, $32$ zero-shot non-anchor routes) on $12$ held-out $480{\times}832$ OOD-HR causal $t{=}0$ frames (GT PSNR dB$\uparrow$ / Alex LPIPS$\downarrow$), expanding unique benchmarked pairs to $116/144$ ($80.6\%$). Extracting interior compressed temporal tokens ($t \in \{16,32\}$) into still 2D decoders averages $4$-frame motion ($22.35\text{\,dB}$ across $t{=}0,16,32$), whereas causal $t{=}0$ frames decode cleanly at $32.34\text{\,dB}$ ($32.09\text{\,dB}$ non-anchor).}
+  \label{tab:app_crossmodal}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+    \toptoprule
+    \rowcolor{HeaderBg}
+    \shdr\textbf{3D $\to$ 2D ($t{=}0$ Keyframe)} & \textbf{FLUX.1} & \textbf{SDXL} & \textbf{SD 2.1} & \textbf{DC-AE $32\times$} & \textbf{Row Mean} \\
+    \headmidrule
+    MiniMax-H3 (Unseen) & 31.39 / .0664 & 30.15 / .0710 & 32.09 / .0477 & 33.27 / .0419 & 31.73 / .0568 \\
+    HunyuanVideo (Unseen) & 32.64 / .0489 & 30.57 / .0590 & 33.06 / .0336 & 34.02 / .0308 & 32.57 / .0431 \\
+    LTX-2.3 (Unseen, $32\times$) & 31.13 / .0658 & 29.83 / .0671 & 31.80 / .0507 & 32.36 / .0494 & 31.28 / .0583 \\
+    Wan 2.2 (Known) & 32.47 / .0519 & 30.67 / .0596 & 33.42 / .0346 & 34.49 / .0307 & 32.76 / .0442 \\
+    Wan 2.1 (Anchor) & 33.38 / .0461 & 30.99 / .0570 & 33.85 / .0316 & 35.29 / .0284 & 33.38 / .0408 \\
+    \rowcolor{OursBg}
+    \textbf{3D$\to$2D Mean (Non-Anchor / All)} & \multicolumn{4}{c}{\textbf{16 Non-Anchor: 32.09\,dB / .0506 LPIPS}} & \textbf{32.34 / .0486} \\
+    \softmid
+    \rowcolor{HeaderBg}
+    \shdr\textbf{2D $\to$ 3D ($t{=}0$ Still)} & \textbf{Wan 2.1 (Anc.)} & \textbf{Wan 2.2} & \textbf{HunyuanVideo} & \textbf{MiniMax-H3} & \textbf{LTX-2.3 ($32\times$)} \\
+    \headmidrule
+    FLUX.1 (Unseen) & 38.73 / .0120 & 37.38 / .0153 & 33.92 / .0248 & 29.70 / .1215 & 26.90 / .2165 \\
+    SDXL (Known) & 35.41 / .0312 & 35.31 / .0310 & 32.44 / .0412 & 29.32 / .1250 & 26.64 / .2173 \\
+    SD 2.1 (Known) & 35.41 / .0327 & 34.85 / .0332 & 32.84 / .0432 & 29.70 / .1264 & 26.68 / .2161 \\
+    DC-AE $32\times$ (Known) & 27.47 / .1159 & 26.00 / .1237 & 26.87 / .1292 & 26.39 / .1881 & 25.30 / .1804 \\
+    \rowcolor{OursBg}
+    \textbf{2D$\to$3D Mean (Non-Anchor / All)} & \multicolumn{4}{c}{\textbf{16 Non-Anchor: 30.02\,dB / .1146 LPIPS (All 20: 30.86 / .1012)}} & \textbf{116/144 Uniq.} \\
+    \botbottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Reference-free semantic and temporal quality audit using OpenCLIP ViT-H-14 (\texttt{laion2B-s32B-b79K}) on frozen downstream generators: App~3A ($5\text{B}$ Wan~2.2 TI2V-5B I2V on the independent \textbf{Curated-$8$} split, $8$ scenes $\times$ $3$ seeds $= 24$ rollouts, $0/24$ $<14\text{\,dB}$; distinct from the primary OOD-HR-$8$ split in Table~\ref{tab:downstream}) and App~4A (SDXL~1.0 Base $1024^2$ SDEdit on $12$ native high-frequency stills). Even when $24$-step CFG shifts pixel trajectories ($<18\text{\,dB}$, $n{=}3$), UniLatent preserves prompt adherence ($\text{CLIP-T}$) and achieves higher temporal frame coherence ($\text{CLIP-F}$) than PixelRT.}
+  \label{tab:app_clip}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+    \toptoprule
+    \rowcolor{HeaderBg}
+    \shdr\textbf{Downstream Stack \& Subset} & \textbf{CLIP-T$\uparrow$} & \textbf{CLIP-F / CLIP-I$\uparrow$} & \textbf{CLIP-Sim Ref.$\uparrow$} & \thdr{vs.\ PixelRT}{PSNR / LP} & \textbf{Outcome} \\
+    \headmidrule
+    \multicolumn{6}{@{}l}{\textit{App 3A: Frozen 5B Wan 2.2 TI2V-5B I2V (Curated-$8$ Split, $24$ Rollouts, FLUX.1 $\to$ Wan 2.2)}} \\
+    PixelRT Reference ($24$ rollouts) & 0.1223 & 0.9815 (F) & 0.9860 (I0) & --- & Reference \\
+    \rowcolor{OursBg}
+    \textbf{UniLatent All $24$ ($0/24$ $<14\text{\,dB}$)} & \textbf{0.1206} & \textbf{0.9866 (F)} & 0.9685 (I0) & 22.71 / .088 & Matches T, +F \\
+    \quad Aligned ($\ge 18\text{\,dB}$, $n{=}21$) & 0.1208 \tref{(.1218)} & \textbf{0.9883} \tref{(.9876)} & 0.9694 & 23.57 / .072 & Tight match \\
+    \quad Shifted ($<18\text{\,dB}$, $n{=}3$) & 0.1199 \tref{(.1260)} & \textbf{0.9752} \tref{(.9382)} & 0.9619 & 16.73 / .202 & Valid rollout \\
+    \softmid
+    \multicolumn{6}{@{}l}{\textit{App 4A: Frozen SDXL 1.0 Base $1024^2$ SDEdit ($12$ Curated Native High-Frequency Stills)}} \\
+    SDXL Oracle / FLUX PixelRT & .1084 / .1039 & .826 / .824 (I) & 1.00 / .979 (Ora) & --- & Reference \\
+    \rowcolor{OursBg}
+    \textbf{UniLatent FLUX.1 $\to$ SDXL} & \textbf{0.1108} & 0.800 (I) & \textbf{.952} (RT) / .945 (Ora) & 24.75 / .165 & Beats Ora T \\
+    \textbf{UniLatent DC-AE $32\times$ $\to$ SDXL} & 0.1021 & 0.768 (I) & .899 (RT) / .888 (Ora) & 22.74 / .305 & $32\times$ preserved \\
+    \botbottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-generator off-manifold \textbf{[Gen]} shift audit using strictly \emph{encoder-only} UniLatent adapters (zero \textbf{[Gen]} training data for SDXL and Wan~2.2): $16$ genuine $30$-step SDXL~1.0 Base $1024^2$ T2I images and $8$ genuine $24$-step 5B Wan~2.2 TI2V-5B $480\text{p}$ clips, compared against re-encoding the \emph{exact same} generated pixels (\textbf{[Enc]}) and PixelRT (Wan~2.2 decoder sanity check: $50.95\text{\,dB}$). Off-manifold shift is negligible on both well-conditioned image ($8\times$ SDXL: $-0.13$ to $-0.31\text{\,dB}$) and $16\times$ 48-ch video ($5\text{B}$ Wan~2.2: $-0.63\text{\,dB}$ $1$-hop, $-0.33\text{\,dB}$ $2$-hop with lower LPIPS on \textbf{[Gen]}; error decomposition confirms negligible RGB DC bias [$1.2\%$--$1.8\%$ of MSE, $<1.4/255$, $\Delta\text{PSNR}{=}{+}0.05\text{\,dB}$ after DC removal], consistent $t{=}0$/$t{>}0$ balance [$30.62$/$27.47$ vs.\ $31.05$/$28.10\text{\,dB}$], and identical 2D-FFT low/mid/high energy splits [$28.3/29.6/42.1\%$ vs.\ $29.5/29.8/40.8\%$]). Only $545.6\times$-anisotropic MiniMax-H3 exhibits strong off-manifold drift, closed by $72$ \textbf{[Gen]} clips ($+6.42\text{\,dB}$, Table~\ref{tab:downstream}).}
+  \label{tab:app_genshift}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+    \toptoprule
+    \rowcolor{HeaderBg}
+    \shdr\textbf{Generator \& Route} & \textbf{Domain} & \thdr{vs.\ Src. Gen}{PSNR$\uparrow$ / LP$\downarrow$} & \thdr{vs.\ PixelRT}{PSNR$\uparrow$ / LP$\downarrow$} & \thdr{[Gen]$-$[Enc]}{(vs.\ RT)} & \textbf{Takeaway} \\
+    \headmidrule
+    SDXL $\to$ W2.1 ($1024^2$) & \textbf{[Gen]} (0 [Gen]) & $27.75\pm3.27$ / \textbf{.074} & $29.08\pm3.22$ / \textbf{.053} & $-0.13\text{\,dB}$ & No shift \\
+    SDXL $\to$ W2.1 ($1024^2$) & \textbf{[Enc]} (same $16$) & $27.83\pm2.97$ / .085 & $29.21\pm2.91$ / .060 & --- & Reference \\
+    \rowcolor{OursBg}
+    SDXL $\to$ FLUX (2-hop) & \textbf{[Gen]} (0 [Gen]) & $25.45\pm2.22$ / \textbf{.118} & $25.78\pm2.29$ / \textbf{.115} & $-0.31\text{\,dB}$ & Zero collapse \\
+    SDXL $\to$ FLUX (2-hop) & \textbf{[Enc]} (same $16$) & $25.66\pm2.24$ / .128 & $26.09\pm2.32$ / .124 & --- & Reference \\
+    \softmid
+    W2.2 5B $\to$ W2.1 ($480\text{p}$) & \textbf{[Gen]} (0 [Gen]) & $26.43\pm4.27$ / \textbf{.050} & $27.53\pm4.18$ / .039 & $-0.63\text{\,dB}$ & $1.2\%$ DC; matched FFT \\
+    W2.2 5B $\to$ W2.1 ($480\text{p}$) & \textbf{[Enc]} (same $8$) & $26.81\pm4.22$ / .051 & $28.16\pm4.13$ / .037 & --- & Same-$8$ ref. \\
+    \rowcolor{OursBg}
+    W2.2 5B $\to$ HY (2-hop) & \textbf{[Gen]} (0 [Gen]) & $25.82\pm3.85$ / \textbf{.075} & $26.55\pm3.59$ / \textbf{.062} & $-0.33\text{\,dB}$ & Lower LP; $1.8\%$ DC \\
+    W2.2 5B $\to$ HY (2-hop) & \textbf{[Enc]} (same $8$) & $26.06\pm3.81$ / .078 & $26.88\pm3.54$ / .062 & --- & Same-$8$ ref. \\
+    \softmid
+    H3-DiT $\to$ W2.2 (App~3B) & \textbf{[Gen]} (0$\to$72) & --- & 19.88 $\to$ \textbf{26.30} & \textbf{$+6.42\text{\,dB}$} & $545.6\times$ aniso. \\
     \botbottomrule
   \end{tabular*}
 \end{table}
@@ -806,17 +1107,17 @@ To complement the main-text visualizations across diverse visual domains, Figure
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_app_3d_temporal.pdf}
-  \caption{\textbf{Multi-frame $480\text{p}$ temporal consistency ($t \in \{0,8,16,24,32\}$) and InsAVE-4 bright-daylight gallery.} \textbf{(a)}~Five-frame filmstrips across six dynamic scenes and heterogeneous 3D routes (including unseen-to-unseen two-hop transfers$^*$) confirm smooth motion without flicker, odd-even jitter, or coprime-stride ghosting. \textbf{(b)}~External bright-daylight InsAVE-4 clips match target-VAE oracles cleanly.}
+  \caption{\textbf{Multi-frame $480\text{p}$ temporal consistency ($t \in \{0,8,16,24,32\}$) and InsAVE-4 bright-daylight gallery.} \textbf{(a)}~Five-frame filmstrips across six dynamic scenes and heterogeneous 3D routes (including unseen-to-unseen$^*$ and unseen-to-known$^\dagger$ two-hop transfers) confirm smooth motion without flicker, odd-even jitter, or coprime-stride ghosting. \textbf{(b)}~External bright-daylight InsAVE-4 clips match target-VAE oracles cleanly.}
   \label{fig:app_3d}
 \end{figure}
 
-\noindent\textbf{Temporal Consistency and External Generalization Analysis.} Across all six dynamic $480\text{p}$ scenes in Figure~\ref{fig:app_3d}a---spanning desert dust trails, rapid dog motion, track-and-field runners, underwater reef caustics, coastal boats, and breaking ocean waves---the single frozen UniLatent backbone preserves frame-to-frame coherence from $t{=}0$ through $t{=}32$ without early-frame flicker, odd-even jitter, or coprime-stride ghosting, including on unseen-to-unseen two-hop routes (MiniMax-H3$\to$HunyuanVideo and MiniMax-H3$\to$Wan~2.2). On bright-daylight external InsAVE-4 clips (Figure~\ref{fig:app_3d}b), anchor-onboarded routing preserves foliage textures, water reflections, and station signage with near-oracle fidelity ($29.4$--$32.2\text{\,dB}$).
+\noindent\textbf{Temporal Consistency and External Generalization Analysis.} Across all six dynamic $480\text{p}$ scenes in Figure~\ref{fig:app_3d}a---spanning desert dust trails, rapid dog motion, track-and-field runners, underwater reef caustics, coastal boats, and breaking ocean waves---the single frozen UniLatent backbone preserves frame-to-frame coherence from $t{=}0$ through $t{=}32$ without early-frame flicker, odd-even jitter, or coprime-stride ghosting, including on strictly unseen-to-unseen (MiniMax-H3$\to$HunyuanVideo) and zero-shot two-hop (MiniMax-H3$\to$Wan~2.2) routes. On bright-daylight external InsAVE-4 clips (Figure~\ref{fig:app_3d}b), anchor-onboarded routing preserves foliage textures, water reflections, and station signage with near-oracle fidelity ($29.4$--$32.2\text{\,dB}$).
 
 \clearpage
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_app_ecosystem.pdf}
-  \caption{\textbf{Comprehensive zero-decode downstream ecosystem gallery (Applications 1--6).} \textbf{(a)}~App~1: $23\text{\,MB}$ FlashDecoder ($1.8\times$ faster) decoding three heterogeneous video VAEs on vibrant portraits and harbor scenes. \textbf{(b)}~App~2: Frozen UltraFlash $1\text{K}$ video super-resolution matching the Wan~2.1 $1\text{K}$ oracle across three source codecs. \textbf{(c)}~App~3: Frozen 5B Wan~2.2 TI2V-5B I2V and V2V on encoded and genuine $28$-step H3-DiT \textbf{[Gen]} latents. \textbf{(d)}~App~4A frozen SDXL $1024^2$ oil-painting SDEdit and App~5 zero-decode $8\times$ 2D / $4\times$ 3D latent compression. \textbf{(e)}~App~6: Additional exclusive native $\mathcal{U}$-compositing pairs fusing 3D HunyuanVideo$+$LTX-2.3 and 2D FLUX.1$+$3D Wan~2.1 without pixel decoding.}
+  \caption{\textbf{Comprehensive zero-decode downstream ecosystem gallery (Applications 1--6).} \textbf{(a)}~App~1: $23\text{\,MB}$ FlashDecoder ($1.8\times$ faster than Wan~2.1 decoder standalone; $414\times$ fewer parameters and $2.66\times$ end-to-end speedup on H3) decoding three heterogeneous video VAEs on vibrant portraits and harbor scenes. \textbf{(b)}~App~2: Frozen UltraFlash $1\text{K}$ video super-resolution matching the Wan~2.1 $1\text{K}$ oracle across three source codecs. \textbf{(c)}~App~3: Frozen 5B Wan~2.2 TI2V-5B I2V and V2V on encoded and genuine $28$-step H3-DiT \textbf{[Gen]} latents. \textbf{(d)}~App~4A frozen SDXL $1024^2$ oil-painting SDEdit and App~5 zero-decode $8\times$ 2D / $4\times$ 3D latent compression. \textbf{(e)}~App~6: Additional exclusive native $\mathcal{U}$-compositing pairs fusing 3D HunyuanVideo$+$LTX-2.3 and 2D FLUX.1$+$3D Wan~2.1 without pixel decoding.}
   \label{fig:app_eco}
 \end{figure}
 

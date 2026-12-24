@@ -50,23 +50,23 @@
 <g id="page" aria-label="UniLatent">
 <rect id="paper" x="0" y="0" width="920" height="356" fill="#FFFFFF" />
 <line id="divider" x1="344" y1="14" x2="344" y2="342" stroke="#D6DCE5" stroke-width="0.75" stroke-linecap="butt" />
-<g id="hub-heading" role="img" aria-label="(a) Zero-Pair O(N) Plug-In Hub" font-size="15.5" font-family="Arial">
-<text x="11.1901855" y="24" font-size="15.5" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">(a) Zero-Pair </text>
+<g id="hub-heading" role="img" aria-label="(a) Anchor-Only O(N) Plug-In Hub" font-size="15.5" font-family="Arial">
+<text x="11.1901855" y="24" font-size="15.5" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">(a) Anchor-Only </text>
 <g fill="#1A202C" font-family="Georgia, serif" font-weight="bold" font-style="italic">
-<use fill="#1A202C" transform="translate(106.7937012 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-79" />
-<use fill="#1A202C" transform="translate(119.5009766 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-40" />
-<use fill="#1A202C" transform="translate(126.4260254 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-78" />
-<use fill="#1A202C" transform="translate(139.284668 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-41" />
+<use fill="#1A202C" transform="translate(132.0341797 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-79" />
+<use fill="#1A202C" transform="translate(144.7414551 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-40" />
+<use fill="#1A202C" transform="translate(151.6665039 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-78" />
+<use fill="#1A202C" transform="translate(164.5251465 24) scale(0.00756835938 -0.00756835938)" xlink:href="#glyph-Georgia-Bold-Italic-41" />
 </g>
-<text x="146.2097168" y="24" font-size="15.5" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold"> Plug-In Hub</text>
+<text x="171.4501953" y="24" font-size="15.5" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold"> Plug-In Hub</text>
 </g>
-<text id="gallery-heading" x="355.1901855" y="24" font-size="15.5" font-family="Arial, Helvetica, sans-serif" fill="#1A202C" xml:space="preserve"><tspan fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">(b) Zero-Decode Interoperability</tspan></text>
+<text id="gallery-heading" x="355.1901855" y="24" font-size="15.5" font-family="Arial, Helvetica, sans-serif" fill="#1A202C" xml:space="preserve"><tspan fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">(b) Pixel-Free Interoperability</tspan></text>
 </g>
 <g id="legend" aria-label="Solid indigo denotes pretrained VAEs. Dashed sage denotes unseen VAEs.">
 <line id="pretrained-key" x1="12" y1="41.9" x2="36" y2="41.9" stroke="#364980" stroke-width="1.65" stroke-linecap="butt" />
 <text id="pretrained" x="43.4987305" y="46" font-size="11.8" font-family="Arial, Helvetica, sans-serif" fill="#364980" xml:space="preserve"><tspan fill="#364980" font-family="Arial, Helvetica, sans-serif" font-weight="bold">6 Pretrained</tspan></text>
-<line id="unseen-key" x1="171" y1="41.9" x2="195" y2="41.9" stroke="#3D7A68" stroke-width="1.65" stroke-linecap="butt" stroke-dasharray="4.5 2" />
-<text id="unseen" x="202.5102539" y="46" font-size="11.8" font-family="Arial, Helvetica, sans-serif" fill="#3D7A68" xml:space="preserve"><tspan fill="#3D7A68" font-family="Arial, Helvetica, sans-serif" font-weight="bold">+7 Unseen (Zero-Pair)</tspan></text>
+<line id="unseen-key" x1="158" y1="41.9" x2="182" y2="41.9" stroke="#3D7A68" stroke-width="1.65" stroke-linecap="butt" stroke-dasharray="4.5 2" />
+<text id="unseen" x="189.5102539" y="46" font-size="11.8" font-family="Arial, Helvetica, sans-serif" fill="#3D7A68" xml:space="preserve"><tspan fill="#3D7A68" font-family="Arial, Helvetica, sans-serif" font-weight="bold">+7 Unseen (Anchor-Only)</tspan></text>
 </g>
 <g id="guides" aria-label="Circular guides interrupted at the six latent tensors">
 <path id="west-trained" d="M106.5118882,138.6511681 A82,82 0 0 1 150.7768383,108.7940822" fill="none" stroke="#364980" stroke-width="0.9" opacity="0.3" />
@@ -361,26 +361,28 @@
 </g>
 </g>
 </g>
-<g id="summary" aria-label="All 13 VAEs and their 156 directed zero-shot routes">
-<g id="footer" role="img" aria-label="13 VAEs · 156 Zero-Shot Routes · O(N) vs. O(N²)" font-size="11.6" font-family="Arial">
-<text x="40.2227539" y="336" font-size="11.6" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">13 VAEs</text>
-<text x="85.7901367" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> · </text>
-<text x="96.0987305" y="336" font-size="11.6" xml:space="preserve" fill="#364980" font-family="Arial, Helvetica, sans-serif" font-weight="bold">156</text>
-<text x="115.452832" y="336" font-size="11.6" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> Zero-Shot Routes</text>
-<text x="210.2295898" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> · </text>
+<g id="summary" aria-label="All 13 VAEs and their 156 composable directed routes (94 evaluated)">
+<g id="footer" role="img" aria-label="13 VAEs · 144 Composable (116 Eval) · O(N) vs. O(N²)" font-size="11.6" font-family="Arial">
+<text x="25.7114258" y="336" font-size="11.6" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="bold">13 VAEs</text>
+<text x="71.2788086" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> · </text>
+<text x="81.5874023" y="336" font-size="11.6" xml:space="preserve" fill="#364980" font-family="Arial, Helvetica, sans-serif" font-weight="bold">144</text>
+<text x="100.9415039" y="336" font-size="11.6" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> Composable (</text>
+<text x="176.3754883" y="336" font-size="11.6" xml:space="preserve" fill="#364980" font-family="Arial, Helvetica, sans-serif" font-weight="bold">116</text>
+<text x="195.0895508" y="336" font-size="11.6" xml:space="preserve" fill="#1A202C" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> Eval)</text>
+<text x="224.740918" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> · </text>
 <g fill="#1A202C" font-family="Georgia, serif" font-weight="bold" font-style="italic">
-<use fill="#1A202C" transform="translate(220.5381836 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-79" />
-<use fill="#1A202C" transform="translate(230.0481445 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-40" />
-<use fill="#1A202C" transform="translate(235.2307617 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-78" />
-<use fill="#1A202C" transform="translate(244.8540039 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-41" />
+<use fill="#1A202C" transform="translate(235.0495117 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-79" />
+<use fill="#1A202C" transform="translate(244.5594727 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-40" />
+<use fill="#1A202C" transform="translate(249.7420898 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-78" />
+<use fill="#1A202C" transform="translate(259.365332 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Bold-Italic-41" />
 </g>
-<text x="250.0366211" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> vs. </text>
+<text x="264.5479492" y="336" font-size="11.6" xml:space="preserve" fill="#5E6878" font-family="Arial, Helvetica, sans-serif" font-weight="normal"> vs. </text>
 <g fill="#5E6878" font-family="Georgia, serif" font-weight="normal" font-style="italic">
-<use fill="#5E6878" transform="translate(271.3051758 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-79" />
-<use fill="#5E6878" transform="translate(279.7786133 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-40" />
-<use fill="#5E6878" transform="translate(284.1286133 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-78" />
-<use fill="#5E6878" transform="translate(293.0268555 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-178" />
-<use fill="#5E6878" transform="translate(298.8268555 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-41" />
+<use fill="#5E6878" transform="translate(285.8165039 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-79" />
+<use fill="#5E6878" transform="translate(294.2899414 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-40" />
+<use fill="#5E6878" transform="translate(298.6399414 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-78" />
+<use fill="#5E6878" transform="translate(307.5381836 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-178" />
+<use fill="#5E6878" transform="translate(313.3381836 336) scale(0.00566406250 -0.00566406250)" xlink:href="#glyph-Georgia-Italic-41" />
 </g>
 </g>
 </g>

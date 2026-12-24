@@ -1,51 +1,120 @@
-# UniLatent: A Pretrained Invariant Latent Backbone for Plug-and-Play Cross-VAE Interoperability
+<div align="center">
 
-**A unified pretrained visual latent backbone ($\mathcal{B}_\Theta$) that maps heterogeneous 2D image and 3D video VAEs into a single shared canonical invariant space $\mathcal{U}$ via lightweight plug-in Interfaces & Endpoints (`0.65M–2.14M` per side).**
+# UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs
 
-## Core Idea
+**Zihao He** &nbsp;·&nbsp; **Songhua Liu**<sup>†</sup>
 
-Instead of training $O(N^2)$ pairwise transcoders or relying on zero-parameter analytical pivots with heavy adapters, **UniLatent** pretrains a single shared **Asymmetric High-Band Invariant Backbone** $\mathcal{B}_\Theta = (\mathcal{B}_{\text{enc}}, \mathcal{B}_{\text{dec}})$ grounded by a lossless pixel anchor $\mathcal{A}_{\text{pix}\to u}$.
+School of Artificial Intelligence, Shanghai Jiao Tong University
+<br>
+<code>{hzh, liusonghua}@sjtu.edu.cn</code> &nbsp;·&nbsp; <sup>†</sup>Corresponding author
 
-Once frozen, onboarding any **completely unseen VAE** requires:
-- **Zero paired data** with existing VAEs (only the new VAE's own latents + raw media aligned to the frozen backbone's canonical anchor $u^*(x)$),
-- **Ultra-lightweight Pure-IO plug-ins** (`0.65M–2.14M` per side, no backbone LoRA needed),
-- **50–200 samples & 4–6 minutes** on a single accelerator to unlock zero-shot many-to-many interoperability across the entire ecosystem.
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-b31b1b.svg)](paper_arxiv/main.pdf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-364980.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776ab.svg)](pyproject.toml)
+[![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2+-ee4c2c.svg)](pyproject.toml)
 
-## Phase-1 Verified Highlights (`1024x1024` OOD, 5 Heterogeneous VAEs)
+</div>
 
-Evaluated across `SD 2.1 (4ch, 8x)`, `SDXL (4ch, 8x)`, `FLUX.1 (16ch, 8x)`, `Wan 2.2 (48ch, 16x 3D residual)`, and `DC-AE 32x (32ch, 32x)` under strict leave-one-out hold-out protocols (see [`docs/phase1_pilot_report.md`](docs/phase1_pilot_report.md)):
+<p align="center">
+  <img src="assets/teaser.png" width="100%" alt="UniLatent Teaser">
+</p>
 
-- **Breaking Lowest-Common-Denominator Collapse (`v1 -> v2`)**: Switching from symmetric cross-VAE alignment + token LayerNorm to **Asymmetric High-Band Anchor** (`PixelUnshuffle(8)` anchor + amplitude-preserving `6*tanh(u/6)` + `C_u=64` + 2D-FFT alignment) boosts 12-way interoperability by **+3.5 to +4.7 dB** and halves LPIPS (e.g., `wan22->sd21`: `27.90 -> 32.51 dB / 0.093 LPIPS`; `sd21->flux1`: `28.48 -> 32.81 dB`).
-- **Few-Shot Unseen-VAE Onboarding (`Pure-IO`, 0 cross-VAE pairs)**:
-  - Unseen `FLUX.1` (`0.65M/side`, `N=200`, `6.1 min`): **30.37 dB / 0.156 LPIPS** zero-shot 8-way mean (`flux1->sd21` **32.08 dB**, `flux1->wan22` **31.65 dB**), beating matched `DCT48` pivot by **+5.44 dB** and from-scratch Pairwise by **+1.7 to +4.6 dB** in the `N=50–200` regime.
-  - Unseen extreme `DC-AE 32x` (`2.14M/side`, `N=200`, `6.0 min`): `dcae32->flux1` **27.46 dB / 0.207 LPIPS**, beating from-scratch Pairwise (`6.5M` / `22.6M`) by **+3.86 / +4.22 dB** (cutting LPIPS in half) and beating `DCT48` 8-way mean by **+6.56 dB** (`28.55 dB` vs `21.99 dB` at `N=2048`).
-- **Killer App 1 — Zero-Decode Native Cross-Model Latent Compositing inside $\mathcal{U}$**:
-  - `Unseen FLUX.1 (200-shot) + SDXL -> FLUX.1`: **31.71 dB / 0.111 LPIPS** (`56 ms`, **+9.27 dB** over v1)
-  - `Unseen FLUX.1 (8x 2D) + Wan 2.2 (16x 3D) -> FLUX.1`: **32.59 dB / 0.076 LPIPS** (`56 ms`)
-  - Triple-Heterogeneous `Unseen FLUX.1 (8x) + DC-AE (32x) -> Wan 2.2 (16x)`: **31.52 dB / 0.939 SSIM / 0.101 LPIPS** (`62 ms`, zero pixels decoded)
-- **Killer App 2 — Zero-Decode Ecosystem Borrowing (`Unseen FLUX.1 -> Frozen SDXL Base SDEdit`)**:
-  - Few-shot `FLUX.1` (`200` samples, `6.1 min`, `1.295M` plug-in) routed zero-decode into frozen `SDXL Base` UNet matches Pixel Round-Trip SDEdit at **31.87 dB / 0.9653 SSIM / 0.0843 LPIPS** (`3.78x` faster bridge).
+**UniLatent** is a canonical-space $O(N)$ latent hub that enables pixel-free interoperability across **13 heterogeneous 2D image and 3D video VAEs** (6 pretrained + 7 unseen, 144 composable routes, 116 evaluated) using **anchor-only $O(N)$ onboarding** without non-anchor pairwise training data.
 
-## Phase-2 Verified Highlights (ONE Single Frozen `63.65M` Unified 2D+3D Backbone Across 9 Heterogeneous VAEs)
+---
 
-Evaluated across **6 known VAEs** (`Wan 2.1`, `Wan 2.2`, `CogVideoX`, `SD 2.1`, `SDXL`, `DC-AE 32x`) + **3 strictly held-out unseen VAEs** (**Unseen 2D `FLUX.1`**, **Unseen 3D 2.6B `MiniMax-H3`** 16s×17f coprime, **Unseen 3D `LTX-2.3`** 32s×8t causal lag) on `480×832×33f` OOD-HR, `256²×65f` OOD-Long, and `1024²` 2D OOD (see [`docs/phase2_unified_report.md`](docs/phase2_unified_report.md)):
+## Highlights
 
-- **Bidirectional 2D <-> 3D Positive Transfer**: One single frozen `63.65M` `Unified 2D+3D` backbone beats pure-3D on 3D Pixel Anchor (**+2.91 dB / -20.8% LPIPS**), matches/beats pure-3D on all Unseen 3D `MiniMax-H3` (`N=32/128/1024`) and `LTX-2.3` (`N=128/1024`) 8-way means & 65f long-video generalization (with **4%–12% lower LPIPS**), AND beats Phase-1 pure-2D on Unseen 2D `FLUX.1` (**30.38 / 30.68 dB**, **-5.8% to -12.3% LPIPS**).
-- **3D Zero-Pair Onboarding Beats Matched Paired From-Scratch Baselines (`pw3d_v2`) Across ALL Budgets (`N=32 / 128 / 1024`)**: With 3× fewer parameters (`4.55M / 6.36M` Pure-IO vs `15.05M / 15.95M` paired), zero cross-VAE paired data, and unlocking all 8 routes simultaneously:
-  - Unseen `MiniMax-H3 -> Wan 2.1`: **24.50–25.03 dB / tPSNR 35.00** vs `pw3d_v2` `24.23 dB / tPSNR 33.30` (65f: **22.29 dB** vs `21.28 dB`, **+1.01 dB**; `N=128` already beats `pw3d_v2 N=1024`!).
-  - Unseen `LTX-2.3 -> Wan 2.1`: **22.65–23.56 dB / LPIPS 0.348–0.354** vs `pw3d_v2` `21.59 dB / LPIPS 0.450` (**+1.06 to +1.97 dB / -21% to -23% LPIPS**); reverse `Wan 2.1 -> LTX-2.3`: **21.93 dB** vs `21.23 dB` (**+0.70 dB**).
-- **Phase-2 Application Suite (ALL powered by the SAME frozen `63.65M` checkpoint)**:
-  - **App A — 23 MB (`5.86M`) `FlashDecoder` Cloud-to-Edge Hot-Swap (`480×832×33f`)**: Unseen 2.6B `MiniMax-H3` (`N=1024`) achieves **24.83 dB / SSIM 0.817 / tPSNR 35.25** in **618 ms** vs `5,023 ms` native decode (**8.13× end-to-end speedup**, **413.6× smaller decoder**); `CogVideoX` **27.90 dB** (**4.22× faster, 21.1× smaller**); `Wan 2.2` **26.66 dB** (**3.32× faster, 94.7× smaller**).
-  - **App B — Zero-Decode Native Spatiotemporal & Cross-Modal Compositing (`480×832×33f`)**: 3D Unseen `MiniMax-H3` + 3D `Wan 2.1` $\to$ `Wan 2.1` **26.14 dB / SSIM 0.864** (`174 ms`); **Cross-Modal 2D Unseen `FLUX.1` Image + 3D `Wan 2.1` Moving Video $\to$ `Wan 2.1`** achieves **28.11 dB / SSIM 0.893 / tPSNR 38.91** (`box`) and **27.77 dB / SSIM 0.898 / tPSNR 39.80** (`split`) in `136 ms`!
-  - **App C — Unified Zero-Decode 2D SDEdit (`1024×1024`)**: Unseen `FLUX.1 -> Frozen SDXL Base` reaches **31.49 dB / SSIM 0.9612 / LPIPS 0.0954** vs Pixel Round-Trip (`3.55×` faster bridge).
+- **Canonical-Space $O(N)$ Hub across 13 Open-Weight VAEs**: Unifies 4-ch/16-ch/32-ch 2D VAEs (`SD 2.1`, `SDXL`, `FLUX.1`, `DC-AE 32×`) and causal 4f/6f/8f/17f 3D video VAEs (`Wan 2.1`, `Wan 2.2`, `CogVideoX`, `HunyuanVideo`, `LTX-Video`, `LTX-2`, `LTX-2.3`, `Mochi-1`, `2.6B MiniMax-H3 ViT`) through one $8\times, 4\text{f}$ canonical space $\mathcal{U}$ (`Wan 2.1` anchor), treating 2D stills as $T=1$ clips.
+- **Geometric & Spectral Alignment Triad (with Formal Guarantees)**:
+  1. **Analytic Continuous-Phase Basis Cores ($R=4$)**: Resolves causal boundaries and coprime temporal strides (`17f` vs. `4f`, beat cycle $\mathrm{lcm}(17,4)=68\text{f}$) via closed-form fp64 Ridge initialization (`+10.36 dB`), extrapolating cleanly to `137f` (`2.01×` beat cycle, $\le 0.21\text{ dB}$ drift).
+  2. **Symmetric Mid-Hierarchy Trunk Grafting vs. Pure-IO**: Runs either Pure-IO (zero host trunk, up to `32.8×` NPU / `18.97×` A800 speedup) or Symmetric Grafting (`+6.04 dB` on H3, `+4.27 dB` across 2D) while executing only `11.5%–44.2%` of full pixel-VAE FLOPs (`55.8%–88.5%` pixel compute skipped).
+  3. **Offline 2D/3D-FFT Spectral Pullback**: Precomputes $K=8$ Hutchinson–Rademacher VJP frequency covariances in `< 25 s` per 3D VAE to overcome extreme decoder Jacobian anisotropy (`545.6×` on MiniMax-H3 vs. `1.6×` on Wan 2.1; `+1.89 dB`), backed by unbiasedness, fourth-moment probe convergence, and two-hop error bounds under self-cycle regularization (Propositions 1–2).
+- **Frozen Shared Substrate + Mergeable DW-LoRA**: Folding per-codec LoRA into one frozen `53.98M` backbone achieves `0.0 ms` per-layer merged overhead (`1.86 ms`/half A800, `8.01 ms`/half 910B3 hot-swap), `3.14×` backbone compression (`1.68×` including I/O), and `1.85×` smaller backbone storage than small standalone scratch models at compact rank `r=16` (`105.3M` vs. `194.3M`) while winning 3/3 unseen decoding suites.
+- **Zero-Decode Ecosystem Reuse & Native $\mathcal{U}$-Compositing**: Drives six unmodified downstream stacks (`23 MB FlashDecoder`, `UltraFlash 1K Video SR`, `5B Wan 2.2 TI2V-5B I2V/V2V`, `SDXL 1024² SDEdit/Inpainting`, `8×/4× Latent Compression`, and `Native 3D+3D / 2D+3D Compositing`), winning **22/31** matched checks by PSNR (median `+1.22 dB`) and **26/31** by LPIPS while accelerating all 3D video bridges (`1.98–4.12×` on Ascend 910B3 NPU; `1.69–2.47×` on NVIDIA A800).
 
-## Repository Layout
+---
+
+## Architecture Overview
+
+<p align="center">
+  <img src="assets/architecture.png" width="100%" alt="UniLatent Architecture">
+</p>
+
+Each VAE $\mathcal{V}_k$ attaches to the frozen `53.98M` substrate $\mathcal{B}_\Theta = (f_{\text{enc}}, f_{\text{dec}})$ through lightweight interfaces $(I_k, O_k)$ and mergeable DW-LoRA ($\Delta\Theta_k$), trained solely on anchor tuples $(z_k, u^*(x))$ without pairwise non-anchor caches. Any directed pair $(i, j)$ routes zero-shot via $T_{i\to j}(z_i) = g_j(f_i(z_i))$, and heterogeneous 2D/3D latents compose natively inside $\mathcal{U}$ prior to single decoding.
+
+---
+
+## Key Quantitative Results
+
+### 1. Cross-VAE Video (480p) & Image ($1024^2$) Interoperability
+
+| Benchmark Suite | Scope | UniLatent ($O(N)$) Mean | Highlights vs. Matched Baselines |
+| :--- | :---: | :---: | :--- |
+| **3D Video 480p (8-VAE)** | 56 routes (64 incl. Mochi-1) | **30.63 dB** GT PSNR | `H3 → W21`: **34.97 dB** (`+1.22 dB` vs. $O(N^2)$ PW Spectral, `4.12×` NPU / `2.47×` A800) |
+| **Zero-Shot 2-Hop Video** | 42 routes (20 unseen→unseen) | **29.92 dB** (28.94 u→u) | `H3 → W22`: **33.88 dB** (`+0.32 dB` at 480p, `+1.54 dB` at 65f vs. full-budget Matched-Recipe PW) |
+| **2D Image $1024^2$** | 30 directed routes | **36.15 dB** (LP `0.0361`) | `FLUX → DC-AE 32×`: **36.35 dB** (`+4.55 dB`, `-76%` LPIPS vs. BiCyc); `FLUX → W21`: **40.54 dB** |
+| **Cross-Modal $2\text{D}\leftrightarrow 3\text{D}$** | 40 routes ($t=0$ causal) | **32.09 / 30.02 dB** | 116/144 (`80.6%`) unique intra- & cross-modal routes verified |
+
+### 2. Six Frozen Downstream Ecosystem Applications (Single Shared Substrate)
+
+| Application (Frozen Stack) | Route / Protocol | Matched Baseline | UniLatent ($O(N)$) |
+| :--- | :--- | :---: | :---: |
+| **App 1**: 23 MB FlashDecoder | H3 / HY / LTX → Flash | 31.44 / 33.01 / 31.18 dB | **33.36 / 34.47 / 32.44 dB** (`414×` smaller, `2.66×` e2e) |
+| **App 2**: UltraFlash 1K Video SR | H3 / HY / Cog / LTX | 35.57 / 34.18 / — / 32.39 dB | **35.30 / 36.82 / 35.63 / 32.97 dB** (`30.23 dB` on 28-step `[Gen]`) |
+| **App 3A**: 5B Wan 2.2 I2V | FLUX → W22 (OOD-HR / Curated-8) | 22.43 dB / LP `0.146` | 20.17 dB / LP `0.247` (Curated-8: **22.71 dB / LP `0.088`**, higher CLIP-F) |
+| **App 3B**: 5B Wan 2.2 V2V | H3 → W22 (`[Enc]` / `[Gen]`) | 29.83 / 19.88 dB | **32.50 dB** (`[Enc]`) / **26.30 dB** (`[Gen]`, `+6.42 dB`) |
+| **App 4A**: SDXL $1024^2$ SDEdit | FLUX / DC-AE → SDXL | 24.23 dB | **31.82 / 32.03 dB** (`+7.59 dB`, higher CLIP-T than Oracle) |
+| **App 6**: Native $\mathcal{U}$-Compositing | 3D+3D & 2D+3D → $32\times$ LTX-2.3 | 27.68 / 27.61 dB | **28.66 / 28.77 dB** (`+0.98–1.16 dB`, `1.47×/2.79×` broadcast) |
+
+---
+
+## Repository Structure
 
 ```text
 unilatent/
-├── src/unilatent/         # SharedInvariantBackbone (v1/v2/3D), SupportGuidedTemporalAligner, Pure-IO plug-ins
-├── scripts/               # Phase-1 & Phase-2 pretraining, onboarding, baselines & Killer Apps evaluators
-├── results/phase2/        # Verified Phase-2 quantitative JSON summaries
-├── docs/                  # Phase-1 & Phase-2 experimental reports
-└── visual_qc/             # Local visual quality-control strips (ignored by git)
+├── src/unilatent/          # Frozen shared substrate, phase cores, symmetric grafting & LoRA modules
+├── scripts/                # Pretraining, anchor-only onboarding, ablations, NPU/A800 & App 1-6 benchmarks
+├── results/                # Verified JSON evaluation summaries & statistical bootstrap audits
+├── assets/                 # Visual assets & temporal support profiles
+├── paper_arxiv/            # arXiv preprint LaTeX source, custom style & compiled PDF
+├── paper/                  # Conference manuscript source & diagram generators
+├── pyproject.toml          # Package configuration
+└── LICENSE                 # MIT License
+```
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/RedRoman/unilatent.git
+cd unilatent
+pip install -e .
+```
+
+Requires Python 3.10+, PyTorch 2.2+, `diffusers >= 0.34`, `einops`, `lpips`, `scipy`, and `Pillow`. Tested on both **NVIDIA A800-80GB GPUs** (CUDA) and **Huawei Ascend 910B3 NPUs** (CANN / `torch_npu`).
+
+### Key Scripts
+
+- **Core Model**: [`src/unilatent/model_fm.py`](src/unilatent/model_fm.py) (dual-half `53.98M` frozen substrate, continuous-phase Ridge aligner, symmetric grafting interfaces, mergeable DW-LoRA).
+- **Training & Anchor-Only Onboarding**: [`scripts/train_fm_gate.py`](scripts/train_fm_gate.py).
+- **3D/2D & Downstream Benchmarks**: [`scripts/eval_v85_fast_3d.py`](scripts/eval_v85_fast_3d.py), [`scripts/eval_phase3_apps_dh.py`](scripts/eval_phase3_apps_dh.py), [`scripts/exp_crossmodal_2d3d.py`](scripts/exp_crossmodal_2d3d.py).
+- **Controlled Ablations & Cross-Hardware Profiling**: [`scripts/eval_r6_expA_w1.py`](scripts/eval_r6_expA_w1.py), [`scripts/eval_r6_expB_w3.py`](scripts/eval_r6_expB_w3.py), [`scripts/measure_graft_trunk_accounting.py`](scripts/measure_graft_trunk_accounting.py), [`scripts/bench_nvidia_a800_full.py`](scripts/bench_nvidia_a800_full.py).
+
+All verified evaluation JSON logs reported in the paper are archived in [`results/`](results/).
+
+---
+
+## Citation
+
+If you find UniLatent useful in your research, please cite:
+
+```bibtex
+@article{he2026unilatent,
+  title={UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs},
+  author={He, Zihao and Liu, Songhua},
+  journal={arXiv preprint},
+  year={2026}
+}
 ```

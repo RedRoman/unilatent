@@ -125,7 +125,7 @@ def main() -> None:
 
     # Row (c): App 3 Frozen 5B Wan 2.2 TI2V-5B (3 wide cinema pairs = 6 tiles, aspect 1.82)
     row_c = [
-        (ASSETS / "app3a_breeze_ours.png", "App 3A: H3→5B I2V", INDIGO, 1.25, 4),
+        (ASSETS / "app3a_breeze_ours.png", "App 3A: FLUX→5B I2V", INDIGO, 1.25, 4),
         (ASSETS / "app3a_breeze_oracle.png", "Wan 2.2 I2V Oracle", MUTED, 0.7, 4),
         (ASSETS / "app3b_car_ours.png", "App 3B [Enc]: 34.5 dB", SAGE, 1.25, 4),
         (ASSETS / "app3b_car_pixelrt.png", "PixelRT Ref.", MUTED, 0.7, 4),
@@ -183,10 +183,10 @@ def main() -> None:
 
     fig.canvas.draw()
     headers = [
-        "(a) App 1: Zero-Decode 23 MB FlashDecoder (1.8× Faster Decoding; PSNR vs. Flash Oracle in dB)",
-        "(b) App 2: Zero-Decode Frozen UltraFlash 1K Video Super-Resolution (PSNR vs. Wan 2.1 1K Oracle in dB)",
+        "(a) App 1: Pixel-Free 23 MB FlashDecoder (Edge Holds 23 MB Only; 2.66× e2e H3; PSNR vs. Oracle)",
+        "(b) App 2: Pixel-Free Frozen UltraFlash 1K Video Super-Resolution (PSNR vs. Wan 2.1 1K Oracle in dB)",
         "(c) App 3: Frozen 5B Video Generation (Wan 2.2 TI2V-5B I2V & V2V on Encoded & Genuine 28-Step H3-DiT Latents)",
-        "(d) App 4A Frozen SDXL 1024² Oil-Painting SDEdit & App 5 Zero-Decode Latent Compression (8× 2D & 4× 3D)",
+        "(d) App 4A Frozen SDXL 1024² Oil-Painting SDEdit & App 5 Pixel-Free Latent Compression (8× 2D & 4× 3D)",
         "(e) App 6: Additional Exclusive Native U-Compositing Pairs (3D+3D Hunyuan+LTX-2.3 & 2D+3D FLUX+Wan 2.1)",
     ]
     for idx, text in enumerate(headers):

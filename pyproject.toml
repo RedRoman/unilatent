@@ -4,9 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unilatent"
-version = "0.1.0"
-description = "UniLatent: A Pretrained Invariant Latent Backbone for Plug-and-Play Cross-VAE Interoperability"
+version = "1.0.0"
+description = "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs"
 readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Zihao He", email = "hzh@sjtu.edu.cn"},
+    {name = "Songhua Liu", email = "liusonghua@sjtu.edu.cn"},
+]
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.2",
@@ -17,6 +22,10 @@ dependencies = [
     "lpips",
     "Pillow",
 ]
+
+[project.urls]
+Homepage = "https://github.com/RedRoman/unilatent"
+Repository = "https://github.com/RedRoman/unilatent"
 
 [tool.setuptools.packages.find]
 where = ["src"]

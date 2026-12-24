@@ -1,0 +1,106 @@
+{
+  "wan22_ti2v5b_gen": {
+    "n_clips": 8,
+    "protocol": "5B Wan 2.2 TI2V-5B 24-step CFG=5.0 480p 33f (encoder-only UniLatent adapters, ZERO Wan 2.2 [Gen] training)",
+    "wan22->wan21_gen": {
+      "vs_src_gen": {
+        "psnr": 26.43,
+        "lpips": 0.0501
+      },
+      "vs_pixel_rt": {
+        "psnr": 27.53,
+        "lpips": 0.0394
+      }
+    },
+    "wan22->wan21_enc": {
+      "vs_src_gen": {
+        "psnr": 36.34,
+        "lpips": 0.0201
+      },
+      "vs_pixel_rt": {
+        "psnr": 37.1,
+        "lpips": 0.014
+      }
+    },
+    "wan22->hunyuan_gen": {
+      "vs_src_gen": {
+        "psnr": 25.82,
+        "lpips": 0.0749
+      },
+      "vs_pixel_rt": {
+        "psnr": 26.55,
+        "lpips": 0.0621
+      }
+    },
+    "wan22->hunyuan_enc": {
+      "vs_src_gen": {
+        "psnr": 34.21,
+        "lpips": 0.0348
+      },
+      "vs_pixel_rt": {
+        "psnr": 34.51,
+        "lpips": 0.0294
+      }
+    }
+  },
+  "sdxl_t2i_gen": {
+    "n_images": 16,
+    "protocol": "SDXL 1.0 Base 30-step EulerDiscrete CFG=7.5 1024^2 T2I (encoder-only UniLatent adapters, ZERO SDXL [Gen] training)",
+    "sdxl->wan21_gen": {
+      "vs_src_gen": {
+        "psnr": 27.75,
+        "psnr_std": 3.27,
+        "ssim": 0.7919,
+        "lpips": 0.0744
+      },
+      "vs_pixel_rt": {
+        "psnr": 29.08,
+        "psnr_std": 3.22,
+        "ssim": 0.8452,
+        "lpips": 0.0527
+      }
+    },
+    "sdxl->wan21_enc": {
+      "vs_src_gen": {
+        "psnr": 27.83,
+        "psnr_std": 2.97,
+        "ssim": 0.793,
+        "lpips": 0.0849
+      },
+      "vs_pixel_rt": {
+        "psnr": 29.21,
+        "psnr_std": 2.91,
+        "ssim": 0.848,
+        "lpips": 0.06
+      }
+    },
+    "sdxl->flux1_gen": {
+      "vs_src_gen": {
+        "psnr": 25.45,
+        "psnr_std": 2.22,
+        "ssim": 0.7488,
+        "lpips": 0.1177
+      },
+      "vs_pixel_rt": {
+        "psnr": 25.78,
+        "psnr_std": 2.29,
+        "ssim": 0.7561,
+        "lpips": 0.1149
+      }
+    },
+    "sdxl->flux1_enc": {
+      "vs_src_gen": {
+        "psnr": 25.66,
+        "psnr_std": 2.24,
+        "ssim": 0.7527,
+        "lpips": 0.128
+      },
+      "vs_pixel_rt": {
+        "psnr": 26.09,
+        "psnr_std": 2.32,
+        "ssim": 0.7619,
+        "lpips": 0.1244
+      }
+    }
+  }
+}

@@ -119,7 +119,7 @@ def main() -> None:
     fig.canvas.draw()
     headers = [
         "(a) Frozen 1K SR [Gen] (App 2) & Frozen 5B Wan 2.2 TI2V-5B I2V / V2V on Encoded & 28-Step H3-DiT [Gen] Latents (App 3)",
-        "(b) Frozen SDXL 1024² Zero-Decode Stylization SDEdit & Masked Inpainting (Apps 4A & 4B: FLUX.1→SDXL vs. PixelRT)",
+        "(b) Frozen SDXL 1024² Pixel-Free Stylization SDEdit & Masked Inpainting (Apps 4A & 4B: FLUX.1→SDXL vs. PixelRT)",
     ]
     for idx, text in enumerate(headers):
         top_y = max(ax.get_position().y1 for ax in row_axes[idx])

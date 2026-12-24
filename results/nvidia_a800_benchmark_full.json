@@ -1,0 +1,109 @@
+{
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "lora_hotswap_ms": {
+    "r48_half_ms": 1.86,
+    "r48_both_ms": 3.73,
+    "r48_n_layers": 91,
+    "r64_half_ms": 2.08,
+    "r64_both_ms": 4.17,
+    "r64_n_layers": 91
+  },
+  "routes_3d_480p_33f": {
+    "h3->wan21_pixelrt": {
+      "ms": 2910.22,
+      "peak_gb": 10.36
+    },
+    "h3->wan21_pureio": {
+      "ms": 153.41,
+      "speedup_x": 18.97,
+      "peak_gb": 4.16
+    },
+    "h3->wan21_fullgraft": {
+      "ms": 1176.32,
+      "speedup_x": 2.47,
+      "peak_gb": 7.55
+    },
+    "h3->wan22_pixelrt": {
+      "ms": 2510.55,
+      "peak_gb": 8.82
+    },
+    "h3->wan22_fullgraft": {
+      "ms": 1487.76,
+      "speedup_x": 1.69,
+      "peak_gb": 7.61
+    },
+    "h3->hunyuan_pixelrt": {
+      "ms": 3448.64,
+      "peak_gb": 18.9
+    },
+    "h3->hunyuan_fullgraft": {
+      "ms": 1659.32,
+      "speedup_x": 2.08,
+      "peak_gb": 11.64
+    },
+    "ltx23->wan21_pixelrt": {
+      "ms": 1167.69,
+      "peak_gb": 5.04
+    },
+    "ltx23->wan21_fullgraft": {
+      "ms": 566.7,
+      "speedup_x": 2.06,
+      "peak_gb": 4.27
+    },
+    "wan21->ltx23_pixelrt": {
+      "ms": 1785.84,
+      "peak_gb": 6.04
+    },
+    "wan21->ltx23_fullgraft": {
+      "ms": 766.14,
+      "speedup_x": 2.33,
+      "peak_gb": 8.55
+    }
+  },
+  "routes_2d_1024": {
+    "flux->wan21_pixelrt": {
+      "ms": 193.35,
+      "peak_gb": 3.96
+    },
+    "flux->wan21_pureio": {
+      "ms": 29.25,
+      "speedup_x": 6.61,
+      "peak_gb": 1.63
+    },
+    "flux->wan21_fullgraft": {
+      "ms": 88.98,
+      "speedup_x": 2.17,
+      "peak_gb": 2.27
+    },
+    "flux->sdxl_pixelrt": {
+      "ms": 162.64,
+      "peak_gb": 3.69
+    },
+    "flux->sdxl_pureio": {
+      "ms": 57.05,
+      "speedup_x": 2.85,
+      "peak_gb": 1.63
+    },
+    "flux->sdxl_fullgraft": {
+      "ms": 217.87,
+      "speedup_x": 0.75,
+      "peak_gb": 2.73
+    },
+    "dcae32->flux_pixelrt": {
+      "ms": 196.74,
+      "peak_gb": 2.94
+    },
+    "dcae32->flux_pureio": {
+      "ms": 59.39,
+      "speedup_x": 3.31,
+      "peak_gb": 1.63
+    },
+    "dcae32->flux_fullgraft": {
+      "ms": 300.55,
+      "speedup_x": 0.65,
+      "peak_gb": 2.88
+    }
+  }
+}

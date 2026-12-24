@@ -1,0 +1,232 @@
+% unilatent_arxiv.sty — Flagship Modern Editorial Two-Column arXiv Preprint Style (Libertine + Biolinum, Scheme D Indigo)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{unilatent_arxiv}[2026/12/24 Flagship Modern Editorial Two-Column arXiv Preprint Style]
+
+% Math first (avoid \openbox conflict with newtxmath), then Luxury Editorial Typography
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{amsthm}
+\RequirePackage[tt=false, type1=true]{libertine}
+\RequirePackage[libertine]{newtxmath}
+\RequirePackage[scale=0.86]{zi4}
+\RequirePackage{microtype}
+\RequirePackage{fontawesome5}
+
+% Confident Tight Editorial Geometry (7.34 in textwidth, 3.55 in column; zero thick borders)
+\RequirePackage[
+  letterpaper,
+  left=0.58in,
+  right=0.58in,
+  top=0.62in,
+  bottom=0.64in,
+  columnsep=0.24in,
+  headheight=19pt,
+  headsep=8pt,
+  footskip=18pt
+]{geometry}
+
+% Core packages
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{array}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage[nobottomtitles*]{titlesec}
+\RequirePackage{caption}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[numbers, sort&compress]{natbib}
+\RequirePackage{hyperref}
+
+% Critical: tight bottomtitlespace prevents 2-inch column voids while still blocking 1-line orphan headings
+\renewcommand{\bottomtitlespace}{3.2\baselineskip}
+\emergencystretch=1.4em
+
+% Unified Scheme D Editorial Palette (Deep Academic Indigo & Slate)
+\definecolor{IndigoAccent}{HTML}{364980}
+\definecolor{IndigoDark}{HTML}{162033}
+\definecolor{IndigoSoft}{HTML}{F5F7FB}
+\definecolor{IndigoPill}{HTML}{E7EDF7}
+\definecolor{IndigoBorder}{HTML}{D6DFEE}
+\definecolor{RuleDark}{HTML}{1A202C}
+\definecolor{RuleMid}{HTML}{475569}
+\definecolor{CmidColor}{HTML}{94A3B8}
+\definecolor{RuleLight}{HTML}{CBD5E1}
+\definecolor{HeaderBg}{HTML}{F1F3F8}
+\definecolor{OursBg}{HTML}{EAEFF8}
+\definecolor{RefGray}{HTML}{5E6878}
+\definecolor{CiteColor}{HTML}{2B4C7E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CiteColor,
+  citecolor=CiteColor,
+  urlcolor=IndigoAccent,
+  pdfborder={0 0 0}
+}
+
+% Crisp Biolinum Sans Captions
+\captionsetup{
+  font=footnotesize,
+  labelfont={sf,bf,color=IndigoDark},
+  labelsep=period,
+  skip=3pt
+}
+\captionsetup[table]{position=top, skip=3pt}
+
+% Running Header & Footer (Pages 2+)
+\newcommand{\@runningtitle}{}
+\newcommand{\runningtitle}[1]{\gdef\@runningtitle{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{IndigoBorder}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\sffamily\color{RuleMid}\@runningtitle}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{IndigoAccent}PREPRINT}
+\fancyfoot[C]{\footnotesize\sffamily\color{RuleMid}\thepage}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\sffamily\color{RuleMid}\thepage}
+}
+
+% Crisp Sans-Serif Editorial Section Headings
+\titleformat{\section}
+  {\fontsize{10.8}{12.5}\selectfont\sffamily\bfseries\color{IndigoDark}}
+  {\textcolor{IndigoAccent}{\thesection.}}{0.45em}{}
+\titlespacing*{\section}{0pt}{7.5pt plus 1.5pt minus 1.2pt}{2.8pt plus 0.6pt minus 0.4pt}
+
+\titleformat{\subsection}
+  {\fontsize{9.6}{11.2}\selectfont\sffamily\bfseries\color{IndigoDark}}
+  {\textcolor{IndigoAccent}{\thesubsection.}}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{5.8pt plus 1.2pt minus 0.8pt}{2pt plus 0.4pt minus 0.3pt}
+
+\renewcommand{\paragraph}[1]{\par\addvspace{3.4pt plus 0.8pt minus 0.4pt}\noindent{\sffamily\bfseries\color{IndigoDark}#1}\hspace{0.48em}\ignorespaces}
+
+% Compact lists
+\setlist{nosep, leftmargin=1.2em, topsep=1.8pt, itemsep=1.0pt}
+
+% Ultra-Compact Sleek Header Banner Macro (Page 1 top — tight vertical footprint, zero wasted air)
+\newcommand{\arxivheaderbanner}[4]{%
+  % #1 = Title, #2 = Authors + Affiliation line, #3 = Email + Metadata line, #4 = GitHub URL
+  \thispagestyle{firstpage}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=IndigoSoft,
+    colframe=IndigoBorder,
+    boxrule=0.5pt,
+    borderline north={2pt}{0pt}{IndigoAccent},
+    arc=2pt,
+    left=8pt,
+    right=8pt,
+    top=4.5pt,
+    bottom=4.5pt,
+    before skip=0pt,
+    after skip=4.5pt
+  ]%
+    \centering
+    {\fontsize{12.8}{14.8}\selectfont\sffamily\bfseries\color{IndigoDark}#1\par}%
+    \vspace{2.8pt}%
+    {\small\sffamily\color{RuleDark}#2\par}%
+    \vspace{1.8pt}%
+    {\footnotesize\sffamily\color{RuleMid}#3\quad$\cdot$\quad\textcolor{IndigoAccent}{\faGithub\hspace{0.3em}\href{#4}{\ttfamily\color{IndigoAccent}#4}}\par}%
+  \end{tcolorbox}%
+}
+
+% Compact Full-Width Abstract Strip Macro (placed inside \twocolumn[...] right under Teaser)
+\newcommand{\arxivabstractstrip}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=IndigoSoft,
+    colframe=IndigoAccent,
+    boxrule=0pt,
+    leftrule=2.0pt,
+    arc=1.5pt,
+    left=7pt,
+    right=7pt,
+    top=3.5pt,
+    bottom=3.8pt,
+    before skip=4pt,
+    after skip=6pt
+  ]%
+    {\footnotesize\sffamily\bfseries\color{IndigoAccent}ABSTRACT}\hspace{0.55em}%
+    {\small\color{RuleDark}#1}%
+  \end{tcolorbox}%
+}
+
+% Sleek Breakable Proposition Callout
+\newtheoremstyle{arxivprop}{0pt}{0pt}{\itshape}{}{\sffamily\bfseries\color{IndigoAccent}}{.}{0.45em}{}
+\theoremstyle{arxivprop}
+\newtheorem{proposition}{Proposition}
+
+\tcolorboxenvironment{proposition}{
+  enhanced,
+  breakable,
+  colback=IndigoSoft,
+  colframe=IndigoAccent,
+  boxrule=0pt,
+  leftrule=1.8pt,
+  arc=1pt,
+  left=5pt,
+  right=4.5pt,
+  top=2.8pt,
+  bottom=2.8pt,
+  before skip=4pt,
+  after skip=4pt
+}
+
+% Table Helpers (unified Scheme D styling)
+\newcommand{\tref}[1]{\textcolor{RefGray}{#1}}
+\newcommand{\second}[1]{\uline{#1}}
+\renewcommand{\ULdepth}{1.35pt}
+\renewcommand{\ULthickness}{0.45pt}
+\newcommand{\toptoprule}{\arrayrulecolor{RuleDark}\toprule[0.9pt]}
+\newcommand{\headmidrule}{\arrayrulecolor{RuleMid}\midrule[0.55pt]\arrayrulecolor{RuleDark}}
+\newcommand{\softmid}{\arrayrulecolor{RuleLight}\midrule[0.35pt]\arrayrulecolor{RuleDark}}
+\newcommand{\botbottomrule}{\arrayrulecolor{RuleDark}\bottomrule[0.9pt]\arrayrulecolor{black}}
+\newcommand{\cgrule}[1]{\arrayrulecolor{CmidColor}\cmidrule(lr){#1}\arrayrulecolor{RuleDark}}
+\newcommand{\shdr}{\rule{0pt}{2.1ex}\rule[-0.7ex]{0pt}{0pt}}
+\newcommand{\thdr}[2]{%
+  \begin{tabular}[c]{@{}c@{}}%
+    \rule{0pt}{2.0ex}\textbf{#1}\\[0.08ex]%
+    \textbf{#2}\rule[-0.7ex]{0pt}{0pt}%
+  \end{tabular}%
+}
+
+\setlength{\aboverulesep}{0.7pt}
+\setlength{\belowrulesep}{0.7pt}
+\setlength{\extrarowheight}{0.05pt}
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{3.6pt}
+
+% High-density float packing (eliminate giant whitespace voids under figures & tables)
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dblfloatpagefraction}{0.82}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{8}
+\setcounter{dbltopnumber}{4}
+\setlength{\dblfloatsep}{4pt plus 0.8pt minus 0.8pt}
+\setlength{\dbltextfloatsep}{5.5pt plus 1pt minus 0.8pt}
+\setlength{\textfloatsep}{5.5pt plus 1pt minus 0.8pt}
+\setlength{\intextsep}{4.5pt plus 1pt minus 0.8pt}
+\setlength{\bibsep}{0.9pt plus 0.3pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 2pt minus 1pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{7pt plus 2pt minus 1pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\flushbottom
