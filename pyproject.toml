@@ -9,7 +9,7 @@ description = "UniLatent: Scalable Latent Alignment Across Heterogeneous Image a
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "Zihao He", email = "hzh@sjtu.edu.cn"},
+    {name = "Zihao He", email = "hzh813009547@gmail.com"},
     {name = "Songhua Liu", email = "liusonghua@sjtu.edu.cn"},
 ]
 requires-python = ">=3.10"
@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [project.urls]
+Paper = "https://arxiv.org/abs/2612.40750"
 Homepage = "https://github.com/RedRoman/unilatent"
 Repository = "https://github.com/RedRoman/unilatent"
 

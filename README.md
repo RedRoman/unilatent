@@ -6,9 +6,10 @@
 
 School of Artificial Intelligence, Shanghai Jiao Tong University
 <br>
-<code>{hzh, liusonghua}@sjtu.edu.cn</code> &nbsp;·&nbsp; <sup>†</sup>Corresponding author
+<code>hzh813009547@gmail.com</code>, <code>liusonghua@sjtu.edu.cn</code> &nbsp;·&nbsp; <sup>†</sup>Corresponding author
 
-[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-b31b1b.svg)](paper_arxiv/main.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.40750-b31b1b.svg)](https://arxiv.org/abs/2612.40750)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-8b1e3f.svg)](paper_arxiv/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-364980.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776ab.svg)](pyproject.toml)
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2+-ee4c2c.svg)](pyproject.toml)
@@ -114,7 +115,7 @@ If you find UniLatent useful in your research, please cite:
 @article{he2026unilatent,
   title={UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs},
   author={He, Zihao and Liu, Songhua},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2612.40750},
   year={2026}
 }
 ```
