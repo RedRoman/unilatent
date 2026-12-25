@@ -25,6 +25,7 @@ dependencies = [
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2612.40750"
+Weights = "https://huggingface.co/RedRoman/UniLatent"
 Homepage = "https://github.com/RedRoman/unilatent"
 Repository = "https://github.com/RedRoman/unilatent"
 

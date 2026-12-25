@@ -9,6 +9,7 @@ School of Artificial Intelligence, Shanghai Jiao Tong University
 <code>hzh813009547@gmail.com</code>, <code>liusonghua@sjtu.edu.cn</code> &nbsp;·&nbsp; <sup>†</sup>Corresponding author
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.40750-b31b1b.svg)](https://arxiv.org/abs/2612.40750)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Weights-ffd21e.svg)](https://huggingface.co/RedRoman/UniLatent)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-8b1e3f.svg)](paper_arxiv/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-364980.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776ab.svg)](pyproject.toml)
@@ -83,6 +84,29 @@ unilatent/
 ├── pyproject.toml          # Package configuration
 └── LICENSE                 # MIT License
 ```
+
+---
+
+## Pretrained Weights
+
+Official weights (frozen `53.98M` spatiotemporal substrate, anchor `Wan 2.1` state, all 12 per-VAE adapters/DW-LoRAs, and 27 temporal support profiles; `2.58 GiB` total, pure EMA checkpoints with SHA-256 verification) are hosted on Hugging Face: **[`RedRoman/UniLatent`](https://huggingface.co/RedRoman/UniLatent)**.
+
+```bash
+pip install -U huggingface_hub
+hf download RedRoman/UniLatent --local-dir ./unilatent_weights
+```
+
+To download only the shared substrate and selected VAE adapters:
+
+```bash
+hf download RedRoman/UniLatent \
+  --include "substrate/*" "support_profiles/*" \
+            "adapters/adapter_fm_minimax_h3_ema.pt" \
+            "adapters/adapter_fm_wan22_ema.pt" \
+  --local-dir ./unilatent_weights
+```
+
+*(Only UniLatent's own substrate, adapter/LoRA weights, and support profiles are distributed; upstream base VAEs should be obtained from their official releases.)*
 
 ---
 
