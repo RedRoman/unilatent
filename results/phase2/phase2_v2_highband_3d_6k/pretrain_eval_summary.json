@@ -1,0 +1,214 @@
+{
+  "steps": 6000,
+  "video_only": true,
+  "train_min": 66.68,
+  "ms_per_step": 666.0,
+  "backbone_params_m": 63.72,
+  "plugin_params": {
+    "wan21": {
+      "interface_m": 0.986,
+      "endpoint_m": 0.985,
+      "total_m": 1.971
+    },
+    "wan22": {
+      "interface_m": 1.763,
+      "endpoint_m": 1.762,
+      "total_m": 3.525
+    },
+    "cogvideox": {
+      "interface_m": 0.986,
+      "endpoint_m": 0.985,
+      "total_m": 1.971
+    },
+    "sd21": {
+      "interface_m": 0.998,
+      "endpoint_m": 0.998,
+      "total_m": 1.996
+    }
+  },
+  "ood_hr_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 23.798,
+      "ssim": 0.8346,
+      "tpsnr": 36.566,
+      "lpips": 0.3059
+    },
+    "wan21->wan22": {
+      "vs_oracle": {
+        "psnr": 25.252,
+        "ssim": 0.836,
+        "tpsnr": 34.774,
+        "lpips": 0.2422
+      },
+      "vs_gt": {
+        "psnr": 25.209,
+        "ssim": 0.8317,
+        "tpsnr": 34.751,
+        "lpips": 0.2414
+      }
+    },
+    "cogvideox->wan22": {
+      "vs_oracle": {
+        "psnr": 25.418,
+        "ssim": 0.8388,
+        "tpsnr": 34.769,
+        "lpips": 0.2449
+      },
+      "vs_gt": {
+        "psnr": 25.373,
+        "ssim": 0.8347,
+        "tpsnr": 34.75,
+        "lpips": 0.2434
+      }
+    },
+    "sd21->wan22": {
+      "vs_oracle": {
+        "psnr": 24.415,
+        "ssim": 0.8222,
+        "tpsnr": 34.614,
+        "lpips": 0.2663
+      },
+      "vs_gt": {
+        "psnr": 24.377,
+        "ssim": 0.817,
+        "tpsnr": 34.578,
+        "lpips": 0.2656
+      }
+    },
+    "wan22->wan21": {
+      "vs_oracle": {
+        "psnr": 25.666,
+        "ssim": 0.8563,
+        "tpsnr": 34.09,
+        "lpips": 0.2226
+      },
+      "vs_gt": {
+        "psnr": 25.56,
+        "ssim": 0.8456,
+        "tpsnr": 34.05,
+        "lpips": 0.2189
+      }
+    },
+    "cogvideox->wan21": {
+      "vs_oracle": {
+        "psnr": 27.303,
+        "ssim": 0.8828,
+        "tpsnr": 34.913,
+        "lpips": 0.1625
+      },
+      "vs_gt": {
+        "psnr": 27.238,
+        "ssim": 0.8746,
+        "tpsnr": 34.858,
+        "lpips": 0.159
+      }
+    },
+    "sd21->wan21": {
+      "vs_oracle": {
+        "psnr": 25.554,
+        "ssim": 0.853,
+        "tpsnr": 34.283,
+        "lpips": 0.2237
+      },
+      "vs_gt": {
+        "psnr": 25.44,
+        "ssim": 0.8458,
+        "tpsnr": 34.227,
+        "lpips": 0.2201
+      }
+    },
+    "wan21->cogvideox": {
+      "vs_oracle": {
+        "psnr": 28.114,
+        "ssim": 0.8985,
+        "tpsnr": 36.938,
+        "lpips": 0.1581
+      },
+      "vs_gt": {
+        "psnr": 28.025,
+        "ssim": 0.8869,
+        "tpsnr": 36.728,
+        "lpips": 0.1584
+      }
+    },
+    "wan21->sd21": {
+      "vs_oracle": {
+        "psnr": 26.767,
+        "ssim": 0.8853,
+        "tpsnr": 34.715,
+        "lpips": 0.1911
+      },
+      "vs_gt": {
+        "psnr": 26.625,
+        "ssim": 0.8767,
+        "tpsnr": 34.86,
+        "lpips": 0.1999
+      }
+    }
+  },
+  "ood_long_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 23.766,
+      "ssim": 0.7183,
+      "tpsnr": 32.799,
+      "lpips": 0.4444
+    },
+    "wan21->wan22": {
+      "vs_oracle": {
+        "psnr": 21.855,
+        "ssim": 0.6771,
+        "tpsnr": 30.9,
+        "lpips": 0.3537
+      },
+      "vs_gt": {
+        "psnr": 21.756,
+        "ssim": 0.6704,
+        "tpsnr": 30.71,
+        "lpips": 0.3519
+      }
+    },
+    "wan22->wan21": {
+      "vs_oracle": {
+        "psnr": 22.356,
+        "ssim": 0.692,
+        "tpsnr": 30.403,
+        "lpips": 0.3398
+      },
+      "vs_gt": {
+        "psnr": 22.174,
+        "ssim": 0.6728,
+        "tpsnr": 30.08,
+        "lpips": 0.3319
+      }
+    },
+    "cogvideox->wan21": {
+      "vs_oracle": {
+        "psnr": 24.083,
+        "ssim": 0.7467,
+        "tpsnr": 31.496,
+        "lpips": 0.2308
+      },
+      "vs_gt": {
+        "psnr": 23.848,
+        "ssim": 0.7272,
+        "tpsnr": 31.124,
+        "lpips": 0.2245
+      }
+    },
+    "sd21->wan21": {
+      "vs_oracle": {
+        "psnr": 22.947,
+        "ssim": 0.7161,
+        "tpsnr": 30.942,
+        "lpips": 0.2809
+      },
+      "vs_gt": {
+        "psnr": 22.72,
+        "ssim": 0.6958,
+        "tpsnr": 30.583,
+        "lpips": 0.2776
+      }
+    }
+  },
+  "ood_1024_2d": {}
+}

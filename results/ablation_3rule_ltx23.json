@@ -1,0 +1,33 @@
+{
+  "protocol": "Strict 3-Rule Zero-Custom Default on unseen 32x LTX-2.3 -> Wan 2.1 (r=64, 4x-t2 graft, uniform lr=2e-4, 1.8k+0.8k steps, self-cycle p=0.30/s=0.04, ZERO ltx_wide / anti-grid / VGG-LP / custom boosts)",
+  "steps": 2600,
+  "train_min": 99.9,
+  "hr_480p_12clip": {
+    "psnr": 31.94,
+    "ssim": 0.917,
+    "tpsnr": 40.52,
+    "lpips_alex": 0.0743,
+    "lpips_vgg": 0.1591
+  },
+  "long_65f_12clip": {
+    "psnr": 28.16,
+    "ssim": 0.804,
+    "tpsnr": 35.99,
+    "lpips_alex": 0.1168,
+    "lpips_vgg": 0.1995
+  },
+  "insave4_480p": {
+    "psnr": 28.09,
+    "ssim": 0.8527,
+    "tpsnr": 35.1,
+    "lpips_alex": 0.135,
+    "lpips_vgg": 0.2377
+  },
+  "full_recipe_ref": {
+    "hr_480p_psnr": 33.06,
+    "hr_480p_lpips_alex": 0.0551,
+    "hr_480p_lpips_vgg": 0.1164,
+    "long_65f_psnr": 29.04,
+    "insave4_psnr": 29.19
+  }
+}

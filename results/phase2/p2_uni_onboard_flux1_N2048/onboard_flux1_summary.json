@@ -1,0 +1,114 @@
+{
+  "new_vae": "flux1",
+  "num_samples": 2048,
+  "steps": 2500,
+  "train_min": 8.52,
+  "plugin_params": {
+    "interface_m": 0.985,
+    "endpoint_m": 0.984,
+    "total_m": 1.969
+  },
+  "ood_1024_2d": {
+    "pixel_anchor_2d_ceiling": {
+      "psnr": 33.221,
+      "ssim": 0.9346,
+      "lpips": 0.1085
+    },
+    "flux1->sd21": {
+      "vs_oracle": {
+        "psnr": 32.253,
+        "ssim": 0.9293,
+        "lpips": 0.1059
+      },
+      "vs_gt": {
+        "psnr": 31.927,
+        "ssim": 0.9312,
+        "lpips": 0.1113
+      }
+    },
+    "sd21->flux1": {
+      "vs_oracle": {
+        "psnr": 31.634,
+        "ssim": 0.9155,
+        "lpips": 0.1261
+      },
+      "vs_gt": {
+        "psnr": 31.287,
+        "ssim": 0.9086,
+        "lpips": 0.1295
+      }
+    },
+    "sdxl->flux1": {
+      "vs_oracle": {
+        "psnr": 31.153,
+        "ssim": 0.915,
+        "lpips": 0.1499
+      },
+      "vs_gt": {
+        "psnr": 30.202,
+        "ssim": 0.9082,
+        "lpips": 0.1543
+      }
+    },
+    "wan22->flux1": {
+      "vs_oracle": {
+        "psnr": 31.937,
+        "ssim": 0.9281,
+        "lpips": 0.1152
+      },
+      "vs_gt": {
+        "psnr": 30.865,
+        "ssim": 0.9197,
+        "lpips": 0.1198
+      }
+    },
+    "dcae32->flux1": {
+      "vs_oracle": {
+        "psnr": 27.987,
+        "ssim": 0.8758,
+        "lpips": 0.2233
+      },
+      "vs_gt": {
+        "psnr": 27.309,
+        "ssim": 0.8695,
+        "lpips": 0.2291
+      }
+    },
+    "flux1->sdxl": {
+      "vs_oracle": {
+        "psnr": 30.538,
+        "ssim": 0.9028,
+        "lpips": 0.1982
+      },
+      "vs_gt": {
+        "psnr": 30.297,
+        "ssim": 0.8922,
+        "lpips": 0.2032
+      }
+    },
+    "flux1->wan22": {
+      "vs_oracle": {
+        "psnr": 31.948,
+        "ssim": 0.9205,
+        "lpips": 0.1125
+      },
+      "vs_gt": {
+        "psnr": 31.883,
+        "ssim": 0.9127,
+        "lpips": 0.1105
+      }
+    },
+    "flux1->dcae32": {
+      "vs_oracle": {
+        "psnr": 27.966,
+        "ssim": 0.8797,
+        "lpips": 0.1309
+      },
+      "vs_gt": {
+        "psnr": 27.914,
+        "ssim": 0.8764,
+        "lpips": 0.1319
+      }
+    }
+  }
+}

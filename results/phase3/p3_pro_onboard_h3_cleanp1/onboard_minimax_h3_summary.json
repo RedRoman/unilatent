@@ -1,0 +1,196 @@
+{
+  "new_vae": "minimax_h3",
+  "num_samples": 1024,
+  "num_hr_samples": 0,
+  "steps": 2500,
+  "train_min": 16.46,
+  "plugin_params": {
+    "interface_m": 2.273,
+    "endpoint_m": 2.272,
+    "total_m": 4.545
+  },
+  "ood_hr_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 28.518,
+      "ssim": 0.8611,
+      "tpsnr": 36.347,
+      "lpips": 0.1645
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 24.589,
+        "ssim": 0.8213,
+        "tpsnr": 34.879,
+        "lpips": 0.2573
+      },
+      "vs_gt": {
+        "psnr": 24.444,
+        "ssim": 0.804,
+        "tpsnr": 34.98,
+        "lpips": 0.257
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 24.017,
+        "ssim": 0.8034,
+        "tpsnr": 35.086,
+        "lpips": 0.2812
+      },
+      "vs_gt": {
+        "psnr": 23.976,
+        "ssim": 0.7992,
+        "tpsnr": 35.118,
+        "lpips": 0.2829
+      }
+    },
+    "minimax_h3->cogvideox": {
+      "vs_oracle": {
+        "psnr": 24.718,
+        "ssim": 0.8213,
+        "tpsnr": 35.495,
+        "lpips": 0.2772
+      },
+      "vs_gt": {
+        "psnr": 24.282,
+        "ssim": 0.8059,
+        "tpsnr": 35.419,
+        "lpips": 0.2794
+      }
+    },
+    "minimax_h3->sd21": {
+      "vs_oracle": {
+        "psnr": 24.504,
+        "ssim": 0.8082,
+        "tpsnr": 34.049,
+        "lpips": 0.2754
+      },
+      "vs_gt": {
+        "psnr": 24.371,
+        "ssim": 0.8017,
+        "tpsnr": 34.194,
+        "lpips": 0.2841
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.634,
+        "ssim": 0.8105,
+        "tpsnr": 33.792,
+        "lpips": 0.2558
+      },
+      "vs_gt": {
+        "psnr": 23.207,
+        "ssim": 0.7805,
+        "tpsnr": 33.668,
+        "lpips": 0.2826
+      }
+    },
+    "wan22->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.491,
+        "ssim": 0.8099,
+        "tpsnr": 33.693,
+        "lpips": 0.2649
+      },
+      "vs_gt": {
+        "psnr": 23.03,
+        "ssim": 0.7817,
+        "tpsnr": 33.579,
+        "lpips": 0.2932
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.276,
+        "ssim": 0.8015,
+        "tpsnr": 33.654,
+        "lpips": 0.2763
+      },
+      "vs_gt": {
+        "psnr": 22.843,
+        "ssim": 0.7737,
+        "tpsnr": 33.55,
+        "lpips": 0.302
+      }
+    },
+    "sd21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 23.499,
+        "ssim": 0.8137,
+        "tpsnr": 33.77,
+        "lpips": 0.2642
+      },
+      "vs_gt": {
+        "psnr": 23.046,
+        "ssim": 0.7831,
+        "tpsnr": 33.643,
+        "lpips": 0.2935
+      }
+    }
+  },
+  "ood_long_3d": {
+    "pixel_anchor_ceiling": {
+      "psnr": 25.373,
+      "ssim": 0.7484,
+      "tpsnr": 32.534,
+      "lpips": 0.253
+    },
+    "minimax_h3->wan21": {
+      "vs_oracle": {
+        "psnr": 21.881,
+        "ssim": 0.6857,
+        "tpsnr": 30.817,
+        "lpips": 0.3536
+      },
+      "vs_gt": {
+        "psnr": 21.68,
+        "ssim": 0.6621,
+        "tpsnr": 30.464,
+        "lpips": 0.3624
+      }
+    },
+    "wan21->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.665,
+        "ssim": 0.6122,
+        "tpsnr": 30.004,
+        "lpips": 0.3191
+      },
+      "vs_gt": {
+        "psnr": 20.195,
+        "ssim": 0.5817,
+        "tpsnr": 29.556,
+        "lpips": 0.3373
+      }
+    },
+    "cogvideox->minimax_h3": {
+      "vs_oracle": {
+        "psnr": 20.63,
+        "ssim": 0.6081,
+        "tpsnr": 30.064,
+        "lpips": 0.3281
+      },
+      "vs_gt": {
+        "psnr": 20.145,
+        "ssim": 0.5772,
+        "tpsnr": 29.595,
+        "lpips": 0.3462
+      }
+    },
+    "minimax_h3->wan22": {
+      "vs_oracle": {
+        "psnr": 21.672,
+        "ssim": 0.6668,
+        "tpsnr": 30.9,
+        "lpips": 0.3906
+      },
+      "vs_gt": {
+        "psnr": 21.555,
+        "ssim": 0.6561,
+        "tpsnr": 30.707,
+        "lpips": 0.3992
+      }
+    }
+  }
+}

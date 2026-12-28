@@ -1,0 +1,134 @@
+{
+  "minimax_h3->wan21": {
+    "calib_steps": 500,
+    "calib_min": 1.51,
+    "tuned_params_m": 3.258,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 24.555,
+        "ssim": 0.8223,
+        "tpsnr": 33.809,
+        "lpips": 0.248
+      },
+      "vs_gt": {
+        "psnr": 24.409,
+        "ssim": 0.8053,
+        "tpsnr": 33.757,
+        "lpips": 0.2451
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 21.669,
+        "ssim": 0.6759,
+        "tpsnr": 30.06,
+        "lpips": 0.3431
+      },
+      "vs_gt": {
+        "psnr": 21.509,
+        "ssim": 0.6577,
+        "tpsnr": 29.775,
+        "lpips": 0.3349
+      }
+    }
+  },
+  "wan21->minimax_h3": {
+    "calib_steps": 500,
+    "calib_min": 1.57,
+    "tuned_params_m": 3.258,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 24.29,
+        "ssim": 0.8266,
+        "tpsnr": 33.912,
+        "lpips": 0.23
+      },
+      "vs_gt": {
+        "psnr": 23.856,
+        "ssim": 0.7964,
+        "tpsnr": 33.781,
+        "lpips": 0.259
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 20.826,
+        "ssim": 0.6346,
+        "tpsnr": 29.945,
+        "lpips": 0.3163
+      },
+      "vs_gt": {
+        "psnr": 20.328,
+        "ssim": 0.6028,
+        "tpsnr": 29.488,
+        "lpips": 0.3316
+      }
+    }
+  },
+  "ltx23->wan21": {
+    "calib_steps": 500,
+    "calib_min": 1.51,
+    "tuned_params_m": 4.164,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 22.681,
+        "ssim": 0.8076,
+        "tpsnr": 33.128,
+        "lpips": 0.3719
+      },
+      "vs_gt": {
+        "psnr": 22.613,
+        "ssim": 0.7952,
+        "tpsnr": 33.09,
+        "lpips": 0.3676
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 20.371,
+        "ssim": 0.6043,
+        "tpsnr": 30.073,
+        "lpips": 0.5064
+      },
+      "vs_gt": {
+        "psnr": 20.239,
+        "ssim": 0.5905,
+        "tpsnr": 29.762,
+        "lpips": 0.5002
+      }
+    }
+  },
+  "wan21->ltx23": {
+    "calib_steps": 500,
+    "calib_min": 1.55,
+    "tuned_params_m": 4.164,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 21.963,
+        "ssim": 0.7756,
+        "tpsnr": 31.876,
+        "lpips": 0.3925
+      },
+      "vs_gt": {
+        "psnr": 21.945,
+        "ssim": 0.7699,
+        "tpsnr": 31.796,
+        "lpips": 0.3871
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 19.761,
+        "ssim": 0.5941,
+        "tpsnr": 28.217,
+        "lpips": 0.6197
+      },
+      "vs_gt": {
+        "psnr": 19.661,
+        "ssim": 0.5769,
+        "tpsnr": 27.981,
+        "lpips": 0.6374
+      }
+    }
+  }
+}

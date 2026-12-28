@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unilatent"
+version = "1.0.0"
+description = "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Zihao He", email = "hzh813009547@gmail.com"},
+    {name = "Songhua Liu", email = "liusonghua@sjtu.edu.cn"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "scipy",
+    "einops",
+    "diffusers>=0.34",
+    "lpips",
+    "Pillow",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.40750"
+Weights = "https://huggingface.co/RedRoman/UniLatent"
+Homepage = "https://github.com/RedRoman/unilatent"
+Repository = "https://github.com/RedRoman/unilatent"
+
+[tool.setuptools.packages.find]
+where = ["src"]

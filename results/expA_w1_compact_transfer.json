@@ -1,0 +1,596 @@
+{
+  "a2_hunyuan_n50_pureio": {
+    "w0_r16": {
+      "ckpt": "expA_hunyuan_n50_w0_r16.pt",
+      "vae": "hunyuan",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": false,
+      "cold_start_full": false,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 7.427,
+      "steps": 800,
+      "train_min": 27.94,
+      "enc_r2": 0.94732,
+      "dec_r2": 0.97475,
+      "flow_mag": 0.1043,
+      "hunyuan_to_wan21": {
+        "psnr_gt": 28.62,
+        "psnr_ora": 28.8,
+        "ssim": 0.8912,
+        "tpsnr": 35.68,
+        "lpips_alex": 0.1241,
+        "lpips_vgg": 0.1896
+      },
+      "wan21_to_hunyuan": {
+        "psnr_gt": 28.91,
+        "psnr_ora": 29.05,
+        "ssim": 0.9138,
+        "tpsnr": 36.74,
+        "lpips_alex": 0.1071,
+        "lpips_vgg": 0.1768
+      }
+    },
+    "wrand_r16": {
+      "ckpt": "expA_hunyuan_n50_wrand_r16.pt",
+      "vae": "hunyuan",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": true,
+      "cold_start_full": false,
+      "random_frozen_lora": true,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 7.427,
+      "steps": 800,
+      "train_min": 28.43,
+      "enc_r2": 0.94966,
+      "dec_r2": 0.97369,
+      "flow_mag": 0.1228,
+      "hunyuan_to_wan21": {
+        "psnr_gt": 28.88,
+        "psnr_ora": 29.06,
+        "ssim": 0.8991,
+        "tpsnr": 35.96,
+        "lpips_alex": 0.1097,
+        "lpips_vgg": 0.1778
+      },
+      "wan21_to_hunyuan": {
+        "psnr_gt": 28.82,
+        "psnr_ora": 28.96,
+        "ssim": 0.9118,
+        "tpsnr": 36.81,
+        "lpips_alex": 0.1149,
+        "lpips_vgg": 0.182
+      }
+    },
+    "small_scratch_16m": {
+      "ckpt": "expA_hunyuan_n50_smallscratch.pt",
+      "vae": "hunyuan",
+      "base_dim": 128,
+      "mid_dim": 224,
+      "sub_dim": 64,
+      "lora_rank_eff": 0,
+      "cold_start": true,
+      "cold_start_full": true,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 16.189,
+      "io_both_M": 6.966,
+      "steps": 800,
+      "train_min": 25.1,
+      "enc_r2": 0.95282,
+      "dec_r2": 0.97347,
+      "flow_mag": 0.0979,
+      "hunyuan_to_wan21": {
+        "psnr_gt": 28.97,
+        "psnr_ora": 29.11,
+        "ssim": 0.9039,
+        "tpsnr": 35.93,
+        "lpips_alex": 0.1076,
+        "lpips_vgg": 0.1743
+      },
+      "wan21_to_hunyuan": {
+        "psnr_gt": 28.86,
+        "psnr_ora": 29.01,
+        "ssim": 0.9138,
+        "tpsnr": 36.88,
+        "lpips_alex": 0.1096,
+        "lpips_vgg": 0.1781
+      }
+    }
+  },
+  "a1_flux1_n50_pureio": {
+    "w0_r16": {
+      "ckpt": "expA_flux1_n50_w0_r16.pt",
+      "vae": "flux1",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": false,
+      "cold_start_full": false,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 4.874,
+      "steps": 800,
+      "train_min": 22.59,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.90678,
+        "dec_r2": 0.82854,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.34,
+            "ssim": 0.7111,
+            "lpips": 0.1655,
+            "lpips_vgg": 0.2826
+          },
+          "vs_oracle": {
+            "psnr": 25.0,
+            "ssim": 0.7511,
+            "lpips": 0.1734,
+            "lpips_vgg": 0.2725
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 22.7,
+            "ssim": 0.6475,
+            "lpips": 0.244,
+            "lpips_vgg": 0.3845
+          },
+          "vs_oracle": {
+            "psnr": 22.92,
+            "ssim": 0.6506,
+            "lpips": 0.243,
+            "lpips_vgg": 0.3815
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.93276,
+        "dec_r2": 0.91341,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 30.29,
+            "ssim": 0.8995,
+            "lpips": 0.0739,
+            "lpips_vgg": 0.143
+          },
+          "vs_oracle": {
+            "psnr": 30.46,
+            "ssim": 0.9165,
+            "lpips": 0.0751,
+            "lpips_vgg": 0.1419
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 27.68,
+            "ssim": 0.8698,
+            "lpips": 0.1277,
+            "lpips_vgg": 0.216
+          },
+          "vs_oracle": {
+            "psnr": 28.18,
+            "ssim": 0.8774,
+            "lpips": 0.1275,
+            "lpips_vgg": 0.2144
+          }
+        }
+      }
+    },
+    "wrand_r16": {
+      "ckpt": "expA_flux1_n50_wrand_r16.pt",
+      "vae": "flux1",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": true,
+      "cold_start_full": false,
+      "random_frozen_lora": true,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 4.874,
+      "steps": 800,
+      "train_min": 22.09,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.91257,
+        "dec_r2": 0.82697,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.53,
+            "ssim": 0.7183,
+            "lpips": 0.1547,
+            "lpips_vgg": 0.2702
+          },
+          "vs_oracle": {
+            "psnr": 25.21,
+            "ssim": 0.7589,
+            "lpips": 0.1583,
+            "lpips_vgg": 0.2597
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 22.71,
+            "ssim": 0.6453,
+            "lpips": 0.2476,
+            "lpips_vgg": 0.3875
+          },
+          "vs_oracle": {
+            "psnr": 22.91,
+            "ssim": 0.6479,
+            "lpips": 0.2464,
+            "lpips_vgg": 0.3845
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.9367,
+        "dec_r2": 0.91005,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 31.4,
+            "ssim": 0.9074,
+            "lpips": 0.0692,
+            "lpips_vgg": 0.1329
+          },
+          "vs_oracle": {
+            "psnr": 31.53,
+            "ssim": 0.9144,
+            "lpips": 0.0697,
+            "lpips_vgg": 0.1313
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 28.0,
+            "ssim": 0.8703,
+            "lpips": 0.1357,
+            "lpips_vgg": 0.2179
+          },
+          "vs_oracle": {
+            "psnr": 28.38,
+            "ssim": 0.877,
+            "lpips": 0.1357,
+            "lpips_vgg": 0.2163
+          }
+        }
+      }
+    },
+    "small_scratch_16m": {
+      "ckpt": "expA_flux1_n50_smallscratch.pt",
+      "vae": "flux1",
+      "base_dim": 128,
+      "mid_dim": 224,
+      "sub_dim": 64,
+      "lora_rank_eff": 0,
+      "cold_start": true,
+      "cold_start_full": true,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 16.189,
+      "io_both_M": 4.413,
+      "steps": 800,
+      "train_min": 20.4,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.91175,
+        "dec_r2": 0.82377,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.52,
+            "ssim": 0.7175,
+            "lpips": 0.1541,
+            "lpips_vgg": 0.273
+          },
+          "vs_oracle": {
+            "psnr": 25.21,
+            "ssim": 0.7578,
+            "lpips": 0.1572,
+            "lpips_vgg": 0.2622
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 22.64,
+            "ssim": 0.6459,
+            "lpips": 0.2458,
+            "lpips_vgg": 0.3876
+          },
+          "vs_oracle": {
+            "psnr": 22.86,
+            "ssim": 0.6482,
+            "lpips": 0.2444,
+            "lpips_vgg": 0.3843
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.93544,
+        "dec_r2": 0.90966,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 31.05,
+            "ssim": 0.9061,
+            "lpips": 0.0689,
+            "lpips_vgg": 0.1331
+          },
+          "vs_oracle": {
+            "psnr": 31.04,
+            "ssim": 0.9186,
+            "lpips": 0.0695,
+            "lpips_vgg": 0.1316
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 27.52,
+            "ssim": 0.8756,
+            "lpips": 0.1321,
+            "lpips_vgg": 0.2217
+          },
+          "vs_oracle": {
+            "psnr": 27.79,
+            "ssim": 0.8818,
+            "lpips": 0.1325,
+            "lpips_vgg": 0.2203
+          }
+        }
+      }
+    }
+  },
+  "a3_flux1_full_pureio": {
+    "w0_r16": {
+      "ckpt": "expA_flux1_full_w0_r16.pt",
+      "vae": "flux1",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": false,
+      "cold_start_full": false,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 4.874,
+      "steps": 800,
+      "train_min": 23.99,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.90907,
+        "dec_r2": 0.83547,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.53,
+            "ssim": 0.7165,
+            "lpips": 0.1642,
+            "lpips_vgg": 0.2799
+          },
+          "vs_oracle": {
+            "psnr": 25.16,
+            "ssim": 0.7562,
+            "lpips": 0.1708,
+            "lpips_vgg": 0.27
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 23.0,
+            "ssim": 0.6505,
+            "lpips": 0.2402,
+            "lpips_vgg": 0.3774
+          },
+          "vs_oracle": {
+            "psnr": 23.29,
+            "ssim": 0.6569,
+            "lpips": 0.239,
+            "lpips_vgg": 0.3741
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.93081,
+        "dec_r2": 0.91257,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 30.71,
+            "ssim": 0.9056,
+            "lpips": 0.0746,
+            "lpips_vgg": 0.1418
+          },
+          "vs_oracle": {
+            "psnr": 30.67,
+            "ssim": 0.9179,
+            "lpips": 0.0758,
+            "lpips_vgg": 0.1401
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 28.98,
+            "ssim": 0.8643,
+            "lpips": 0.1223,
+            "lpips_vgg": 0.2106
+          },
+          "vs_oracle": {
+            "psnr": 29.52,
+            "ssim": 0.8728,
+            "lpips": 0.1224,
+            "lpips_vgg": 0.2091
+          }
+        }
+      }
+    },
+    "wrand_r16": {
+      "ckpt": "expA_flux1_full_wrand_r16.pt",
+      "vae": "flux1",
+      "base_dim": 256,
+      "mid_dim": 384,
+      "sub_dim": 112,
+      "lora_rank_eff": 16,
+      "cold_start": true,
+      "cold_start_full": false,
+      "random_frozen_lora": true,
+      "trainable_bb_both_M": 4.277,
+      "io_both_M": 4.874,
+      "steps": 800,
+      "train_min": 22.04,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.90947,
+        "dec_r2": 0.83119,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.72,
+            "ssim": 0.7247,
+            "lpips": 0.1566,
+            "lpips_vgg": 0.2664
+          },
+          "vs_oracle": {
+            "psnr": 25.4,
+            "ssim": 0.764,
+            "lpips": 0.1582,
+            "lpips_vgg": 0.256
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 23.01,
+            "ssim": 0.6485,
+            "lpips": 0.2472,
+            "lpips_vgg": 0.3805
+          },
+          "vs_oracle": {
+            "psnr": 23.29,
+            "ssim": 0.654,
+            "lpips": 0.2455,
+            "lpips_vgg": 0.3771
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.93386,
+        "dec_r2": 0.90676,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 31.23,
+            "ssim": 0.9068,
+            "lpips": 0.071,
+            "lpips_vgg": 0.1325
+          },
+          "vs_oracle": {
+            "psnr": 31.26,
+            "ssim": 0.9109,
+            "lpips": 0.0715,
+            "lpips_vgg": 0.1309
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 28.37,
+            "ssim": 0.8653,
+            "lpips": 0.1312,
+            "lpips_vgg": 0.2182
+          },
+          "vs_oracle": {
+            "psnr": 28.92,
+            "ssim": 0.8717,
+            "lpips": 0.1314,
+            "lpips_vgg": 0.2167
+          }
+        }
+      }
+    },
+    "small_scratch_16m": {
+      "ckpt": "expA_flux1_full_smallscratch.pt",
+      "vae": "flux1",
+      "base_dim": 128,
+      "mid_dim": 224,
+      "sub_dim": 64,
+      "lora_rank_eff": 0,
+      "cold_start": true,
+      "cold_start_full": true,
+      "random_frozen_lora": false,
+      "trainable_bb_both_M": 16.189,
+      "io_both_M": 4.413,
+      "steps": 800,
+      "train_min": 20.11,
+      "curated16_1024": {
+        "n_images": 16,
+        "enc_r2": 0.91032,
+        "dec_r2": 0.83148,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 24.69,
+            "ssim": 0.7214,
+            "lpips": 0.1564,
+            "lpips_vgg": 0.2701
+          },
+          "vs_oracle": {
+            "psnr": 25.38,
+            "ssim": 0.761,
+            "lpips": 0.1595,
+            "lpips_vgg": 0.2595
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 23.0,
+            "ssim": 0.6484,
+            "lpips": 0.2456,
+            "lpips_vgg": 0.3803
+          },
+          "vs_oracle": {
+            "psnr": 23.28,
+            "ssim": 0.6539,
+            "lpips": 0.2441,
+            "lpips_vgg": 0.3766
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "enc_r2": 0.93099,
+        "dec_r2": 0.90984,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 31.4,
+            "ssim": 0.9064,
+            "lpips": 0.0704,
+            "lpips_vgg": 0.1313
+          },
+          "vs_oracle": {
+            "psnr": 31.29,
+            "ssim": 0.9104,
+            "lpips": 0.0711,
+            "lpips_vgg": 0.13
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 28.87,
+            "ssim": 0.8634,
+            "lpips": 0.1298,
+            "lpips_vgg": 0.222
+          },
+          "vs_oracle": {
+            "psnr": 29.41,
+            "ssim": 0.8704,
+            "lpips": 0.1303,
+            "lpips_vgg": 0.2205
+          }
+        }
+      }
+    }
+  }
+}

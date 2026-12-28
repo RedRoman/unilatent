@@ -1,0 +1,218 @@
+[
+  {
+    "src": "ltx23",
+    "tgt": "wan21",
+    "n_use": 32,
+    "params_m": 15.95,
+    "steps": 1500,
+    "train_min": 3.55,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 19.54,
+        "ssim": 0.753,
+        "tpsnr": 32.607,
+        "lpips": 0.4507
+      },
+      "vs_gt": {
+        "psnr": 19.527,
+        "ssim": 0.7369,
+        "tpsnr": 32.578,
+        "lpips": 0.4463
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 17.193,
+        "ssim": 0.5318,
+        "tpsnr": 29.47,
+        "lpips": 0.5733
+      },
+      "vs_gt": {
+        "psnr": 17.12,
+        "ssim": 0.5181,
+        "tpsnr": 29.172,
+        "lpips": 0.5702
+      }
+    }
+  },
+  {
+    "src": "ltx23",
+    "tgt": "wan21",
+    "n_use": 128,
+    "params_m": 15.95,
+    "steps": 2000,
+    "train_min": 4.68,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 21.375,
+        "ssim": 0.77,
+        "tpsnr": 32.827,
+        "lpips": 0.4513
+      },
+      "vs_gt": {
+        "psnr": 21.277,
+        "ssim": 0.7518,
+        "tpsnr": 32.787,
+        "lpips": 0.4462
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 19.213,
+        "ssim": 0.5789,
+        "tpsnr": 29.742,
+        "lpips": 0.5672
+      },
+      "vs_gt": {
+        "psnr": 19.094,
+        "ssim": 0.564,
+        "tpsnr": 29.422,
+        "lpips": 0.5611
+      }
+    }
+  },
+  {
+    "src": "ltx23",
+    "tgt": "wan21",
+    "n_use": 1024,
+    "params_m": 15.95,
+    "steps": 2000,
+    "train_min": 4.7,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 21.587,
+        "ssim": 0.7908,
+        "tpsnr": 32.735,
+        "lpips": 0.4497
+      },
+      "vs_gt": {
+        "psnr": 21.499,
+        "ssim": 0.7749,
+        "tpsnr": 32.691,
+        "lpips": 0.4449
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 19.408,
+        "ssim": 0.5854,
+        "tpsnr": 29.743,
+        "lpips": 0.6094
+      },
+      "vs_gt": {
+        "psnr": 19.296,
+        "ssim": 0.5711,
+        "tpsnr": 29.428,
+        "lpips": 0.6029
+      }
+    }
+  },
+  {
+    "src": "wan21",
+    "tgt": "ltx23",
+    "n_use": 32,
+    "params_m": 15.95,
+    "steps": 1500,
+    "train_min": 3.8,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 18.455,
+        "ssim": 0.6992,
+        "tpsnr": 31.404,
+        "lpips": 0.5016
+      },
+      "vs_gt": {
+        "psnr": 18.446,
+        "ssim": 0.6954,
+        "tpsnr": 31.332,
+        "lpips": 0.4945
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 17.519,
+        "ssim": 0.5267,
+        "tpsnr": 28.569,
+        "lpips": 0.6514
+      },
+      "vs_gt": {
+        "psnr": 17.447,
+        "ssim": 0.5093,
+        "tpsnr": 28.342,
+        "lpips": 0.6597
+      }
+    }
+  },
+  {
+    "src": "wan21",
+    "tgt": "ltx23",
+    "n_use": 128,
+    "params_m": 15.95,
+    "steps": 2000,
+    "train_min": 5.09,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 21.159,
+        "ssim": 0.7672,
+        "tpsnr": 31.736,
+        "lpips": 0.434
+      },
+      "vs_gt": {
+        "psnr": 21.149,
+        "ssim": 0.7627,
+        "tpsnr": 31.658,
+        "lpips": 0.4253
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 19.223,
+        "ssim": 0.5807,
+        "tpsnr": 28.302,
+        "lpips": 0.6174
+      },
+      "vs_gt": {
+        "psnr": 19.127,
+        "ssim": 0.5611,
+        "tpsnr": 28.049,
+        "lpips": 0.6346
+      }
+    }
+  },
+  {
+    "src": "wan21",
+    "tgt": "ltx23",
+    "n_use": 1024,
+    "params_m": 15.95,
+    "steps": 2000,
+    "train_min": 5.13,
+    "ood_hr": {
+      "vs_oracle": {
+        "psnr": 21.229,
+        "ssim": 0.781,
+        "tpsnr": 31.53,
+        "lpips": 0.4164
+      },
+      "vs_gt": {
+        "psnr": 21.213,
+        "ssim": 0.7755,
+        "tpsnr": 31.448,
+        "lpips": 0.4099
+      }
+    },
+    "ood_long": {
+      "vs_oracle": {
+        "psnr": 19.668,
+        "ssim": 0.5836,
+        "tpsnr": 28.353,
+        "lpips": 0.6444
+      },
+      "vs_gt": {
+        "psnr": 19.588,
+        "ssim": 0.57,
+        "tpsnr": 28.146,
+        "lpips": 0.6605
+      }
+    }
+  }
+]

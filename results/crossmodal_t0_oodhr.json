@@ -1,0 +1,338 @@
+{
+  "3d_to_2d_t0_oodhr": {
+    "minimax_h3->flux1": {
+      "gt_psnr": 31.39,
+      "gt_ssim": 0.9375,
+      "gt_lpips": 0.0664,
+      "ora_psnr": 31.31,
+      "ora_lpips": 0.0661,
+      "non_anchor": true
+    },
+    "hunyuan->flux1": {
+      "gt_psnr": 32.64,
+      "gt_ssim": 0.957,
+      "gt_lpips": 0.0489,
+      "ora_psnr": 32.6,
+      "ora_lpips": 0.049,
+      "non_anchor": true
+    },
+    "ltx23->flux1": {
+      "gt_psnr": 31.13,
+      "gt_ssim": 0.9374,
+      "gt_lpips": 0.0658,
+      "ora_psnr": 31.16,
+      "ora_lpips": 0.0643,
+      "non_anchor": true
+    },
+    "wan22->flux1": {
+      "gt_psnr": 32.47,
+      "gt_ssim": 0.9525,
+      "gt_lpips": 0.0519,
+      "ora_psnr": 32.48,
+      "ora_lpips": 0.0519,
+      "non_anchor": true
+    },
+    "wan21->flux1": {
+      "gt_psnr": 33.38,
+      "gt_ssim": 0.9598,
+      "gt_lpips": 0.0461,
+      "ora_psnr": 33.27,
+      "ora_lpips": 0.0461,
+      "non_anchor": false
+    },
+    "minimax_h3->sdxl": {
+      "gt_psnr": 30.15,
+      "gt_ssim": 0.918,
+      "gt_lpips": 0.071,
+      "ora_psnr": 30.34,
+      "ora_lpips": 0.0648,
+      "non_anchor": true
+    },
+    "hunyuan->sdxl": {
+      "gt_psnr": 30.57,
+      "gt_ssim": 0.9307,
+      "gt_lpips": 0.059,
+      "ora_psnr": 30.86,
+      "ora_lpips": 0.0515,
+      "non_anchor": true
+    },
+    "ltx23->sdxl": {
+      "gt_psnr": 29.83,
+      "gt_ssim": 0.9237,
+      "gt_lpips": 0.0671,
+      "ora_psnr": 30.11,
+      "ora_lpips": 0.0609,
+      "non_anchor": true
+    },
+    "wan22->sdxl": {
+      "gt_psnr": 30.67,
+      "gt_ssim": 0.9296,
+      "gt_lpips": 0.0596,
+      "ora_psnr": 30.95,
+      "ora_lpips": 0.0524,
+      "non_anchor": true
+    },
+    "wan21->sdxl": {
+      "gt_psnr": 30.99,
+      "gt_ssim": 0.9313,
+      "gt_lpips": 0.057,
+      "ora_psnr": 31.29,
+      "ora_lpips": 0.0492,
+      "non_anchor": false
+    },
+    "minimax_h3->sd21": {
+      "gt_psnr": 32.09,
+      "gt_ssim": 0.9407,
+      "gt_lpips": 0.0477,
+      "ora_psnr": 32.62,
+      "ora_lpips": 0.0396,
+      "non_anchor": true
+    },
+    "hunyuan->sd21": {
+      "gt_psnr": 33.06,
+      "gt_ssim": 0.9523,
+      "gt_lpips": 0.0336,
+      "ora_psnr": 34.12,
+      "ora_lpips": 0.0239,
+      "non_anchor": true
+    },
+    "ltx23->sd21": {
+      "gt_psnr": 31.8,
+      "gt_ssim": 0.942,
+      "gt_lpips": 0.0507,
+      "ora_psnr": 32.15,
+      "ora_lpips": 0.0434,
+      "non_anchor": true
+    },
+    "wan22->sd21": {
+      "gt_psnr": 33.42,
+      "gt_ssim": 0.9514,
+      "gt_lpips": 0.0346,
+      "ora_psnr": 34.25,
+      "ora_lpips": 0.0253,
+      "non_anchor": true
+    },
+    "wan21->sd21": {
+      "gt_psnr": 33.85,
+      "gt_ssim": 0.9519,
+      "gt_lpips": 0.0316,
+      "ora_psnr": 35.14,
+      "ora_lpips": 0.0206,
+      "non_anchor": false
+    },
+    "minimax_h3->dcae32": {
+      "gt_psnr": 33.27,
+      "gt_ssim": 0.9283,
+      "gt_lpips": 0.0419,
+      "ora_psnr": 34.75,
+      "ora_lpips": 0.0311,
+      "non_anchor": true
+    },
+    "hunyuan->dcae32": {
+      "gt_psnr": 34.02,
+      "gt_ssim": 0.9365,
+      "gt_lpips": 0.0308,
+      "ora_psnr": 36.61,
+      "ora_lpips": 0.0153,
+      "non_anchor": true
+    },
+    "ltx23->dcae32": {
+      "gt_psnr": 32.36,
+      "gt_ssim": 0.9283,
+      "gt_lpips": 0.0494,
+      "ora_psnr": 33.23,
+      "ora_lpips": 0.0387,
+      "non_anchor": true
+    },
+    "wan22->dcae32": {
+      "gt_psnr": 34.49,
+      "gt_ssim": 0.9367,
+      "gt_lpips": 0.0307,
+      "ora_psnr": 37.03,
+      "ora_lpips": 0.0155,
+      "non_anchor": true
+    },
+    "wan21->dcae32": {
+      "gt_psnr": 35.29,
+      "gt_ssim": 0.9403,
+      "gt_lpips": 0.0284,
+      "ora_psnr": 39.03,
+      "ora_lpips": 0.011,
+      "non_anchor": false
+    }
+  },
+  "2d_to_3d_t0_oodhr": {
+    "flux1->minimax_h3": {
+      "gt_psnr": 29.7,
+      "gt_ssim": 0.8744,
+      "gt_lpips": 0.1215,
+      "ora_psnr": 30.83,
+      "ora_lpips": 0.1025,
+      "non_anchor": true
+    },
+    "sdxl->minimax_h3": {
+      "gt_psnr": 29.32,
+      "gt_ssim": 0.8639,
+      "gt_lpips": 0.125,
+      "ora_psnr": 30.49,
+      "ora_lpips": 0.1068,
+      "non_anchor": true
+    },
+    "sd21->minimax_h3": {
+      "gt_psnr": 29.7,
+      "gt_ssim": 0.8606,
+      "gt_lpips": 0.1264,
+      "ora_psnr": 30.64,
+      "ora_lpips": 0.1088,
+      "non_anchor": true
+    },
+    "dcae32->minimax_h3": {
+      "gt_psnr": 26.39,
+      "gt_ssim": 0.8324,
+      "gt_lpips": 0.1881,
+      "ora_psnr": 25.89,
+      "ora_lpips": 0.183,
+      "non_anchor": true
+    },
+    "flux1->hunyuan": {
+      "gt_psnr": 33.92,
+      "gt_ssim": 0.9678,
+      "gt_lpips": 0.0248,
+      "ora_psnr": 34.25,
+      "ora_lpips": 0.023,
+      "non_anchor": true
+    },
+    "sdxl->hunyuan": {
+      "gt_psnr": 32.44,
+      "gt_ssim": 0.9449,
+      "gt_lpips": 0.0412,
+      "ora_psnr": 32.67,
+      "ora_lpips": 0.0387,
+      "non_anchor": true
+    },
+    "sd21->hunyuan": {
+      "gt_psnr": 32.84,
+      "gt_ssim": 0.9392,
+      "gt_lpips": 0.0432,
+      "ora_psnr": 33.12,
+      "ora_lpips": 0.0405,
+      "non_anchor": true
+    },
+    "dcae32->hunyuan": {
+      "gt_psnr": 26.87,
+      "gt_ssim": 0.8819,
+      "gt_lpips": 0.1292,
+      "ora_psnr": 26.86,
+      "ora_lpips": 0.1269,
+      "non_anchor": true
+    },
+    "flux1->ltx23": {
+      "gt_psnr": 26.9,
+      "gt_ssim": 0.8608,
+      "gt_lpips": 0.2165,
+      "ora_psnr": 26.97,
+      "ora_lpips": 0.2141,
+      "non_anchor": true
+    },
+    "sdxl->ltx23": {
+      "gt_psnr": 26.64,
+      "gt_ssim": 0.8488,
+      "gt_lpips": 0.2173,
+      "ora_psnr": 26.69,
+      "ora_lpips": 0.2129,
+      "non_anchor": true
+    },
+    "sd21->ltx23": {
+      "gt_psnr": 26.68,
+      "gt_ssim": 0.8443,
+      "gt_lpips": 0.2161,
+      "ora_psnr": 26.74,
+      "ora_lpips": 0.2124,
+      "non_anchor": true
+    },
+    "dcae32->ltx23": {
+      "gt_psnr": 25.3,
+      "gt_ssim": 0.8478,
+      "gt_lpips": 0.1804,
+      "ora_psnr": 25.33,
+      "ora_lpips": 0.1843,
+      "non_anchor": true
+    },
+    "flux1->wan22": {
+      "gt_psnr": 37.38,
+      "gt_ssim": 0.9692,
+      "gt_lpips": 0.0153,
+      "ora_psnr": 38.26,
+      "ora_lpips": 0.0112,
+      "non_anchor": true
+    },
+    "sdxl->wan22": {
+      "gt_psnr": 35.31,
+      "gt_ssim": 0.9547,
+      "gt_lpips": 0.031,
+      "ora_psnr": 35.57,
+      "ora_lpips": 0.0268,
+      "non_anchor": true
+    },
+    "sd21->wan22": {
+      "gt_psnr": 34.85,
+      "gt_ssim": 0.9493,
+      "gt_lpips": 0.0332,
+      "ora_psnr": 35.11,
+      "ora_lpips": 0.029,
+      "non_anchor": true
+    },
+    "dcae32->wan22": {
+      "gt_psnr": 26.0,
+      "gt_ssim": 0.8706,
+      "gt_lpips": 0.1237,
+      "ora_psnr": 26.09,
+      "ora_lpips": 0.1205,
+      "non_anchor": true
+    },
+    "flux1->wan21": {
+      "gt_psnr": 38.73,
+      "gt_ssim": 0.971,
+      "gt_lpips": 0.012,
+      "ora_psnr": 40.3,
+      "ora_lpips": 0.0074,
+      "non_anchor": false
+    },
+    "sdxl->wan21": {
+      "gt_psnr": 35.41,
+      "gt_ssim": 0.9541,
+      "gt_lpips": 0.0312,
+      "ora_psnr": 35.99,
+      "ora_lpips": 0.0267,
+      "non_anchor": false
+    },
+    "sd21->wan21": {
+      "gt_psnr": 35.41,
+      "gt_ssim": 0.9508,
+      "gt_lpips": 0.0327,
+      "ora_psnr": 35.48,
+      "ora_lpips": 0.0286,
+      "non_anchor": false
+    },
+    "dcae32->wan21": {
+      "gt_psnr": 27.47,
+      "gt_ssim": 0.898,
+      "gt_lpips": 0.1159,
+      "ora_psnr": 27.36,
+      "ora_lpips": 0.1149,
+      "non_anchor": false
+    }
+  },
+  "summary": {
+    "n_3d_to_2d": 20,
+    "mean_3d_to_2d_gt_psnr": 32.34,
+    "mean_3d_to_2d_lpips": 0.0486,
+    "mean_3d_to_2d_non_anchor_gt_psnr": 32.09,
+    "mean_3d_to_2d_non_anchor_lpips": 0.0506,
+    "n_2d_to_3d": 20,
+    "mean_2d_to_3d_gt_psnr": 30.86,
+    "mean_2d_to_3d_lpips": 0.1012,
+    "mean_2d_to_3d_non_anchor_gt_psnr": 30.02,
+    "mean_2d_to_3d_non_anchor_lpips": 0.1146
+  }
+}

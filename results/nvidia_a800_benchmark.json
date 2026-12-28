@@ -1,0 +1,59 @@
+{
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "lora_hotswap_ms": {
+    "r48_half_ms": 1.89,
+    "r48_both_ms": 3.77,
+    "r48_n_layers": 91,
+    "r64_half_ms": 1.88,
+    "r64_both_ms": 3.76,
+    "r64_n_layers": 91
+  },
+  "routes_3d_480p_33f": {
+    "h3->wan21_pixelrt": {
+      "ms": 2902.07,
+      "peak_gb": 8.55
+    },
+    "h3->wan21_pureio": {
+      "ms": 153.41,
+      "speedup_x": 18.92,
+      "peak_gb": 4.16
+    },
+    "h3->wan21_fullgraft": {
+      "ms": 1149.83,
+      "speedup_x": 2.52,
+      "peak_gb": 5.66
+    }
+  },
+  "routes_2d_1024": {
+    "flux->wan21_pixelrt": {
+      "ms": 192.29,
+      "peak_gb": 3.37
+    },
+    "flux->wan21_pureio": {
+      "ms": 28.6,
+      "speedup_x": 6.72,
+      "peak_gb": 1.02
+    },
+    "flux->wan21_fullgraft": {
+      "ms": 88.02,
+      "speedup_x": 2.18,
+      "peak_gb": 1.56
+    },
+    "flux->sdxl_pixelrt": {
+      "ms": 161.29,
+      "peak_gb": 3.11
+    },
+    "flux->sdxl_pureio": {
+      "ms": 56.8,
+      "speedup_x": 2.84,
+      "peak_gb": 1.02
+    },
+    "flux->sdxl_fullgraft": {
+      "ms": 214.03,
+      "speedup_x": 0.75,
+      "peak_gb": 2.02
+    }
+  }
+}

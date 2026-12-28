@@ -1,0 +1,1024 @@
+{
+  "id_512_6x6": {
+    "flux1->dcae32": {
+      "vs_gt": {
+        "psnr": 31.21,
+        "ssim": 0.8861,
+        "lpips": 0.0508,
+        "lpips_vgg": 0.1134
+      },
+      "vs_oracle": {
+        "psnr": 34.07,
+        "ssim": 0.9446,
+        "lpips": 0.0262,
+        "lpips_vgg": 0.056
+      }
+    },
+    "sdxl->dcae32": {
+      "vs_gt": {
+        "psnr": 30.8,
+        "ssim": 0.8805,
+        "lpips": 0.0584,
+        "lpips_vgg": 0.1246
+      },
+      "vs_oracle": {
+        "psnr": 32.63,
+        "ssim": 0.9232,
+        "lpips": 0.0387,
+        "lpips_vgg": 0.0794
+      }
+    },
+    "sd21->dcae32": {
+      "vs_gt": {
+        "psnr": 30.62,
+        "ssim": 0.8814,
+        "lpips": 0.0578,
+        "lpips_vgg": 0.1228
+      },
+      "vs_oracle": {
+        "psnr": 32.39,
+        "ssim": 0.9246,
+        "lpips": 0.037,
+        "lpips_vgg": 0.0772
+      }
+    },
+    "wan21->dcae32": {
+      "vs_gt": {
+        "psnr": 31.84,
+        "ssim": 0.8871,
+        "lpips": 0.0475,
+        "lpips_vgg": 0.1071
+      },
+      "vs_oracle": {
+        "psnr": 36.03,
+        "ssim": 0.9557,
+        "lpips": 0.0193,
+        "lpips_vgg": 0.0407
+      }
+    },
+    "wan22->dcae32": {
+      "vs_gt": {
+        "psnr": 31.35,
+        "ssim": 0.8861,
+        "lpips": 0.0511,
+        "lpips_vgg": 0.1119
+      },
+      "vs_oracle": {
+        "psnr": 34.39,
+        "ssim": 0.9445,
+        "lpips": 0.0256,
+        "lpips_vgg": 0.0539
+      }
+    },
+    "sdxl->flux1": {
+      "vs_gt": {
+        "psnr": 29.57,
+        "ssim": 0.901,
+        "lpips": 0.0856,
+        "lpips_vgg": 0.1544
+      },
+      "vs_oracle": {
+        "psnr": 29.8,
+        "ssim": 0.904,
+        "lpips": 0.0842,
+        "lpips_vgg": 0.1523
+      }
+    },
+    "sd21->flux1": {
+      "vs_gt": {
+        "psnr": 29.41,
+        "ssim": 0.8948,
+        "lpips": 0.0877,
+        "lpips_vgg": 0.1572
+      },
+      "vs_oracle": {
+        "psnr": 29.58,
+        "ssim": 0.8978,
+        "lpips": 0.0865,
+        "lpips_vgg": 0.1553
+      }
+    },
+    "dcae32->flux1": {
+      "vs_gt": {
+        "psnr": 28.85,
+        "ssim": 0.8788,
+        "lpips": 0.1,
+        "lpips_vgg": 0.1694
+      },
+      "vs_oracle": {
+        "psnr": 29.07,
+        "ssim": 0.8827,
+        "lpips": 0.0985,
+        "lpips_vgg": 0.1674
+      }
+    },
+    "wan21->flux1": {
+      "vs_gt": {
+        "psnr": 30.98,
+        "ssim": 0.934,
+        "lpips": 0.0591,
+        "lpips_vgg": 0.1111
+      },
+      "vs_oracle": {
+        "psnr": 31.17,
+        "ssim": 0.9371,
+        "lpips": 0.059,
+        "lpips_vgg": 0.1087
+      }
+    },
+    "wan22->flux1": {
+      "vs_gt": {
+        "psnr": 30.33,
+        "ssim": 0.9235,
+        "lpips": 0.0701,
+        "lpips_vgg": 0.1265
+      },
+      "vs_oracle": {
+        "psnr": 30.53,
+        "ssim": 0.9256,
+        "lpips": 0.0697,
+        "lpips_vgg": 0.1247
+      }
+    },
+    "flux1->sd21": {
+      "vs_gt": {
+        "psnr": 31.53,
+        "ssim": 0.9081,
+        "lpips": 0.0506,
+        "lpips_vgg": 0.0935
+      },
+      "vs_oracle": {
+        "psnr": 32.97,
+        "ssim": 0.947,
+        "lpips": 0.0318,
+        "lpips_vgg": 0.0613
+      }
+    },
+    "sdxl->sd21": {
+      "vs_gt": {
+        "psnr": 31.12,
+        "ssim": 0.8987,
+        "lpips": 0.0627,
+        "lpips_vgg": 0.115
+      },
+      "vs_oracle": {
+        "psnr": 31.83,
+        "ssim": 0.922,
+        "lpips": 0.0473,
+        "lpips_vgg": 0.096
+      }
+    },
+    "dcae32->sd21": {
+      "vs_gt": {
+        "psnr": 30.06,
+        "ssim": 0.8842,
+        "lpips": 0.0797,
+        "lpips_vgg": 0.1382
+      },
+      "vs_oracle": {
+        "psnr": 30.55,
+        "ssim": 0.9013,
+        "lpips": 0.065,
+        "lpips_vgg": 0.1264
+      }
+    },
+    "wan21->sd21": {
+      "vs_gt": {
+        "psnr": 31.73,
+        "ssim": 0.9092,
+        "lpips": 0.047,
+        "lpips_vgg": 0.0884
+      },
+      "vs_oracle": {
+        "psnr": 33.52,
+        "ssim": 0.9528,
+        "lpips": 0.0278,
+        "lpips_vgg": 0.0532
+      }
+    },
+    "wan22->sd21": {
+      "vs_gt": {
+        "psnr": 31.52,
+        "ssim": 0.9082,
+        "lpips": 0.0527,
+        "lpips_vgg": 0.0951
+      },
+      "vs_oracle": {
+        "psnr": 32.78,
+        "ssim": 0.944,
+        "lpips": 0.0349,
+        "lpips_vgg": 0.0667
+      }
+    },
+    "flux1->sdxl": {
+      "vs_gt": {
+        "psnr": 29.12,
+        "ssim": 0.8996,
+        "lpips": 0.0795,
+        "lpips_vgg": 0.1429
+      },
+      "vs_oracle": {
+        "psnr": 29.74,
+        "ssim": 0.9223,
+        "lpips": 0.0646,
+        "lpips_vgg": 0.1238
+      }
+    },
+    "sd21->sdxl": {
+      "vs_gt": {
+        "psnr": 28.76,
+        "ssim": 0.8864,
+        "lpips": 0.0944,
+        "lpips_vgg": 0.1632
+      },
+      "vs_oracle": {
+        "psnr": 29.23,
+        "ssim": 0.9026,
+        "lpips": 0.0798,
+        "lpips_vgg": 0.1522
+      }
+    },
+    "dcae32->sdxl": {
+      "vs_gt": {
+        "psnr": 28.22,
+        "ssim": 0.8732,
+        "lpips": 0.1074,
+        "lpips_vgg": 0.18
+      },
+      "vs_oracle": {
+        "psnr": 28.63,
+        "ssim": 0.8878,
+        "lpips": 0.0927,
+        "lpips_vgg": 0.1726
+      }
+    },
+    "wan21->sdxl": {
+      "vs_gt": {
+        "psnr": 29.25,
+        "ssim": 0.8999,
+        "lpips": 0.0767,
+        "lpips_vgg": 0.1405
+      },
+      "vs_oracle": {
+        "psnr": 29.89,
+        "ssim": 0.923,
+        "lpips": 0.0626,
+        "lpips_vgg": 0.1209
+      }
+    },
+    "wan22->sdxl": {
+      "vs_gt": {
+        "psnr": 29.03,
+        "ssim": 0.8979,
+        "lpips": 0.0846,
+        "lpips_vgg": 0.1483
+      },
+      "vs_oracle": {
+        "psnr": 29.59,
+        "ssim": 0.9178,
+        "lpips": 0.0707,
+        "lpips_vgg": 0.1332
+      }
+    },
+    "flux1->wan21": {
+      "vs_gt": {
+        "psnr": 36.88,
+        "ssim": 0.9626,
+        "lpips": 0.0214,
+        "lpips_vgg": 0.0382
+      },
+      "vs_oracle": {
+        "psnr": 38.56,
+        "ssim": 0.9829,
+        "lpips": 0.0112,
+        "lpips_vgg": 0.0265
+      }
+    },
+    "sdxl->wan21": {
+      "vs_gt": {
+        "psnr": 33.07,
+        "ssim": 0.9165,
+        "lpips": 0.0488,
+        "lpips_vgg": 0.0946
+      },
+      "vs_oracle": {
+        "psnr": 33.52,
+        "ssim": 0.9318,
+        "lpips": 0.0398,
+        "lpips_vgg": 0.089
+      }
+    },
+    "sd21->wan21": {
+      "vs_gt": {
+        "psnr": 32.59,
+        "ssim": 0.9126,
+        "lpips": 0.0509,
+        "lpips_vgg": 0.0972
+      },
+      "vs_oracle": {
+        "psnr": 32.99,
+        "ssim": 0.9264,
+        "lpips": 0.0422,
+        "lpips_vgg": 0.0918
+      }
+    },
+    "dcae32->wan21": {
+      "vs_gt": {
+        "psnr": 32.34,
+        "ssim": 0.8951,
+        "lpips": 0.0606,
+        "lpips_vgg": 0.1161
+      },
+      "vs_oracle": {
+        "psnr": 32.72,
+        "ssim": 0.907,
+        "lpips": 0.0529,
+        "lpips_vgg": 0.1117
+      }
+    },
+    "wan22->wan21": {
+      "vs_gt": {
+        "psnr": 36.4,
+        "ssim": 0.9546,
+        "lpips": 0.024,
+        "lpips_vgg": 0.0444
+      },
+      "vs_oracle": {
+        "psnr": 37.41,
+        "ssim": 0.9705,
+        "lpips": 0.015,
+        "lpips_vgg": 0.0357
+      }
+    },
+    "flux1->wan22": {
+      "vs_gt": {
+        "psnr": 35.52,
+        "ssim": 0.9557,
+        "lpips": 0.0255,
+        "lpips_vgg": 0.0478
+      },
+      "vs_oracle": {
+        "psnr": 36.52,
+        "ssim": 0.9752,
+        "lpips": 0.0159,
+        "lpips_vgg": 0.0359
+      }
+    },
+    "sdxl->wan22": {
+      "vs_gt": {
+        "psnr": 32.82,
+        "ssim": 0.9168,
+        "lpips": 0.0498,
+        "lpips_vgg": 0.0934
+      },
+      "vs_oracle": {
+        "psnr": 33.13,
+        "ssim": 0.9294,
+        "lpips": 0.0404,
+        "lpips_vgg": 0.0875
+      }
+    },
+    "sd21->wan22": {
+      "vs_gt": {
+        "psnr": 32.37,
+        "ssim": 0.9134,
+        "lpips": 0.0514,
+        "lpips_vgg": 0.0944
+      },
+      "vs_oracle": {
+        "psnr": 32.66,
+        "ssim": 0.9252,
+        "lpips": 0.0421,
+        "lpips_vgg": 0.0882
+      }
+    },
+    "dcae32->wan22": {
+      "vs_gt": {
+        "psnr": 31.81,
+        "ssim": 0.8954,
+        "lpips": 0.0631,
+        "lpips_vgg": 0.1141
+      },
+      "vs_oracle": {
+        "psnr": 32.05,
+        "ssim": 0.9055,
+        "lpips": 0.0545,
+        "lpips_vgg": 0.1098
+      }
+    },
+    "wan21->wan22": {
+      "vs_gt": {
+        "psnr": 37.55,
+        "ssim": 0.9606,
+        "lpips": 0.0186,
+        "lpips_vgg": 0.0345
+      },
+      "vs_oracle": {
+        "psnr": 39.4,
+        "ssim": 0.9824,
+        "lpips": 0.0092,
+        "lpips_vgg": 0.0208
+      }
+    }
+  },
+  "ood_1024_6x6": {
+    "flux1->dcae32": {
+      "vs_gt": {
+        "psnr": 36.35,
+        "ssim": 0.9538,
+        "lpips": 0.0308,
+        "lpips_vgg": 0.0811
+      },
+      "vs_oracle": {
+        "psnr": 38.5,
+        "ssim": 0.9796,
+        "lpips": 0.0141,
+        "lpips_vgg": 0.0393
+      }
+    },
+    "sdxl->dcae32": {
+      "vs_gt": {
+        "psnr": 36.38,
+        "ssim": 0.953,
+        "lpips": 0.0351,
+        "lpips_vgg": 0.0888
+      },
+      "vs_oracle": {
+        "psnr": 37.71,
+        "ssim": 0.9722,
+        "lpips": 0.0224,
+        "lpips_vgg": 0.0564
+      }
+    },
+    "sd21->dcae32": {
+      "vs_gt": {
+        "psnr": 35.13,
+        "ssim": 0.9452,
+        "lpips": 0.0386,
+        "lpips_vgg": 0.09
+      },
+      "vs_oracle": {
+        "psnr": 36.38,
+        "ssim": 0.9659,
+        "lpips": 0.0238,
+        "lpips_vgg": 0.0577
+      }
+    },
+    "wan21->dcae32": {
+      "vs_gt": {
+        "psnr": 38.22,
+        "ssim": 0.9575,
+        "lpips": 0.028,
+        "lpips_vgg": 0.072
+      },
+      "vs_oracle": {
+        "psnr": 41.97,
+        "ssim": 0.9871,
+        "lpips": 0.0092,
+        "lpips_vgg": 0.0249
+      }
+    },
+    "wan22->dcae32": {
+      "vs_gt": {
+        "psnr": 36.83,
+        "ssim": 0.9556,
+        "lpips": 0.0311,
+        "lpips_vgg": 0.0784
+      },
+      "vs_oracle": {
+        "psnr": 39.22,
+        "ssim": 0.9819,
+        "lpips": 0.0137,
+        "lpips_vgg": 0.0373
+      }
+    },
+    "sdxl->flux1": {
+      "vs_gt": {
+        "psnr": 34.34,
+        "ssim": 0.9625,
+        "lpips": 0.049,
+        "lpips_vgg": 0.1163
+      },
+      "vs_oracle": {
+        "psnr": 34.53,
+        "ssim": 0.9649,
+        "lpips": 0.0466,
+        "lpips_vgg": 0.1145
+      }
+    },
+    "sd21->flux1": {
+      "vs_gt": {
+        "psnr": 33.75,
+        "ssim": 0.9526,
+        "lpips": 0.0546,
+        "lpips_vgg": 0.1257
+      },
+      "vs_oracle": {
+        "psnr": 33.28,
+        "ssim": 0.9507,
+        "lpips": 0.0539,
+        "lpips_vgg": 0.1244
+      }
+    },
+    "dcae32->flux1": {
+      "vs_gt": {
+        "psnr": 33.74,
+        "ssim": 0.9502,
+        "lpips": 0.0623,
+        "lpips_vgg": 0.1269
+      },
+      "vs_oracle": {
+        "psnr": 33.65,
+        "ssim": 0.9523,
+        "lpips": 0.0596,
+        "lpips_vgg": 0.1255
+      }
+    },
+    "wan21->flux1": {
+      "vs_gt": {
+        "psnr": 35.74,
+        "ssim": 0.9757,
+        "lpips": 0.0328,
+        "lpips_vgg": 0.0858
+      },
+      "vs_oracle": {
+        "psnr": 35.62,
+        "ssim": 0.9759,
+        "lpips": 0.033,
+        "lpips_vgg": 0.085
+      }
+    },
+    "wan22->flux1": {
+      "vs_gt": {
+        "psnr": 34.73,
+        "ssim": 0.9706,
+        "lpips": 0.0402,
+        "lpips_vgg": 0.1019
+      },
+      "vs_oracle": {
+        "psnr": 34.45,
+        "ssim": 0.97,
+        "lpips": 0.0403,
+        "lpips_vgg": 0.1013
+      }
+    },
+    "flux1->sd21": {
+      "vs_gt": {
+        "psnr": 35.37,
+        "ssim": 0.9625,
+        "lpips": 0.0291,
+        "lpips_vgg": 0.0674
+      },
+      "vs_oracle": {
+        "psnr": 36.38,
+        "ssim": 0.9792,
+        "lpips": 0.0209,
+        "lpips_vgg": 0.047
+      }
+    },
+    "sdxl->sd21": {
+      "vs_gt": {
+        "psnr": 35.03,
+        "ssim": 0.9619,
+        "lpips": 0.0373,
+        "lpips_vgg": 0.082
+      },
+      "vs_oracle": {
+        "psnr": 35.53,
+        "ssim": 0.9674,
+        "lpips": 0.0312,
+        "lpips_vgg": 0.0724
+      }
+    },
+    "dcae32->sd21": {
+      "vs_gt": {
+        "psnr": 34.29,
+        "ssim": 0.9525,
+        "lpips": 0.0502,
+        "lpips_vgg": 0.0971
+      },
+      "vs_oracle": {
+        "psnr": 34.6,
+        "ssim": 0.9573,
+        "lpips": 0.0439,
+        "lpips_vgg": 0.0921
+      }
+    },
+    "wan21->sd21": {
+      "vs_gt": {
+        "psnr": 36.02,
+        "ssim": 0.967,
+        "lpips": 0.0272,
+        "lpips_vgg": 0.0609
+      },
+      "vs_oracle": {
+        "psnr": 37.16,
+        "ssim": 0.9806,
+        "lpips": 0.018,
+        "lpips_vgg": 0.0389
+      }
+    },
+    "wan22->sd21": {
+      "vs_gt": {
+        "psnr": 35.21,
+        "ssim": 0.9664,
+        "lpips": 0.0305,
+        "lpips_vgg": 0.0695
+      },
+      "vs_oracle": {
+        "psnr": 35.89,
+        "ssim": 0.9774,
+        "lpips": 0.0231,
+        "lpips_vgg": 0.0519
+      }
+    },
+    "flux1->sdxl": {
+      "vs_gt": {
+        "psnr": 33.33,
+        "ssim": 0.9547,
+        "lpips": 0.0485,
+        "lpips_vgg": 0.1129
+      },
+      "vs_oracle": {
+        "psnr": 33.63,
+        "ssim": 0.96,
+        "lpips": 0.0393,
+        "lpips_vgg": 0.0996
+      }
+    },
+    "sd21->sdxl": {
+      "vs_gt": {
+        "psnr": 31.74,
+        "ssim": 0.9405,
+        "lpips": 0.0633,
+        "lpips_vgg": 0.1344
+      },
+      "vs_oracle": {
+        "psnr": 31.72,
+        "ssim": 0.9391,
+        "lpips": 0.055,
+        "lpips_vgg": 0.1282
+      }
+    },
+    "dcae32->sdxl": {
+      "vs_gt": {
+        "psnr": 32.04,
+        "ssim": 0.9412,
+        "lpips": 0.0674,
+        "lpips_vgg": 0.1354
+      },
+      "vs_oracle": {
+        "psnr": 31.97,
+        "ssim": 0.9374,
+        "lpips": 0.0587,
+        "lpips_vgg": 0.1347
+      }
+    },
+    "wan21->sdxl": {
+      "vs_gt": {
+        "psnr": 33.18,
+        "ssim": 0.9571,
+        "lpips": 0.047,
+        "lpips_vgg": 0.1082
+      },
+      "vs_oracle": {
+        "psnr": 33.38,
+        "ssim": 0.9578,
+        "lpips": 0.0381,
+        "lpips_vgg": 0.0966
+      }
+    },
+    "wan22->sdxl": {
+      "vs_gt": {
+        "psnr": 32.66,
+        "ssim": 0.954,
+        "lpips": 0.0528,
+        "lpips_vgg": 0.1194
+      },
+      "vs_oracle": {
+        "psnr": 32.74,
+        "ssim": 0.9545,
+        "lpips": 0.0447,
+        "lpips_vgg": 0.1098
+      }
+    },
+    "flux1->wan21": {
+      "vs_gt": {
+        "psnr": 40.54,
+        "ssim": 0.9759,
+        "lpips": 0.0092,
+        "lpips_vgg": 0.0265
+      },
+      "vs_oracle": {
+        "psnr": 41.68,
+        "ssim": 0.9922,
+        "lpips": 0.0064,
+        "lpips_vgg": 0.0197
+      }
+    },
+    "sdxl->wan21": {
+      "vs_gt": {
+        "psnr": 38.06,
+        "ssim": 0.9665,
+        "lpips": 0.0274,
+        "lpips_vgg": 0.065
+      },
+      "vs_oracle": {
+        "psnr": 38.56,
+        "ssim": 0.9763,
+        "lpips": 0.0243,
+        "lpips_vgg": 0.0615
+      }
+    },
+    "sd21->wan21": {
+      "vs_gt": {
+        "psnr": 37.04,
+        "ssim": 0.9645,
+        "lpips": 0.0303,
+        "lpips_vgg": 0.0702
+      },
+      "vs_oracle": {
+        "psnr": 37.17,
+        "ssim": 0.9693,
+        "lpips": 0.0268,
+        "lpips_vgg": 0.0673
+      }
+    },
+    "dcae32->wan21": {
+      "vs_gt": {
+        "psnr": 38.31,
+        "ssim": 0.9575,
+        "lpips": 0.0363,
+        "lpips_vgg": 0.0768
+      },
+      "vs_oracle": {
+        "psnr": 38.84,
+        "ssim": 0.9644,
+        "lpips": 0.0329,
+        "lpips_vgg": 0.0758
+      }
+    },
+    "wan22->wan21": {
+      "vs_gt": {
+        "psnr": 41.34,
+        "ssim": 0.9837,
+        "lpips": 0.0108,
+        "lpips_vgg": 0.03
+      },
+      "vs_oracle": {
+        "psnr": 42.07,
+        "ssim": 0.9902,
+        "lpips": 0.0078,
+        "lpips_vgg": 0.025
+      }
+    },
+    "flux1->wan22": {
+      "vs_gt": {
+        "psnr": 40.01,
+        "ssim": 0.9819,
+        "lpips": 0.0116,
+        "lpips_vgg": 0.0311
+      },
+      "vs_oracle": {
+        "psnr": 40.62,
+        "ssim": 0.9888,
+        "lpips": 0.0094,
+        "lpips_vgg": 0.0259
+      }
+    },
+    "sdxl->wan22": {
+      "vs_gt": {
+        "psnr": 37.89,
+        "ssim": 0.9719,
+        "lpips": 0.0267,
+        "lpips_vgg": 0.062
+      },
+      "vs_oracle": {
+        "psnr": 38.12,
+        "ssim": 0.9748,
+        "lpips": 0.0243,
+        "lpips_vgg": 0.0595
+      }
+    },
+    "sd21->wan22": {
+      "vs_gt": {
+        "psnr": 36.42,
+        "ssim": 0.9664,
+        "lpips": 0.03,
+        "lpips_vgg": 0.0656
+      },
+      "vs_oracle": {
+        "psnr": 36.64,
+        "ssim": 0.9695,
+        "lpips": 0.0271,
+        "lpips_vgg": 0.0628
+      }
+    },
+    "dcae32->wan22": {
+      "vs_gt": {
+        "psnr": 37.4,
+        "ssim": 0.9616,
+        "lpips": 0.0373,
+        "lpips_vgg": 0.075
+      },
+      "vs_oracle": {
+        "psnr": 37.66,
+        "ssim": 0.9647,
+        "lpips": 0.0343,
+        "lpips_vgg": 0.0733
+      }
+    },
+    "wan21->wan22": {
+      "vs_gt": {
+        "psnr": 43.29,
+        "ssim": 0.991,
+        "lpips": 0.0074,
+        "lpips_vgg": 0.0185
+      },
+      "vs_oracle": {
+        "psnr": 44.6,
+        "ssim": 0.9948,
+        "lpips": 0.0045,
+        "lpips_vgg": 0.0128
+      }
+    }
+  },
+  "curated_32_native_1024": {
+    "dcae32->flux1": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 24.02,
+        "ssim": 0.7136,
+        "lpips": 0.1785,
+        "lpips_vgg": 0.2657
+      },
+      "vs_oracle": {
+        "psnr": 24.5,
+        "ssim": 0.7271,
+        "lpips": 0.1741,
+        "lpips_vgg": 0.257
+      },
+      "dy_over_dx": 1.077,
+      "grid_peak_mean": 107.576,
+      "grid_8px_mean": 67.856
+    },
+    "sd21->flux1": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 24.44,
+        "ssim": 0.7346,
+        "lpips": 0.1614,
+        "lpips_vgg": 0.2596
+      },
+      "vs_oracle": {
+        "psnr": 24.93,
+        "ssim": 0.7468,
+        "lpips": 0.1575,
+        "lpips_vgg": 0.2504
+      },
+      "dy_over_dx": 1.071,
+      "grid_peak_mean": 90.578,
+      "grid_8px_mean": 57.598
+    },
+    "sdxl->flux1": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 24.55,
+        "ssim": 0.7495,
+        "lpips": 0.1632,
+        "lpips_vgg": 0.2565
+      },
+      "vs_oracle": {
+        "psnr": 25.13,
+        "ssim": 0.7609,
+        "lpips": 0.1586,
+        "lpips_vgg": 0.2461
+      },
+      "dy_over_dx": 1.076,
+      "grid_peak_mean": 99.721,
+      "grid_8px_mean": 63.139
+    },
+    "flux1->sd21": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 25.8,
+        "ssim": 0.7635,
+        "lpips": 0.1049,
+        "lpips_vgg": 0.1709
+      },
+      "vs_oracle": {
+        "psnr": 28.09,
+        "ssim": 0.8571,
+        "lpips": 0.0668,
+        "lpips_vgg": 0.1174
+      },
+      "dy_over_dx": 1.06,
+      "grid_peak_mean": 56.961,
+      "grid_8px_mean": 31.148
+    },
+    "flux1->sdxl": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 24.18,
+        "ssim": 0.7504,
+        "lpips": 0.162,
+        "lpips_vgg": 0.2415
+      },
+      "vs_oracle": {
+        "psnr": 25.25,
+        "ssim": 0.8021,
+        "lpips": 0.1274,
+        "lpips_vgg": 0.2117
+      },
+      "dy_over_dx": 1.094,
+      "grid_peak_mean": 57.485,
+      "grid_8px_mean": 24.729
+    },
+    "flux1->wan21": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 29.25,
+        "ssim": 0.8601,
+        "lpips": 0.0736,
+        "lpips_vgg": 0.101
+      },
+      "vs_oracle": {
+        "psnr": 32.33,
+        "ssim": 0.9363,
+        "lpips": 0.0336,
+        "lpips_vgg": 0.0658
+      },
+      "dy_over_dx": 1.082,
+      "grid_peak_mean": 55.745,
+      "grid_8px_mean": 34.216
+    },
+    "dcae32->wan21": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 25.75,
+        "ssim": 0.7441,
+        "lpips": 0.1294,
+        "lpips_vgg": 0.1902
+      },
+      "vs_oracle": {
+        "psnr": 26.6,
+        "ssim": 0.7789,
+        "lpips": 0.0962,
+        "lpips_vgg": 0.1755
+      },
+      "dy_over_dx": 1.09,
+      "grid_peak_mean": 64.965,
+      "grid_8px_mean": 40.536
+    },
+    "flux1->wan22": {
+      "n_images": 16,
+      "vs_gt": {
+        "psnr": 28.5,
+        "ssim": 0.8404,
+        "lpips": 0.0723,
+        "lpips_vgg": 0.1092
+      },
+      "vs_oracle": {
+        "psnr": 30.67,
+        "ssim": 0.9113,
+        "lpips": 0.0384,
+        "lpips_vgg": 0.0779
+      },
+      "dy_over_dx": 1.077,
+      "grid_peak_mean": 52.414,
+      "grid_8px_mean": 29.971
+    }
+  },
+  "latency_ms_1024": {
+    "flux1->dcae32": 256.3,
+    "sdxl->dcae32": 257.66,
+    "sd21->dcae32": 257.21,
+    "wan21->dcae32": 152.58,
+    "wan22->dcae32": 301.45,
+    "sdxl->flux1": 268.16,
+    "sd21->flux1": 268.68,
+    "dcae32->flux1": 337.13,
+    "wan21->flux1": 163.86,
+    "wan22->flux1": 315.58,
+    "flux1->sd21": 266.12,
+    "sdxl->sd21": 271.08,
+    "dcae32->sd21": 337.38,
+    "wan21->sd21": 165.08,
+    "wan22->sd21": 313.03,
+    "flux1->sdxl": 253.06,
+    "sd21->sdxl": 253.91,
+    "dcae32->sdxl": 321.99,
+    "wan21->sdxl": 148.61,
+    "wan22->sdxl": 297.02,
+    "flux1->wan21": 106.48,
+    "sdxl->wan21": 106.87,
+    "sd21->wan21": 107.05,
+    "dcae32->wan21": 172.56,
+    "wan22->wan21": 151.7,
+    "flux1->wan22": 190.65,
+    "sdxl->wan22": 189.77,
+    "sd21->wan22": 190.88,
+    "dcae32->wan22": 256.2,
+    "wan21->wan22": 86.1
+  }
+}

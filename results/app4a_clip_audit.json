@@ -1,0 +1,50 @@
+{
+  "n_images": 12,
+  "clip_model": "CLIP-ViT-H-14",
+  "methods": {
+    "oracle": {
+      "clip_t": 0.1084,
+      "clip_i_src": 0.8264,
+      "clip_sim_oracle": 1.0,
+      "lap_sharpness": 0.10452
+    },
+    "flux_pixelrt": {
+      "clip_t": 0.1039,
+      "clip_i_src": 0.8237,
+      "clip_sim_oracle": 0.9794,
+      "lap_sharpness": 0.10014
+    },
+    "flux_ours": {
+      "clip_t": 0.1108,
+      "clip_i_src": 0.7995,
+      "clip_sim_oracle": 0.9446,
+      "lap_sharpness": 0.05965
+    },
+    "dcae_pixelrt": {
+      "clip_t": 0.1194,
+      "clip_i_src": 0.8134,
+      "clip_sim_oracle": 0.9531,
+      "lap_sharpness": 0.08727
+    },
+    "dcae_ours": {
+      "clip_t": 0.1021,
+      "clip_i_src": 0.7684,
+      "clip_sim_oracle": 0.8883,
+      "lap_sharpness": 0.03337
+    }
+  },
+  "comparisons": {
+    "flux->sdxl": {
+      "vs_pixelrt_psnr": 24.75,
+      "vs_pixelrt_lpips": 0.1649,
+      "vs_oracle_psnr": 24.43,
+      "clip_sim_pixelrt": 0.9517
+    },
+    "dcae->sdxl": {
+      "vs_pixelrt_psnr": 22.74,
+      "vs_pixelrt_lpips": 0.3045,
+      "vs_oracle_psnr": 22.4,
+      "clip_sim_pixelrt": 0.8986
+    }
+  }
+}

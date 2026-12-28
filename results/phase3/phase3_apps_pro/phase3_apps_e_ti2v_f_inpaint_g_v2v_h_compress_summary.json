@@ -1,0 +1,108 @@
+{
+  "pretrain_dir": "runs/phase3_pro_ms_6k",
+  "tasks": [
+    "e_ti2v",
+    "f_inpaint",
+    "g_v2v",
+    "h_compress"
+  ],
+  "app_e_wan22_ti2v_5b": {
+    "e1_2d_flux1_to_wan22_ti2v_5b_i2v": {
+      "mean_psnr": 18.93,
+      "mean_ssim": 0.5831,
+      "mean_tpsnr": 31.78,
+      "mean_lpips": 0.333,
+      "ours_bridge_ms": 47.7,
+      "pixelrt_ms": 55.3,
+      "speedup_x": 1.16
+    },
+    "e2_3d_h3_to_wan22_ti2v_5b_v2v": {
+      "mean_psnr": 20.93,
+      "mean_ssim": 0.6268,
+      "mean_tpsnr": 31.16,
+      "mean_lpips": 0.4132,
+      "ours_bridge_ms": 122.9,
+      "pixelrt_ms": 5554.3,
+      "speedup_x": 45.2
+    }
+  },
+  "app_f_latent_inpaint": {
+    "flux1_to_sd21_6scene_ood": {
+      "mean_psnr": 22.97,
+      "mean_ssim": 0.7591,
+      "mean_lpips": 0.2256,
+      "ours_bridge_ms": 44.1,
+      "pixelrt_ms": 33.0,
+      "speedup_x": 0.75
+    },
+    "dcae32_to_sd21_6scene_ood": {
+      "mean_psnr": 21.46,
+      "mean_ssim": 0.6792,
+      "mean_lpips": 0.3612,
+      "ours_bridge_ms": 42.7,
+      "pixelrt_ms": 46.0,
+      "speedup_x": 1.08
+    }
+  },
+  "app_g_3d_to_2d_v2v": {
+    "minimax_h3->U->sd21_v2v": {
+      "mean_psnr": 24.97,
+      "mean_ssim": 0.7419,
+      "mean_tpsnr": 29.74,
+      "mean_lpips": 0.2747,
+      "ours_bridge_ms": 120.9,
+      "pixelrt_ms": 5175.0,
+      "speedup_x": 42.81
+    },
+    "hunyuan->U->sd21_v2v": {
+      "mean_psnr": 27.15,
+      "mean_ssim": 0.8655,
+      "mean_tpsnr": 31.14,
+      "mean_lpips": 0.1683,
+      "ours_bridge_ms": 118.0,
+      "pixelrt_ms": 2941.5,
+      "speedup_x": 24.94
+    },
+    "cogvideox->U->sd21_v2v": {
+      "mean_psnr": 27.56,
+      "mean_ssim": 0.8857,
+      "mean_tpsnr": 31.59,
+      "mean_lpips": 0.1582,
+      "ours_bridge_ms": 118.2,
+      "pixelrt_ms": 2713.9,
+      "speedup_x": 22.97
+    }
+  },
+  "app_h_latent_compression": {
+    "h1_8x_2d_flux_dcae_flux_1024": {
+      "compression_ratio": "8.0x bytes (512 KB -> 64 KB, 16x fewer tokens)",
+      "vs_gt": {
+        "psnr": 25.904,
+        "ssim": 0.8094,
+        "lpips": 0.2528
+      },
+      "vs_flux_oracle": {
+        "psnr": 25.885,
+        "ssim": 0.8119,
+        "lpips": 0.2498
+      },
+      "roundtrip_ms": 88.3
+    },
+    "h2_4x_3d_wan21_ltx23_wan21_480p": {
+      "compression_ratio": "3.6x-4.0x bytes (32x fewer tokens!)",
+      "vs_gt": {
+        "psnr": 21.282,
+        "ssim": 0.7785,
+        "tpsnr": 33.351,
+        "lpips": 0.4176
+      },
+      "vs_wan21_oracle": {
+        "psnr": 21.312,
+        "ssim": 0.788,
+        "tpsnr": 33.349,
+        "lpips": 0.4199
+      },
+      "roundtrip_ms": 236.3
+    }
+  }
+}

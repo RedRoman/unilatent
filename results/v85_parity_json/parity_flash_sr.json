@@ -1,0 +1,202 @@
+{
+  "app1_flash_decoder_480p": {
+    "flash_params_m": 5.86,
+    "wan21_flash_ceiling_vs_gt": {
+      "psnr": 36.477,
+      "ssim": 0.9634,
+      "tpsnr": 43.943,
+      "lpips": 0.0246
+    },
+    "minimax_h3->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 33.362,
+        "ssim": 0.9411,
+        "tpsnr": 41.453,
+        "lpips": 0.0466
+      },
+      "vs_flash_oracle": {
+        "psnr": 36.575,
+        "ssim": 0.9705,
+        "tpsnr": 44.013,
+        "lpips": 0.0267
+      },
+      "bridge_ms": 1473.9,
+      "flash_ms": 420.3,
+      "total_ms": 1894.2,
+      "native_decode_ms": 5039.6,
+      "native_dec_params_m": 2423.53,
+      "e2e_speedup_x": 2.66,
+      "dec_param_reduction_x": 413.6
+    },
+    "hunyuan->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 34.47,
+        "ssim": 0.9547,
+        "tpsnr": 41.814,
+        "lpips": 0.0347
+      },
+      "vs_flash_oracle": {
+        "psnr": 38.448,
+        "ssim": 0.9842,
+        "tpsnr": 45.565,
+        "lpips": 0.0139
+      },
+      "bridge_ms": 772.7,
+      "flash_ms": 419.3,
+      "total_ms": 1192.0,
+      "native_decode_ms": 2805.0,
+      "native_dec_params_m": 146.14,
+      "e2e_speedup_x": 2.35,
+      "dec_param_reduction_x": 24.9
+    },
+    "wan22->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 34.543,
+        "ssim": 0.9502,
+        "tpsnr": 41.607,
+        "lpips": 0.0355
+      },
+      "vs_flash_oracle": {
+        "psnr": 38.068,
+        "ssim": 0.9807,
+        "tpsnr": 44.892,
+        "lpips": 0.0152
+      },
+      "bridge_ms": 850.4,
+      "flash_ms": 417.7,
+      "total_ms": 1268.1,
+      "native_decode_ms": 2050.0,
+      "native_dec_params_m": 555.05,
+      "e2e_speedup_x": 1.62,
+      "dec_param_reduction_x": 94.7
+    },
+    "cogvideox->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 33.437,
+        "ssim": 0.9487,
+        "tpsnr": 41.235,
+        "lpips": 0.0381
+      },
+      "vs_flash_oracle": {
+        "psnr": 35.84,
+        "ssim": 0.9793,
+        "tpsnr": 44.319,
+        "lpips": 0.0183
+      },
+      "bridge_ms": 689.2,
+      "flash_ms": 417.1,
+      "total_ms": 1106.3,
+      "native_decode_ms": 2573.6,
+      "native_dec_params_m": 123.37,
+      "e2e_speedup_x": 2.33,
+      "dec_param_reduction_x": 21.1
+    },
+    "ltx23->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 32.435,
+        "ssim": 0.9414,
+        "tpsnr": 40.661,
+        "lpips": 0.0622
+      },
+      "vs_flash_oracle": {
+        "psnr": 34.045,
+        "ssim": 0.9619,
+        "tpsnr": 42.301,
+        "lpips": 0.0408
+      },
+      "bridge_ms": 628.1,
+      "flash_ms": 416.9,
+      "total_ms": 1045.0,
+      "native_decode_ms": 227.6,
+      "native_dec_params_m": 407.17,
+      "e2e_speedup_x": 0.22,
+      "dec_param_reduction_x": 69.5
+    },
+    "mochi1->U->FlashDec": {
+      "vs_gt": {
+        "psnr": 22.894,
+        "ssim": 0.8068,
+        "tpsnr": 35.483,
+        "lpips": 0.2403
+      },
+      "vs_flash_oracle": {
+        "psnr": 23.213,
+        "ssim": 0.8264,
+        "tpsnr": 35.901,
+        "lpips": 0.2221
+      },
+      "bridge_ms": 194.0,
+      "flash_ms": 418.5,
+      "total_ms": 612.5,
+      "native_decode_ms": 1975.0,
+      "native_dec_params_m": 362.53,
+      "e2e_speedup_x": 3.22,
+      "dec_param_reduction_x": 61.9
+    }
+  },
+  "app2_ultraflash_1k_enc": {
+    "minimax_h3->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 35.304,
+        "ssim": 0.9702,
+        "tpsnr": 41.047,
+        "lpips": 0.031
+      }
+    },
+    "hunyuan->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 36.823,
+        "ssim": 0.9814,
+        "tpsnr": 42.495,
+        "lpips": 0.0163
+      }
+    },
+    "wan22->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 37.086,
+        "ssim": 0.9773,
+        "tpsnr": 42.342,
+        "lpips": 0.0173
+      }
+    },
+    "cogvideox->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 35.63,
+        "ssim": 0.9825,
+        "tpsnr": 42.419,
+        "lpips": 0.0177
+      }
+    },
+    "ltx23->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 32.969,
+        "ssim": 0.9612,
+        "tpsnr": 38.598,
+        "lpips": 0.045
+      }
+    },
+    "mochi1->U->UltraFlash1K": {
+      "n_clips": 6,
+      "vs_wan21_1k_oracle": {
+        "psnr": 22.821,
+        "ssim": 0.8611,
+        "tpsnr": 31.616,
+        "lpips": 0.2096
+      }
+    }
+  },
+  "app2_ultraflash_1k_gen_h3": {
+    "n_clips": 6,
+    "vs_pixelrt_1k": {
+      "psnr": 30.233,
+      "ssim": 0.9338,
+      "tpsnr": 39.356,
+      "lpips": 0.0621
+    }
+  }
+}

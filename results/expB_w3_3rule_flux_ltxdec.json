@@ -1,0 +1,178 @@
+{
+  "b2_w21_to_ltx23_3rule": {
+    "protocol": "Strict 3-Rule Zero-Custom Default Hard 3D Decoding Wan 2.1 -> LTX-2.3 (32x, 8f; r=64, wan4x_ltx4x, lr=2e-4, 1.8k+0.8k, p=0.30/s=0.04, ZERO ltx_wide / ltx_ultra_loss / anti-grid / VGG-LP)",
+    "steps": 2600,
+    "train_min": 107.82,
+    "hr_480p_12clip": {
+      "psnr_gt": 28.25,
+      "psnr_ora": 28.56,
+      "ssim": 0.8718,
+      "tpsnr": 38.2,
+      "lpips_alex": 0.1491,
+      "lpips_vgg": 0.2783
+    },
+    "long_65f_12clip": {
+      "psnr_gt": 25.41,
+      "psnr_ora": 26.18,
+      "ssim": 0.7601,
+      "tpsnr": 34.86,
+      "lpips_alex": 0.1867,
+      "lpips_vgg": 0.2571
+    },
+    "insave4_480p": {
+      "psnr_gt": 26.83,
+      "psnr_ora": 27.69,
+      "ssim": 0.8168,
+      "tpsnr": 34.7,
+      "lpips_alex": 0.143,
+      "lpips_vgg": 0.2425
+    },
+    "full_recipe_ref": {
+      "hr_480p_psnr": 31.56,
+      "hr_480p_tpsnr": 40.72,
+      "hr_480p_lpips_alex": 0.0764,
+      "hr_480p_lpips_vgg": 0.194,
+      "long_65f_psnr": 27.82,
+      "insave4_psnr": 28.65,
+      "pw_graft4x_cmp_480p_psnr": 29.41,
+      "pw_graft4x_cmp_insave4_psnr": 27.1
+    }
+  },
+  "b1_flux1_bidir_3rule": {
+    "protocol": "Strict 3-Rule Zero-Custom Default Bidirectional 2D FLUX.1 <-> Wan 2.1 (r=48, flux4x_wan4x / wan2x_flux2x, lr=2e-4, 1.8k+0.8k, p=0.30/s=0.04, ZERO graft2x_wide / source_consistent_2d / VGG-LP)",
+    "strict_3rule": {
+      "ckpt": "adapter_flux1_3rule_default.pt",
+      "steps": 2600,
+      "train_min": 142.59,
+      "curated16_1024": {
+        "n_images": 16,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 28.55,
+            "ssim": 0.8522,
+            "lpips": 0.0592,
+            "lpips_vgg": 0.0981
+          },
+          "vs_oracle": {
+            "psnr": 31.33,
+            "ssim": 0.9336,
+            "lpips": 0.0295,
+            "lpips_vgg": 0.0642
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 25.17,
+            "ssim": 0.7761,
+            "lpips": 0.1414,
+            "lpips_vgg": 0.2409
+          },
+          "vs_oracle": {
+            "psnr": 25.55,
+            "ssim": 0.7855,
+            "lpips": 0.1403,
+            "lpips_vgg": 0.2319
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 36.08,
+            "ssim": 0.9719,
+            "lpips": 0.015,
+            "lpips_vgg": 0.0347
+          },
+          "vs_oracle": {
+            "psnr": 36.79,
+            "ssim": 0.9865,
+            "lpips": 0.0111,
+            "lpips_vgg": 0.0285
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 31.33,
+            "ssim": 0.9394,
+            "lpips": 0.0693,
+            "lpips_vgg": 0.1547
+          },
+          "vs_oracle": {
+            "psnr": 31.34,
+            "ssim": 0.9396,
+            "lpips": 0.0699,
+            "lpips_vgg": 0.1517
+          }
+        }
+      }
+    },
+    "full_recipe_matched_eval": {
+      "ckpt": "adapter_fm_flux1_v85_ema.pt",
+      "steps": 3600,
+      "train_min": 89.95,
+      "curated16_1024": {
+        "n_images": 16,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 29.25,
+            "ssim": 0.8601,
+            "lpips": 0.0736,
+            "lpips_vgg": 0.101
+          },
+          "vs_oracle": {
+            "psnr": 32.33,
+            "ssim": 0.9363,
+            "lpips": 0.0336,
+            "lpips_vgg": 0.0658
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 25.57,
+            "ssim": 0.7985,
+            "lpips": 0.1142,
+            "lpips_vgg": 0.1997
+          },
+          "vs_oracle": {
+            "psnr": 26.21,
+            "ssim": 0.816,
+            "lpips": 0.1115,
+            "lpips_vgg": 0.1888
+          }
+        }
+      },
+      "oodhr12_480x832": {
+        "n_images": 12,
+        "flux1_to_wan21": {
+          "vs_gt": {
+            "psnr": 38.79,
+            "ssim": 0.9718,
+            "lpips": 0.012,
+            "lpips_vgg": 0.0273
+          },
+          "vs_oracle": {
+            "psnr": 40.35,
+            "ssim": 0.9896,
+            "lpips": 0.0074,
+            "lpips_vgg": 0.0194
+          }
+        },
+        "wan21_to_flux1": {
+          "vs_gt": {
+            "psnr": 33.37,
+            "ssim": 0.9598,
+            "lpips": 0.0461,
+            "lpips_vgg": 0.0992
+          },
+          "vs_oracle": {
+            "psnr": 33.26,
+            "ssim": 0.9613,
+            "lpips": 0.0461,
+            "lpips_vgg": 0.0968
+          }
+        }
+      }
+    }
+  }
+}

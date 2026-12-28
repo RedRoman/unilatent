@@ -1,0 +1,27 @@
+{
+  "components_ms": {
+    "enc_h3": 1657.8,
+    "enc_hunyuan": 996.1,
+    "enc_total_M2": 2653.9,
+    "dec_wan21": 9.8,
+    "dec_wan22": 767.9,
+    "dec_ltx23": 1162.5,
+    "dec_hunyuan": 903.7,
+    "dec_total_K3": 1940.2,
+    "dec_total_K3_nonanchor": 2834.1,
+    "lora_hotswap_r64_oneway_ms": 8.01,
+    "lora_hotswap_r48_oneway_ms": 8.13
+  },
+  "k3_table10_targets": ["wan21", "wan22", "ltx23"],
+  "native_u_ms": 4451.7,
+  "cached_source_tgt_blend_ms": 6540.0,
+  "independent_pairwise_tgt_blend_ms": 12432.3,
+  "speedup_vs_cached_source_x": 1.47,
+  "speedup_vs_pairwise_x": 2.79,
+  "k3_all_nonanchor_targets": ["wan22", "ltx23", "hunyuan"],
+  "native_u_nonanchor_ms": 5743.9,
+  "cached_source_nonanchor_ms": 8071.7,
+  "independent_pairwise_nonanchor_ms": 14235.8,
+  "speedup_nonanchor_vs_cached_x": 1.41,
+  "speedup_nonanchor_vs_pairwise_x": 2.48
+}
