@@ -23,6 +23,10 @@ School of Artificial Intelligence, Shanghai Jiao Tong University
 
 **UniLatent** is a canonical-space $O(N)$ latent hub that enables pixel-free interoperability across **13 heterogeneous 2D image and 3D video VAEs** (6 pretrained + 7 unseen, 144 composable routes, 116 evaluated) using **anchor-only $O(N)$ onboarding** without non-anchor pairwise training data.
 
+> **Day-0 Zero-Training Ecosystem Updates (Dec 2026)**
+> - **MAGI-2 & MAGI-2-TurboVAED (0 training steps)**: [SandAI MAGI-2](https://github.com/SandAI-org/MAGI-2) adopts the unmodified Wan 2.2 video VAE latent space (`48-ch, 16×, 4f`, identical per-channel statistics) with the `107.12M` [`sand-ai/MAGI-2-TurboVAED`](https://huggingface.co/sand-ai/MAGI-2-TurboVAED) fast decoder. Using the already-released `adapter_fm_wan22_ema.pt` with **zero retraining**, UniLatent routes all other 12 VAEs into/out of MAGI-2 and decodes via `MAGI-2-TurboVAED` at **42.16–43.51 dB** parity vs. native Wan 2.2 decoding while accelerating decoding by **2.24×** (Ascend 910B3) / **1.37×** (NVIDIA A800, 480p) and achieving **1.35×–1.81×** end-to-end speedup over native `Wan 2.1`, `HunyuanVideo`, and `MiniMax-H3` decoders (see [Section 3](#3-day-0-zero-training-ecosystem-verification-magi-2-turbovaed) below).
+> - **LTX-2.5 (0 training steps)**: Lightricks `LTX-2.5` preserves the bit-identical `LTX-2.3` Conv3D video VAE encoder and `128-ch, 32×, 8f` latent space (`max_abs_diff = 0.0` verified across encoder weights and per-channel statistics), making `adapter_fm_ltx23_ema.pt` directly reusable for LTX-2.5 (supporting both the Conv3D decoder and LTX-2.5's optional 1-step Diffusion Decoder).
+
 ---
 
 ## Highlights
@@ -68,6 +72,22 @@ Each VAE $\mathcal{V}_k$ attaches to the frozen `53.98M` substrate $\mathcal{B}_
 | **App 3B**: 5B Wan 2.2 V2V | H3 → W22 (`[Enc]` / `[Gen]`) | 29.83 / 19.88 dB | **32.50 dB** (`[Enc]`) / **26.30 dB** (`[Gen]`, `+6.42 dB`) |
 | **App 4A**: SDXL $1024^2$ SDEdit | FLUX / DC-AE → SDXL | 24.23 dB | **31.82 / 32.03 dB** (`+7.59 dB`, higher CLIP-T than Oracle) |
 | **App 6**: Native $\mathcal{U}$-Compositing | 3D+3D & 2D+3D → $32\times$ LTX-2.3 | 27.68 / 27.61 dB | **28.66 / 28.77 dB** (`+0.98–1.16 dB`, `1.47×/2.79×` broadcast) |
+
+### 3. Day-0 Zero-Training Ecosystem Verification: MAGI-2-TurboVAED
+
+Because [MAGI-2](https://github.com/SandAI-org/MAGI-2) retains the exact Wan 2.2 latent space, our released `adapter_fm_wan22_ema.pt` immediately unlocks cross-VAE decoding with [`sand-ai/MAGI-2-TurboVAED`](https://huggingface.co/sand-ai/MAGI-2-TurboVAED) (`107.12M` params vs. `217.16M` native Wan 2.2 decoder) with **zero additional training** (`scripts/eval_magi2_turbovaed.py`, [`results/magi2_turbovaed_zero_train_eval.json`](results/magi2_turbovaed_zero_train_eval.json), [`results/magi2_turbovaed_a800_bench.json`](results/magi2_turbovaed_a800_bench.json)):
+
+| Zero-Training Route (`src → UniLatent → MAGI-2-TurboVAED`) | 480p OOD-HR (12 clips) GT PSNR / SSIM / Alex-LP | vs. TurboVAED Oracle | Parity vs. Native W2.2 Dec | 65f OOD-Long (12 clips) GT / Oracle | InsAVE-4 (4 clips) GT / Oracle | 910B3 E2E Latency (vs. W2.2 Dec / vs. Src Native) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *TurboVAED Oracle (Wan 2.2 latent)* | *41.56 dB / .9838 / .0151* | *—* | *43.17 dB / .0081* | *34.70 dB / —* | *33.96 dB / —* | *914.9 ms (`2.24×` vs. W2.2; A800: `754.5 ms`, `1.37×`)* |
+| **Wan 2.1 → MAGI-2-TurboVAED** | **36.72 dB** / .9672 / .0269 | 38.12 dB | 42.64 dB / .0085 | 31.14 / 33.04 dB | — | **1,305 ms** (**1.87×** / **1.36×**) |
+| **HunyuanVideo → MAGI-2-TurboVAED** | **35.03 dB** / .9628 / .0336 | 35.98 dB | 42.57 dB / .0087 | 30.21 / 31.76 dB | 29.64 / 31.05 dB | **2,078 ms** (**1.55×** / **1.35×**) |
+| **MiniMax-H3 → MAGI-2-TurboVAED** | **33.96 dB** / .9487 / .0466 | 34.70 dB | 42.86 dB / .0101 | 29.40 / 30.65 dB | 28.84 / 29.96 dB | **2,782 ms** (**1.41×** / **1.81×**) |
+| **CogVideoX → MAGI-2-TurboVAED** | **33.55 dB** / .9550 / .0377 | 34.22 dB | 42.16 dB / .0096 | — | — | **1,995 ms** (**1.57×** / —) |
+| **LTX-2.3 / 2.5 → MAGI-2-TurboVAED** | **32.43 dB** / .9363 / .0653 | 33.02 dB | 43.51 dB / .0082 | 28.64 / 29.65 dB | 28.46 / 29.44 dB | **1,936 ms** (**1.59×** / 0.12×) |
+| **Mochi-1 (Pure-IO) → MAGI-2-TurboVAED** | **22.98 dB** / .8239 / .2365 | 23.11 dB | 43.39 dB / .0115 | — | — | **1,502 ms** (**1.76×** / —) |
+
+*Dual-hardware standalone `MAGI-2-TurboVAED` decode benchmark: **914.9 ms** vs. `2,050.3 ms` (**2.24×**) on Ascend 910B3 (480p 33f); **754.5 ms** vs. `1,033.9 ms` (**1.37×**) at 480p 33f and **1,757.3 ms** vs. `2,331.6 ms` (**1.33×**) at 720p 33f on NVIDIA A800-80GB.*
 
 ---
 
@@ -123,7 +143,7 @@ Requires Python 3.10+, PyTorch 2.2+, `diffusers >= 0.34`, `einops`, `lpips`, `sc
 
 - **Core Model**: [`src/unilatent/model_fm.py`](src/unilatent/model_fm.py) (dual-half `53.98M` frozen substrate, continuous-phase Ridge aligner, symmetric grafting interfaces, mergeable DW-LoRA).
 - **Training & Anchor-Only Onboarding**: [`scripts/train_fm_gate.py`](scripts/train_fm_gate.py).
-- **3D/2D & Downstream Benchmarks**: [`scripts/eval_v85_fast_3d.py`](scripts/eval_v85_fast_3d.py), [`scripts/eval_phase3_apps_dh.py`](scripts/eval_phase3_apps_dh.py), [`scripts/exp_crossmodal_2d3d.py`](scripts/exp_crossmodal_2d3d.py).
+- **3D/2D & Downstream Benchmarks**: [`scripts/eval_v85_fast_3d.py`](scripts/eval_v85_fast_3d.py), [`scripts/eval_phase3_apps_dh.py`](scripts/eval_phase3_apps_dh.py), [`scripts/exp_crossmodal_2d3d.py`](scripts/exp_crossmodal_2d3d.py), [`scripts/eval_magi2_turbovaed.py`](scripts/eval_magi2_turbovaed.py) (Day-0 zero-training MAGI-2 / TurboVAED suite).
 - **Controlled Ablations & Cross-Hardware Profiling**: [`scripts/eval_r6_expA_w1.py`](scripts/eval_r6_expA_w1.py), [`scripts/eval_r6_expB_w3.py`](scripts/eval_r6_expB_w3.py), [`scripts/measure_graft_trunk_accounting.py`](scripts/measure_graft_trunk_accounting.py), [`scripts/bench_nvidia_a800_full.py`](scripts/bench_nvidia_a800_full.py).
 
 All verified evaluation JSON logs reported in the paper are archived in [`results/`](results/).
