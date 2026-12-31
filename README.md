@@ -119,7 +119,7 @@ To download only the shared substrate and selected VAE adapters:
 
 ```bash
 hf download RedRoman/UniLatent \
-  --include "substrate/*" "support_profiles/*" \
+  --include "config.json" "substrate/*" "support_profiles/*" \
             "adapters/adapter_fm_minimax_h3_ema.pt" \
             "adapters/adapter_fm_wan22_ema.pt" \
   --local-dir ./unilatent_weights
